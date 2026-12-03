@@ -1,18 +1,24 @@
-const CACHE_NAME = 'mr1-web-lessons-v2';
+const CACHE_NAME = 'mr1-web-lessons-v3';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './lessons.html',
+  './review.html',
   './about.html',
   './manifest.webmanifest',
   './assets/css/fonts.css',
   './assets/css/style.css',
   './assets/css/lesson31.css',
   './assets/css/lesson33.css',
+  './assets/css/review.css',
   './assets/js/app.js',
   './assets/js/lesson31.js',
   './assets/js/lesson33.js',
+  './assets/js/bank-data.js',
+  './assets/js/review.js',
+  './assets/pdf/mr1-unit3-question-bank-full.pdf',
+  './assets/pdf/mr1-unit3-question-bank-exam.pdf',
   './assets/fonts/Lalezar-400-arabic.woff2',
   './assets/fonts/Lalezar-400-latin.woff2',
   './assets/fonts/ReadexPro-var-arabic.woff2',

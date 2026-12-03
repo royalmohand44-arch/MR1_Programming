@@ -143,7 +143,7 @@ h4.h4{font:700 16.5px/1.5 var(--font);margin:18px 0 6px;color:var(--ink)}
 .ul{margin:10px 0;padding-inline-start:20px;color:var(--ink-2);font-size:15.5px;line-height:1.85}
 .ul li{margin-bottom:6px}
 .ul li::marker{color:var(--sun-d)}
-.term{background:var(--tint-soft);border-radius:6px;padding:1px 7px;font-weight:700;color:var(--ink);font-size:.95em;white-space:nowrap}
+.term{background:var(--tint-soft);border-radius:6px;padding:1px 7px;font-weight:700;color:var(--ink);font-size:.95em}
 .mono{font-family:var(--mono);font-size:.9em;background:rgba(36,18,79,.07);padding:2px 7px;border-radius:6px;direction:ltr;display:inline-block;unicode-bidi:isolate}
 
 /* ===================== الكروت ===================== */
@@ -382,7 +382,7 @@ td code{font-family:var(--mono);font-size:12.5px;background:rgba(36,18,79,.06);p
 .fill .btn{align-self:flex-start;margin-top:4px}
 .fill input{
   border:2px solid var(--line);border-radius:12px;padding:9px 13px;font:500 14px var(--font);
-  min-width:180px;background:#fff;outline:0;transition:border-color .15s
+  min-width:0;width:100%;background:#fff;outline:0;transition:border-color .15s
 }
 .fill input:focus{border-color:var(--ink)}
 .fill input.ok{border-color:var(--good);background:#F1FBF6}
@@ -453,13 +453,17 @@ td code{font-family:var(--mono);font-size:12.5px;background:rgba(36,18,79,.06);p
   .secure{grid-template-columns:1fr}
 }
 @media(max-width:640px){
+  .top-in{padding:8px 12px;gap:8px}
+  .brand-card{padding:4px 7px;border-radius:10px}
+  .brand-card img{width:60px}
   .brand-txt{display:none}
+  .ig-btn{width:35px;height:35px;border-radius:10px}
   .hero{border-radius:26px}
   .hero h1{font-size:1.95rem}
   .card{padding:17px;border-radius:22px}
   .msteps{grid-template-columns:1fr}
   .msteps li{padding:14px}
-  .nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+  .nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);padding-inline:10px}
   .sim-stage{grid-template-columns:1fr 1fr;min-height:170px;gap:8px;padding:12px}
   .node{padding:9px 6px;gap:3px}
   .node .nm{font-size:11.5px}
