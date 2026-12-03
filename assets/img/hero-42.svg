@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <linearGradient id="bg42" x1="0" y1="0" x2="360" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#112B42"/>
+      <stop offset="100%" stop-color="#081826"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="332" height="272" rx="28" fill="url(#bg42)" stroke="#FF6B35" stroke-opacity=".4" stroke-width="2"/>
+  <!-- Wireframe canvas -->
+  <rect x="40" y="42" width="186" height="212" rx="16" fill="#0D2234" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="54" y="56" width="158" height="26" rx="7" fill="#173A57"/>
+  <rect x="54" y="90" width="158" height="16" rx="5" fill="#FF6B35" fill-opacity=".8"/>
+  <rect x="54" y="116" width="100" height="92" rx="9" fill="#13334D" stroke="#38BDF8" stroke-opacity=".5"/>
+  <rect x="162" y="116" width="50" height="92" rx="9" fill="#13334D" stroke="#FFB703" stroke-opacity=".6"/>
+  <rect x="54" y="216" width="158" height="22" rx="6" fill="#173A57"/>
+  <!-- CRAP floating pills -->
+  <rect x="242" y="48" width="84" height="36" rx="11" fill="#FF6B35"/>
+  <text x="284" y="71" text-anchor="middle" fill="#081826" font-family="sans-serif" font-size="12" font-weight="800">C · Contrast</text>
+  <rect x="242" y="94" width="84" height="36" rx="11" fill="#FFB703"/>
+  <text x="284" y="117" text-anchor="middle" fill="#081826" font-family="sans-serif" font-size="12" font-weight="800">R · Repeat</text>
+  <rect x="242" y="140" width="84" height="36" rx="11" fill="#22D3EE"/>
+  <text x="284" y="163" text-anchor="middle" fill="#081826" font-family="sans-serif" font-size="12" font-weight="800">A · Align</text>
+  <rect x="242" y="186" width="84" height="36" rx="11" fill="#10B981"/>
+  <text x="284" y="209" text-anchor="middle" fill="#081826" font-family="sans-serif" font-size="12" font-weight="800">P · Proximity</text>
+  <!-- Persona mini badge -->
+  <circle cx="284" cy="248" r="16" fill="#173A57" stroke="#22D3EE" stroke-width="2"/>
+  <circle cx="284" cy="244" r="5" fill="#FFB703"/>
+  <path d="M274 257c3-4 17-4 20 0" stroke="#FFB703" stroke-width="2" stroke-linecap="round"/>
+</svg>

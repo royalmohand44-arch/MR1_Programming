@@ -10,6 +10,10 @@ const PAGES = [
   ...fs.readdirSync('lesson-3-1').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-3-1/${f}`),
   ...fs.readdirSync('lesson-3-2').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-3-2/${f}`),
   ...fs.readdirSync('lesson-3-3').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-3-3/${f}`),
+  ...fs.readdirSync('lesson-4-1').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-4-1/${f}`),
+  ...fs.readdirSync('lesson-4-2').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-4-2/${f}`),
+  ...fs.readdirSync('lesson-4-3').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-4-3/${f}`),
+  ...fs.readdirSync('lesson-4-4').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-4-4/${f}`),
 ];
 
 const VIEWPORTS = [

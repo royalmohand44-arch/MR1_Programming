@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>مبادئ CRAP للتصميم — الدرس 4-2 | MR1</title>
+<meta name="description" content="شرح مبادئ التصميم الأربعة CRAP (التباين، التكرار، المحاذاة، التقارب) مع مقارنة الجيد والسيئ ومختبر تفاعلي مباشر.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-2/03-crap-principles.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="مبادئ CRAP للتصميم — الدرس 4-2 | MR1">
+<meta property="og:description" content="شرح مبادئ التصميم الأربعة CRAP (التباين، التكرار، المحاذاة، التقارب) مع مقارنة الجيد والسيئ ومختبر تفاعلي مباشر.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مبادئ CRAP للتصميم — الدرس 4-2 | MR1">
+<meta name="twitter:description" content="شرح مبادئ التصميم الأربعة CRAP (التباين، التكرار، المحاذاة، التقارب) مع مقارنة الجيد والسيئ ومختبر تفاعلي مباشر.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l42">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html" class="on">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="04-ucd-usability-accessibility.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-2</a><span class="sep">/</span><b>الفصل 3 · مبادئ CRAP</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-persona.html" aria-label="شخصية المستخدم (Persona)">1</a>
+      <a href="02-wireframe.html" aria-label="المخطط الهيكلي (Wireframe)">2</a>
+      <a href="03-crap-principles.html" class="on" aria-label="مبادئ CRAP للتصميم">3</a>
+      <a href="04-ucd-usability-accessibility.html" aria-label="UCD وقابلية الاستخدام والوصول">4</a>
+      <a href="05-engineer-clinic.html" aria-label="فكّر كمهندس: العيادة والمدرسة">5</a>
+      <a href="06-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">6</a>
+      <a href="07-exercises.html" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">3</span><h2>المبادئ الأربعة للتصميم (مبادئ CRAP)</h2></div>
+      <p class="sec-sub">تنظّم الشكل وتجعل الصفحة أسهل للفهم — لكنها لا تحل محل قابلية الاستخدام وإمكانية الوصول</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>المبدأ</th><th>الوصف (الغرض)</th><th>تقنيات وأمثلة محددة</th></tr></thead>
+          <tbody>
+            <tr><td><b>C · التباين (Contrast)</b></td><td>جعل أولوية المعلومات واضحة وإبراز أهم العناصر فورًا.</td><td>اجعل العناوين واضحة مقارنة بالنص. استخدم تباينًا واضحًا للأزرار المهمة مع مراعاة سهولة القراءة وعدم الاعتماد على اللون وحده.</td></tr>
+            <tr><td><b>R · التكرار (Repetition)</b></td><td>تكرار خصائص معينة لتحقيق الاتساق في التصميم ككل، مما يتيح للمستخدمين التنقل دون تشتت.</td><td>وحّد اللون والحجم والخط للعناوين في كل صفحة. طابق تصميم أيقونات النقاط والشارات.</td></tr>
+            <tr><td><b>A · المحاذاة (Alignment)</b></td><td>محاذاة موضع كل عنصر إلى خط أساس مشترك، مما يمنح الشاشة بأكملها نظامًا.</td><td>حاذِ العناصر حسب اتجاه اللغة وشبكة التصميم: ففي العربية يكون اتجاه النص الأساسي من اليمين إلى اليسار. استخدم قواعد محاذاة متسقة.</td></tr>
+            <tr><td><b>P · التقارب (Proximity)</b></td><td>وضع المعلومات المرتبطة قريبة من بعضها حتى تُدرك كمجموعة واحدة من أول نظرة.</td><td>اجمع صور المنتجات وأسماءها وأسعارها معًا. اترك مسافات مناسبة (هوامش) بين المجموعات غير المرتبطة.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ch4-lab" id="crapLab">
+        <div class="ch4-lab-h">
+          <div class="ch4-lab-t"><span class="b">🎨</span> مختبر مبادئ CRAP المباشر (شكل 4.2.2)</div>
+        </div>
+        <p class="p" style="margin-top:0;font-size:14px">فعّل كل مبدأ على حدة وشاهد كيف يتحول التصميم السيئ إلى تصميم منظم وواضح:</p>
+        <div class="toggle-row">
+          <button class="tog-pill" data-crap="c">C · التباين</button>
+          <button class="tog-pill" data-crap="r">R · التكرار</button>
+          <button class="tog-pill" data-crap="a">A · المحاذاة (يمين-ليسار)</button>
+          <button class="tog-pill" data-crap="p">P · التقارب</button>
+        </div>
+        <div class="crap-demo bad-contrast bad-rep bad-align bad-prox" id="crapDemo">
+          <div class="crap-items">
+            <h4>أخبار اليوم — دليل الخدمات الرقمية</h4>
+            <div><span class="crap-tag-1">تحديث رسمي</span> <span class="crap-tag-2">إرشادات مهمة</span></div>
+            <p>تفاصيل الخبر العاجل الكبير هنا مع شرح الخطوات الأساسية للمستفيدين.</p>
+            <div class="crap-card-group">
+              <div><b>المنتج الأساسي</b></div>
+              <div class="crap-price">105 ج.م</div>
+              <span class="crap-cta">اشترك الآن</span>
+            </div>
+          </div>
+        </div>
+        <p class="p" id="crapNote" style="margin:12px 0 0;font-size:13.5px"></p>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">؟</span> توقّف وفكّر</div>
+        <p>أي مبدأ يجمع العناصر المرتبطة معًا، وأيها يجعل العنصر الأهم بارزًا؟</p>
+        <details><summary>شوف الإجابة</summary>
+          <div class="ans">مبدأ <b>التقارب (Proximity)</b> يجمع العناصر المرتبطة معًا، ومبدأ <b>التباين (Contrast)</b> يجعل العنصر الأهم بارزًا.</div>
+        </details>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="02-wireframe.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">المخطط الهيكلي</span>
+      </a>
+      <a class="nx" href="04-ucd-usability-accessibility.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">UCD وقابلية الاستخدام والوصول</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-persona.html">شخصية المستخدم (Persona)</a></li>
+      <li><a href="02-wireframe.html">المخطط الهيكلي (Wireframe)</a></li>
+      <li><a href="03-crap-principles.html" class="on">مبادئ CRAP للتصميم</a></li>
+      <li><a href="04-ucd-usability-accessibility.html">UCD وقابلية الاستخدام والوصول</a></li>
+      <li><a href="05-engineer-clinic.html">فكّر كمهندس: العيادة والمدرسة</a></li>
+      <li><a href="06-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-2</b> · تصميم المعلومات وتجربة المستخدم<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

@@ -46,7 +46,7 @@ function startStaticServer() {
 
 function collectHtmlPages() {
   const pages = ['index.html', 'lessons.html', 'review.html', 'about.html'];
-  for (const dir of ['lesson-3-1', 'lesson-3-2', 'lesson-3-3']) {
+  for (const dir of ['lesson-3-1', 'lesson-3-2', 'lesson-3-3', 'lesson-4-1', 'lesson-4-2', 'lesson-4-3', 'lesson-4-4']) {
     const entries = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).sort();
     for (const f of entries) pages.push(`${dir}/${f}`);
   }
@@ -102,14 +102,14 @@ async function runPageDomTests(baseUrl, pageRel) {
     assert.equal(aRes.status, 200, `Asset ${assetUrl} failed on ${pageRel}`);
   }
 
-  // Verify nav ordering 3-1 -> 3-2 -> 3-3 -> بنك الأسئلة
+  // Verify nav ordering 3-1 -> 3-2 -> 3-3 -> 4-1 -> 4-2 -> 4-3 -> 4-4 -> بنك الأسئلة
   const navTexts = [...doc.querySelectorAll('#nav a')].map((a) => a.textContent.trim());
-  const i31 = navTexts.indexOf('الدرس 3-1');
-  const i32 = navTexts.indexOf('الدرس 3-2');
-  const i33 = navTexts.indexOf('الدرس 3-3');
-  const irev = navTexts.indexOf('بنك الأسئلة');
-  assert(i31 !== -1 && i32 !== -1 && i33 !== -1 && irev !== -1, `Missing nav item on ${pageRel}: ${navTexts.join(', ')}`);
-  assert(i31 < i32 && i32 < i33 && i33 < irev, `Wrong nav order on ${pageRel}: ${navTexts.join(' -> ')}`);
+  const expectedOrder = ['الدرس 3-1', 'الدرس 3-2', 'الدرس 3-3', 'الدرس 4-1', 'الدرس 4-2', 'الدرس 4-3', 'الدرس 4-4', 'بنك الأسئلة'];
+  const indices = expectedOrder.map((lbl) => navTexts.indexOf(lbl));
+  assert(indices.every((i) => i !== -1), `Missing nav item on ${pageRel}: ${navTexts.join(', ')}`);
+  for (let k = 1; k < indices.length; k++) {
+    assert(indices[k - 1] < indices[k], `Wrong nav order on ${pageRel}: ${navTexts.join(' -> ')}`);
+  }
 
   // Page-specific interactive tests
   if (pageRel === 'lesson-3-1/01-web-app.html') {
@@ -157,13 +157,45 @@ async function runPageDomTests(baseUrl, pageRel) {
     assert.equal(doc.querySelector('#stPct').textContent, '50%');
     assert(doc.querySelector('#weakBox').textContent.includes('3-1'), 'Weak box should recommend 3-1');
   }
+  // Chapter 4 interactive tool checks
+  if (pageRel === 'lesson-4-1/01-media-comparison.html') {
+    doc.querySelector('.media-btn[data-m="radio"]').click();
+    assert(doc.querySelector('#mediaPanel').textContent.includes('الراديو'), '4-1 media explorer failed');
+  }
+  if (pageRel === 'lesson-4-1/07-exercises.html') {
+    const inputs = [...doc.querySelectorAll('.fill input')];
+    inputs[0].value = 'بالشبكة';
+    inputs[1].value = 'فتح';
+    inputs[2].value = 'وسائط';
+    doc.querySelector('.fill-check-btn').click();
+    assert(doc.querySelector('.fill-fb').textContent.includes('3 / 3'), '4-1 fill check failed');
+  }
+  if (pageRel === 'lesson-4-2/03-crap-principles.html') {
+    doc.querySelector('[data-crap="c"]').click();
+    assert(doc.querySelector('#crapDemo').classList.contains('good-contrast'), '4-2 CRAP lab failed');
+  }
+  if (pageRel === 'lesson-4-3/02-web-analytics.html') {
+    assert(doc.querySelector('#kpiOut').textContent.includes('CVR'), '4-3 analytics calculator failed');
+  }
+  if (pageRel === 'lesson-4-3/03-heuristic-evaluation.html') {
+    doc.querySelector('.heur-flaw').click();
+    assert(doc.querySelector('#heurOut').textContent.includes('1 / 3'), '4-3 heuristic inspector failed');
+  }
+  if (pageRel === 'lesson-4-4/01-pdca-cycle.html') {
+    doc.querySelector('.pdca-step[data-s="check"]').click();
+    assert(doc.querySelector('#pdcaOut').textContent.includes('Check'), '4-4 PDCA stepper failed');
+  }
+  if (pageRel === 'lesson-4-4/03-ab-testing.html') {
+    doc.querySelector('[data-ab="bundle"]').click();
+    assert(doc.querySelector('#abOut').textContent.includes('حزمة'), '4-4 A/B lab failed');
+  }
 
   dom.window.close();
   assert.equal(errors.length, 0, `JS errors on ${pageRel}:\n${errors.join('\n')}`);
 }
 
 function auditResponsiveCss() {
-  const cssFiles = ['assets/css/style.css', 'assets/css/lesson31.css', 'assets/css/lesson33.css', 'assets/css/review.css'];
+  const cssFiles = ['assets/css/style.css', 'assets/css/lesson31.css', 'assets/css/lesson33.css', 'assets/css/review.css', 'assets/css/chapter4.css'];
   for (const rel of cssFiles) {
     const css = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     // Check balanced braces
@@ -182,11 +214,11 @@ async function main() {
   const { server, baseUrl } = await startStaticServer();
   try {
     const pages = collectHtmlPages();
-    assert.equal(pages.length, 31, `Expected 31 HTML pages, got ${pages.length}`);
+    assert.equal(pages.length, 67, `Expected 67 HTML pages, got ${pages.length}`);
     for (const p of pages) {
       await runPageDomTests(baseUrl, p);
     }
-    console.log(`PASS: Verified ${pages.length} HTML pages, all assets, interactive tools, question bank (70 Qs), and responsive CSS rules.`);
+    console.log(`PASS: Verified ${pages.length} HTML pages, all assets, interactive tools, question bank (70 Qs), Chapter 4 (4 lessons), and responsive CSS rules.`);
   } finally {
     server.close();
   }

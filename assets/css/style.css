@@ -49,7 +49,7 @@ code,direction{ltr}
 .nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
 .nav::-webkit-scrollbar{display:none}
 .nav a{
-  text-decoration:none;padding:7px 11px;border-radius:999px;font-size:13.5px;font-weight:500;
+  text-decoration:none;padding:6px 9px;border-radius:999px;font-size:13px;font-weight:500;
   color:var(--ink-2);white-space:nowrap;transition:background .15s,color .15s
 }
 .nav a:hover{background:rgba(36,18,79,.07);color:var(--ink)}

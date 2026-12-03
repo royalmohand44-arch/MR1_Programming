@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>تحدّيات ومزيج الحملات — الدرس 4-1 | MR1</title>
+<meta name="description" content="تطبيق عملي على تخطيط مزيج الوسائط للفعالية المدرسية بدون ميزانية تلفزيون وتحليل الجمهور المفقود.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-1/06-applied-scenarios.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="تحدّيات ومزيج الحملات — الدرس 4-1 | MR1">
+<meta property="og:description" content="تطبيق عملي على تخطيط مزيج الوسائط للفعالية المدرسية بدون ميزانية تلفزيون وتحليل الجمهور المفقود.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تحدّيات ومزيج الحملات — الدرس 4-1 | MR1">
+<meta name="twitter:description" content="تطبيق عملي على تخطيط مزيج الوسائط للفعالية المدرسية بدون ميزانية تلفزيون وتحليل الجمهور المفقود.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l41">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html" class="on">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="07-exercises.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-1</a><span class="sep">/</span><b>الفصل 6 · تحدّيات ومزيج الحملات</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-media-comparison.html" aria-label="مقارنة خصائص الوسائط">1</a>
+      <a href="02-website-strengths-limits.html" aria-label="نقاط القوة والقيود للمواقع">2</a>
+      <a href="03-choosing-by-purpose.html" aria-label="اختيار الوسائط والجمع بينها">3</a>
+      <a href="04-engineer-public-library.html" aria-label="فكّر كمهندس + طبّق ما تعلمته">4</a>
+      <a href="05-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">5</a>
+      <a href="06-applied-scenarios.html" class="on" aria-label="تحدّيات ومزيج الحملات">6</a>
+      <a href="07-exercises.html" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">6</span><h2>ورشة مزيج الحملات: فكّر وتحدَّ نفسك</h2></div>
+      <p class="sec-sub">كيف تخطط حملة حقيقية بميزانية محدودة؟</p>
+
+      <div class="ch4-lab" id="schoolMixLab">
+        <div class="ch4-lab-h">
+          <div class="ch4-lab-t"><span class="b">🏫</span> تحدّي الفعالية المدرسية بدون تلفزيون</div>
+        </div>
+        <p class="p" style="margin-top:0;font-size:14px"><b>التحدي:</b> خطط لمزيج الوسائط للإعلان عن فعالية مدرسية بميزانية تستبعد التلفزيون — ثم اذكر جمهورًا واحدًا قد يفوّته مزيجك ولماذا. جرّب تفعيل القنوات التالية:</p>
+        <div class="toggle-row">
+          <button class="tog-pill on" data-c="poster">📌 ملصقات مدرسية ومطبوعات</button>
+          <button class="tog-pill on" data-c="social">📱 وسائل التواصل الاجتماعي</button>
+          <button class="tog-pill" data-c="site">🌐 صفحة تفاصيل على الموقع</button>
+          <button class="tog-pill" data-c="email">✉️ بريد / رسائل لأولياء الأمور</button>
+        </div>
+        <div id="schoolMixOut"></div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">★</span> تأمّل: الثقة والموثوقية</div>
+        <p>أي وسيلة تثق بها شخصيًا أكثر للأخبار المهمة، ولماذا؟</p>
+        <details><summary>نقاط إرشادية للمقارنة</summary>
+          <div class="ans">تختلف الثقة باختلاف التحقق والمرجعية: يثق البعض في <b>المواقع الرسمية</b> لإمكانية تحديثها وتنظيم التفاصيل فيها مع ذكر المصادر، بينما يثق آخرون في <b>التلفزيون أو الصحف الموثوقة</b> للتحرير المهني، ويجدر الحذر من الأخبار غير الموثقة في وسائل التواصل رغم سرعتها الفائقة.</div>
+        </details>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="05-full-example.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">أمثلة محلولة وسؤال الامتحان</span>
+      </a>
+      <a class="nx" href="07-exercises.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">تمارين شاملة</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-media-comparison.html">مقارنة خصائص الوسائط</a></li>
+      <li><a href="02-website-strengths-limits.html">نقاط القوة والقيود للمواقع</a></li>
+      <li><a href="03-choosing-by-purpose.html">اختيار الوسائط والجمع بينها</a></li>
+      <li><a href="04-engineer-public-library.html">فكّر كمهندس + طبّق ما تعلمته</a></li>
+      <li><a href="05-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="06-applied-scenarios.html" class="on">تحدّيات ومزيج الحملات</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-1</b> · أنواع الوسائط وخصائصها<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

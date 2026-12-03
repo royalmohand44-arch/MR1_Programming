@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>تمارين شاملة — الدرس 4-2 | MR1</title>
+<meta name="description" content="جميع أسئلة تدرّب وتمارين الدرس 4-2 تصميم المعلومات وتجربة المستخدم بتصحيح فوري.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-2/07-exercises.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="تمارين شاملة — الدرس 4-2 | MR1">
+<meta property="og:description" content="جميع أسئلة تدرّب وتمارين الدرس 4-2 تصميم المعلومات وتجربة المستخدم بتصحيح فوري.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تمارين شاملة — الدرس 4-2 | MR1">
+<meta name="twitter:description" content="جميع أسئلة تدرّب وتمارين الدرس 4-2 تصميم المعلومات وتجربة المستخدم بتصحيح فوري.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l42">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html" class="on">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="08-summary.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-2</a><span class="sep">/</span><b>الفصل 7 · تمارين</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-persona.html" aria-label="شخصية المستخدم (Persona)">1</a>
+      <a href="02-wireframe.html" aria-label="المخطط الهيكلي (Wireframe)">2</a>
+      <a href="03-crap-principles.html" aria-label="مبادئ CRAP للتصميم">3</a>
+      <a href="04-ucd-usability-accessibility.html" aria-label="UCD وقابلية الاستخدام والوصول">4</a>
+      <a href="05-engineer-clinic.html" aria-label="فكّر كمهندس: العيادة والمدرسة">5</a>
+      <a href="06-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">6</a>
+      <a href="07-exercises.html" class="on" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">7</span><h2>تمارين الدرس 4-2 الشاملة</h2></div>
+      <p class="sec-sub">كل أسئلة «تدرّب» و«تمارين» مع التصحيح الفوري والشرح</p>
+
+      <div class="note blue" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>اختبر فهمك لـ Persona و Wireframe و CRAP و UCD.</div>
+        <button class="btn btn-sm btn-paper" id="resetQuiz4">إعادة التمارين</button>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">أولًا · تدرّب (1): اكتب المصطلح المناسب</h4>
+        <div class="qa">
+          <div class="qa-it"><span>1 · ما اسم التمثيل الذي يلخص نوعًا من المستخدمين واحتياجاته وسياق استخدامه؟</span><details><summary>الإجابة</summary><b>شخصية المستخدم (Persona)</b></details></div>
+          <div class="qa-it"><span>2 · ما المصطلح المستخدم لمخطط يوضح مكان وأولوية المعلومات في صفحة الويب؟</span><details><summary>الإجابة</summary><b>المخطط الهيكلي (Wireframe)</b></details></div>
+          <div class="qa-it"><span>3 · ما اسم المبادئ الأربعة للتصميم عند التعبير عنها بالأحرف الأولى الإنجليزية؟</span><details><summary>الإجابة</summary><b>CRAP (Contrast, Repetition, Alignment, Proximity)</b></details></div>
+          <div class="qa-it"><span>4 · ما مصطلح نهج التصميم الذي يصمم المواقع والخدمات من منظور المستخدم؟ وما اختصاره الثلاثي؟</span><details><summary>الإجابة</summary><b>التصميم المتمحور حول المستخدم (UCD)</b></details></div>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ثانيًا · تدرّب (2): اختيار ومطابقة CRAP</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> اختر الخيار الذي <b>لا يُعد</b> معلومة مناسبة لإدراجها عند إعداد شخصية نموذجية:</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="تُدرج بيانات مثل العمر والمهنة عند الحاجة إذا كانت ذات صلة بالتصميم."><span class="m">أ</span> عمر المستخدم ومهنته</button>
+            <button class="opt" data-ok="0" data-why="غرض المستخدم من العناصر الأساسية في الشخصية."><span class="m">ب</span> غرض المستخدم من استخدام الموقع الإلكتروني</button>
+            <button class="opt" data-ok="1" data-why="صحيح! أداء الخادم معلومة تقنية عن البنية التحتية لا تصف المستخدم أو سياقه."><span class="m">جـ</span> أداء خادم الموقع الإلكتروني</button>
+            <button class="opt" data-ok="0" data-why="التحديات التي يواجهها المستخدم أساسية في الشخصية."><span class="m">د</span> التحديات التي يواجهها المستخدم</button>
+          </div><div class="fb"></div>
+        </div>
+
+        <h4 class="h4">لكل من تحسينات التصميم (1 – 4)، حدد مبدأ CRAP المقابل:</h4>
+        <div class="pick">
+          <div class="pick-it" data-a="c"><span class="q">1 · جعل العناوين كبيرة وغامقة لتمييزها عن نص المحتوى</span><div class="pick-btns"><button class="pick-b" data-v="c">أ · التباين</button><button class="pick-b" data-v="r">ب · التكرار</button><button class="pick-b" data-v="a">جـ · المحاذاة</button><button class="pick-b" data-v="p">د · التقارب</button></div><span class="pick-fb">تمييز العناوين بالحجم والوزن = <b>أ · التباين</b>.</span></div>
+          <div class="pick-it" data-a="p"><span class="q">2 · تجميع أسماء المنتجات وأسعارها وصورها قريبة من بعضها</span><div class="pick-btns"><button class="pick-b" data-v="c">أ · التباين</button><button class="pick-b" data-v="r">ب · التكرار</button><button class="pick-b" data-v="a">جـ · المحاذاة</button><button class="pick-b" data-v="p">د · التقارب</button></div><span class="pick-fb">تجميع المعلومات المرتبطة = <b>د · التقارب</b>.</span></div>
+          <div class="pick-it" data-a="a"><span class="q">3 · محاذاة الحواف اليمنى للنص العربي والعناصر المرتبطة وفق شبكة التصميم</span><div class="pick-btns"><button class="pick-b" data-v="c">أ · التباين</button><button class="pick-b" data-v="r">ب · التكرار</button><button class="pick-b" data-v="a">جـ · المحاذاة</button><button class="pick-b" data-v="p">د · التقارب</button></div><span class="pick-fb">محاذاة الحواف على الشبكة = <b>جـ · المحاذاة</b>.</span></div>
+          <div class="pick-it" data-a="r"><span class="q">4 · توحيد خط ولون العناوين في جميع الصفحات</span><div class="pick-btns"><button class="pick-b" data-v="c">أ · التباين</button><button class="pick-b" data-v="r">ب · التكرار</button><button class="pick-b" data-v="a">جـ · المحاذاة</button><button class="pick-b" data-v="p">د · التقارب</button></div><span class="pick-fb">توحيد النمط عبر الصفحات = <b>ب · التكرار</b>.</span></div>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ثالثًا · تمارين (2): اقرأ الفقرة واملأ الفراغات (1) – (3)</h4>
+        <p class="p" style="font-size:14.5px">
+          عند تصميم موقع، ابدأ بفهم المستخدم وسياق الاستخدام. ويمكنك استخدام ( <b>1</b> ) لتلخيص نوع من المستخدمين واحتياجاته، و( <b>2</b> ) لتخطيط أماكن العناصر وأولوياتها. كما يمكن استخدام ( <b>3</b> ) — التباين والتكرار والمحاذاة والتقارب — لتنظيم الشكل، مع اختبار قابلية الاستخدام وإمكانية الوصول وتحسين التصميم تكراريًا.
+        </p>
+        <div class="fill">
+          <div class="fill-row"><span>1</span><input data-ans="شخصيه المستخدم|الشخصيه|persona" placeholder="شخصية المستخدم" aria-label="فراغ 1"></div>
+          <div class="fill-row"><span>2</span><input data-ans="المخطط الهيكلي|مخطط هيكلي|الاطار السلكي|wireframe" placeholder="المخطط الهيكلي" aria-label="فراغ 2"></div>
+          <div class="fill-row"><span>3</span><input data-ans="مبادئ crap|crap|مبادئ التصميم الاربعه" placeholder="مبادئ CRAP" aria-label="فراغ 3"></div>
+          <button class="btn btn-sm btn-sun fill-check-btn">تحقّق من الإجابات</button>
+        </div>
+        <div class="fb fill-fb"></div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">رابعًا · تمارين (3): اختيار من متعدد</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> اختر الخيار <b>غير المدرج</b> ضمن المبادئ الأربعة للتصميم (مبادئ CRAP):</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="التباين هو حرف C في CRAP."><span class="m">أ</span> التباين</button>
+            <button class="opt" data-ok="1" data-why="صحيح! التشفير يتعلق بالأمن (HTTPS) وليس ضمن مبادئ CRAP الأربعة."><span class="m">ب</span> التشفير</button>
+            <button class="opt" data-ok="0" data-why="المحاذاة هي حرف A في CRAP."><span class="m">جـ</span> المحاذاة</button>
+            <button class="opt" data-ok="0" data-why="التقارب هو حرف P في CRAP."><span class="m">د</span> التقارب</button>
+          </div><div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">2</span> اختر الخيار الذي يصف مفهوم <b>التصميم المتمحور حول المستخدم</b> بأنسب شكل:</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="UCD يرتكز على المستخدم لا المطور."><span class="m">أ</span> إعطاء الأولوية للتصميم الذي يجده المطوّر سهل الاستخدام.</button>
+            <button class="opt" data-ok="0" data-why="الجمال البصري وحده لا يغني عن فهم المستخدم واختبار قابلية الاستخدام."><span class="m">ب</span> إعطاء الأهمية القصوى للتصميم البصري.</button>
+            <button class="opt" data-ok="1" data-why="صحيح تمامًا: يبدأ التصميم من فهم ما يحتاجه المستخدم وسياق استخدامه."><span class="m">جـ</span> بدء التصميم انطلاقًا مما يحتاجه المستخدم.</button>
+            <button class="opt" data-ok="0" data-why="التقنيات الأحدث ليست هدفًا إذا لم تخدم حاجة المستخدم."><span class="m">د</span> استخدام أكبر عدد ممكن من أحدث التقنيات.</button>
+          </div><div class="fb"></div>
+        </div>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="06-full-example.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">أمثلة محلولة وسؤال الامتحان</span>
+      </a>
+      <a class="nx" href="08-summary.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">الخلاصة والمعجم</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-persona.html">شخصية المستخدم (Persona)</a></li>
+      <li><a href="02-wireframe.html">المخطط الهيكلي (Wireframe)</a></li>
+      <li><a href="03-crap-principles.html">مبادئ CRAP للتصميم</a></li>
+      <li><a href="04-ucd-usability-accessibility.html">UCD وقابلية الاستخدام والوصول</a></li>
+      <li><a href="05-engineer-clinic.html">فكّر كمهندس: العيادة والمدرسة</a></li>
+      <li><a href="06-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="07-exercises.html" class="on">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-2</b> · تصميم المعلومات وتجربة المستخدم<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

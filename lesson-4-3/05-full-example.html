@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>أمثلة محلولة وسؤال الامتحان — الدرس 4-3 | MR1</title>
+<meta name="description" content="الأمثلة المحلولة وسؤال على نمط الامتحان (6 درجات) للدرس 4-3 طرق تقييم المواقع الإلكترونية.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-3/05-full-example.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="أمثلة محلولة وسؤال الامتحان — الدرس 4-3 | MR1">
+<meta property="og:description" content="الأمثلة المحلولة وسؤال على نمط الامتحان (6 درجات) للدرس 4-3 طرق تقييم المواقع الإلكترونية.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أمثلة محلولة وسؤال الامتحان — الدرس 4-3 | MR1">
+<meta name="twitter:description" content="الأمثلة المحلولة وسؤال على نمط الامتحان (6 درجات) للدرس 4-3 طرق تقييم المواقع الإلكترونية.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l43">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html" class="on">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="06-applied-scenarios.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-3</a><span class="sep">/</span><b>الفصل 5 · أمثلة محلولة وسؤال الامتحان</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-qualitative-vs-quantitative.html" aria-label="التقييم النوعي والكمي">1</a>
+      <a href="02-web-analytics.html" aria-label="تحليلات الويب (PV / الارتداد / CVR)">2</a>
+      <a href="03-heuristic-evaluation.html" aria-label="التقييم الإرشادي (Heuristic)">3</a>
+      <a href="04-engineer-bookstore.html" aria-label="فكّر كمهندس: متجر الكتب والمدرسة">4</a>
+      <a href="05-full-example.html" class="on" aria-label="أمثلة محلولة وسؤال الامتحان">5</a>
+      <a href="06-applied-scenarios.html" aria-label="تحدّي المؤشر الواحد والاختبار">6</a>
+      <a href="07-exercises.html" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">5</span><h2>مثال محلول وسؤال على نمط الامتحان</h2></div>
+      <p class="sec-sub">تدرّب على التمييز الدقيق بين المؤشرات والطرق</p>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">أولًا · المثال المحلول (1): صح أم خطأ</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">أ</span> التقييم النوعي طريقة تستخدم بيانات عددية للتقييم كميًا.</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="خاطئة (×): استخدام البيانات العددية هو التقييم الكمي."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="1" data-why="أحسنت! التقييم النوعي يراقب آراء المستخدمين وسلوكهم؛ لذا العبارة خاطئة (×)."><span class="m">×</span> خاطئة</button>
+          </div><div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">ب</span> PV (مشاهدات الصفحة) مؤشر يوضح عدد مرات مشاهدة صفحة ما.</p>
+          <div class="opts">
+            <button class="opt" data-ok="1" data-why="صحيحة (○): تعريف صحيح لـ PV."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="0" data-why="العبارة صحيحة."><span class="m">×</span> خاطئة</button>
+          </div><div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">ج</span> معدل الارتداد مؤشر يوضح نسبة المستخدمين الذين حققوا إجراءً مستهدفًا.</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="خاطئة (×): نسبة من حققوا الإجراء المستهدف هي معدل التحويل (CVR)."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="1" data-why="ممتاز! هذا وصف معدل التحويل CVR وليس معدل الارتداد؛ لذا العبارة خاطئة (×)."><span class="m">×</span> خاطئة</button>
+          </div><div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">د</span> التقييم الإرشادي طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية.</p>
+          <div class="opts">
+            <button class="opt" data-ok="1" data-why="صحيحة (○): تعريف صحيح للتقييم الإرشادي."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="0" data-why="العبارة صحيحة تمامًا."><span class="m">×</span> خاطئة</button>
+          </div><div class="fb"></div>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ثانيًا · المثال المحلول (2): طابق الوصف بالمؤشر</h4>
+        <div class="pick">
+          <div class="pick-it" data-a="pv"><span class="q">1 · عدد مرات مشاهدة صفحة ما</span><div class="pick-btns"><button class="pick-b" data-v="pv">أ · PV</button><button class="pick-b" data-v="bnc">ب · معدل الارتداد</button><button class="pick-b" data-v="cvr">جـ · معدل التحويل</button></div><span class="pick-fb">عدد مشاهدات الصفحة = <b>أ · PV</b>.</span></div>
+          <div class="pick-it" data-a="bnc"><span class="q">2 · نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط</span><div class="pick-btns"><button class="pick-b" data-v="pv">أ · PV</button><button class="pick-b" data-v="bnc">ب · معدل الارتداد</button><button class="pick-b" data-v="cvr">جـ · معدل التحويل</button></div><span class="pick-fb">هذا مثال مبسط على <b>ب · معدل الارتداد</b> (يختلف تعريفه حسب الأداة).</span></div>
+          <div class="pick-it" data-a="cvr"><span class="q">3 · نسبة المستخدمين الذين حققوا إجراءً مستهدفًا</span><div class="pick-btns"><button class="pick-b" data-v="pv">أ · PV</button><button class="pick-b" data-v="bnc">ب · معدل الارتداد</button><button class="pick-b" data-v="cvr">جـ · معدل التحويل</button></div><span class="pick-fb">نسبة من حققوا إجراءً مستهدفًا = <b>جـ · معدل التحويل (CVR)</b>.</span></div>
+        </div>
+      </div>
+
+      <div class="ch4-lab">
+        <div class="ch4-lab-h"><div class="ch4-lab-t"><span class="b">🎓</span> سؤال على نمط الامتحان [6 درجات]</div></div>
+        <p class="p" style="margin-top:0"><b>اشرح</b> لماذا ينبغي لفريق موقع إلكتروني استخدام كل من <b>التقييم النوعي والكمي معًا</b> بدلًا من استخدام أحدهما فقط.</p>
+        <div style="display:grid;gap:8px;margin-bottom:10px">
+          <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox"> <b>ما تُظهره الأرقام (الكمي):</b> يقيس حجم السلوك والنتائج (PV، CVR) ويكشف أين تحدث المشكلة.</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox"> <b>ما تُظهره آراء المستخدمين (النوعي):</b> يفسّر لماذا تحدث المشكلة عبر الملاحظة والمقابلات ومراجعة الخبراء.</label>
+          <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox"> <b>تكامل الأدلة:</b> الرقم وحده لا يشرح السبب، والملاحظة الفردية قد لا تعمم؛ والجمع بينهما يعطي صورة أوضح.</label>
+        </div>
+        <button class="btn btn-sm btn-sun rubric-check">احسب درجتي التقديرية</button>
+        <div class="rubric-out note green" style="display:none;margin-top:10px"></div>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="04-engineer-bookstore.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">فكّر كمهندس</span>
+      </a>
+      <a class="nx" href="06-applied-scenarios.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">تحدّي المؤشر الواحد</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-qualitative-vs-quantitative.html">التقييم النوعي والكمي</a></li>
+      <li><a href="02-web-analytics.html">تحليلات الويب (PV / الارتداد / CVR)</a></li>
+      <li><a href="03-heuristic-evaluation.html">التقييم الإرشادي (Heuristic)</a></li>
+      <li><a href="04-engineer-bookstore.html">فكّر كمهندس: متجر الكتب والمدرسة</a></li>
+      <li><a href="05-full-example.html" class="on">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="06-applied-scenarios.html">تحدّي المؤشر الواحد والاختبار</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-3</b> · طرق تقييم المواقع الإلكترونية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>
