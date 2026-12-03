@@ -897,5 +897,68 @@ main > .sec:first-of-type{margin-top:20px}
 .mr1-sub-pill.ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
 .mr1-sub-pill.lock{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
 
+/* بطاقة/أيقونة المشرف الرئيسي المميزة (بعيدة عن البار العلوي) */
+.mr1-admin-dock{
+  position:fixed;inset-inline-start:18px;bottom:18px;z-index:65;
+  display:flex;align-items:center;gap:11px;
+  padding:10px 14px;border-radius:22px;
+  background:linear-gradient(135deg,#0D1B2A 0%,#1B263B 50%,#3B1F5E 100%);
+  border:2.5px solid #F59E0B;
+  box-shadow:0 6px 0 #78350F,0 14px 28px rgba(13,27,42,.42);
+  color:#FFFBEB;
+  transition:transform .16s ease,box-shadow .16s ease
+}
+.mr1-admin-dock:hover{transform:translateY(-2px);box-shadow:0 8px 0 #78350F,0 18px 34px rgba(13,27,42,.5)}
+.mr1-admin-dock .ad-crown{
+  width:40px;height:40px;border-radius:14px;flex:none;
+  background:linear-gradient(135deg,#FEF08A 0%,#F59E0B 55%,#D97706 100%);
+  color:#0F172A;display:grid;place-items:center;
+  border:2px solid #FFFBEB;
+  box-shadow:0 0 0 3px rgba(245,158,11,.28);
+  animation:mr1CrownGlow 2.4s ease-in-out infinite
+}
+@keyframes mr1CrownGlow{
+  0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.28)}
+  50%{box-shadow:0 0 0 6px rgba(253,224,71,.35)}
+}
+.mr1-admin-dock .ad-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mr1-admin-dock .ad-title{
+  font:400 17px/1.15 var(--display);letter-spacing:.3px;color:#FDE68A;
+  text-shadow:0 1px 0 rgba(0,0,0,.45);white-space:nowrap
+}
+.mr1-admin-dock .ad-sub{
+  font:700 11px/1.2 var(--font);color:#CBD5E1;display:flex;align-items:center;gap:5px;white-space:nowrap
+}
+.mr1-admin-dock .ad-dot{
+  width:7px;height:7px;border-radius:50%;background:#34D399;
+  box-shadow:0 0 0 2px rgba(52,211,153,.3);flex:none
+}
+.mr1-admin-dock .ad-acts{display:flex;align-items:center;gap:6px;margin-inline-start:4px}
+.mr1-admin-dock .ad-btn{
+  text-decoration:none;border-radius:12px;padding:7px 11px;
+  font:700 12px/1 var(--font);white-space:nowrap;transition:transform .12s ease,filter .15s ease
+}
+.mr1-admin-dock .ad-btn:active{transform:translateY(1px)}
+.mr1-admin-dock .ad-btn.gold{
+  background:linear-gradient(135deg,#FDE047,#F59E0B);color:#0F172A;
+  border:1.5px solid #FEF08A;box-shadow:0 2px 0 #92400E
+}
+.mr1-admin-dock .ad-btn.gold:hover{filter:brightness(1.06)}
+.mr1-admin-dock .ad-btn.ghost{
+  background:rgba(255,255,255,.1);color:#FDE68A;border:1.5px solid rgba(253,230,138,.4)
+}
+.mr1-admin-dock .ad-btn.ghost:hover{background:rgba(255,255,255,.18)}
+@media(max-width:640px){
+  .mr1-admin-dock{
+    inset-inline-start:12px;bottom:12px;padding:8px 10px;gap:8px;border-radius:18px;
+    max-width:calc(100vw - 80px)
+  }
+  .mr1-admin-dock .ad-crown{width:34px;height:34px;border-radius:11px}
+  .mr1-admin-dock .ad-title{font-size:15px}
+  .mr1-admin-dock .ad-sub{font-size:10px}
+  .mr1-admin-dock .ad-btn{padding:6px 8px;font-size:11px}
+}
+@media print{.mr1-admin-dock{display:none !important}}
+
 
 
