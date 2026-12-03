@@ -549,7 +549,9 @@
     window.addEventListener('load', function(){
       var m = $('link[rel="manifest"]');
       var swUrl = m ? m.getAttribute('href').replace(/manifest\.webmanifest$/, 'sw.js') : './sw.js';
-      navigator.serviceWorker.register(swUrl).catch(function(){});
+      navigator.serviceWorker.register(swUrl).then(function(reg){
+        if(reg && typeof reg.update === 'function') reg.update().catch(function(){});
+      }).catch(function(){});
     });
   }
 })();
