@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr1-web-lessons-v7';
+const CACHE_NAME = 'mr1-web-lessons-v8';
 
 const PRECACHE_ASSETS = [
   './',
@@ -48,6 +48,16 @@ const PRECACHE_ASSETS = [
   './assets/img/icon-512.png',
   './assets/img/apple-touch-icon.png',
   './assets/img/og-cover.png',
+  './assets/img/home-hero-visual.jpg',
+  './assets/img/lesson-3-1-cover.jpg',
+  './assets/img/lesson-3-2-cover.jpg',
+  './assets/img/lesson-3-3-cover.jpg',
+  './assets/img/lesson-4-1-cover.jpg',
+  './assets/img/lesson-4-2-cover.jpg',
+  './assets/img/lesson-4-3-cover.jpg',
+  './assets/img/lesson-4-4-cover.jpg',
+  './assets/img/review-banner.jpg',
+  './assets/img/about-studio.jpg',
   './lesson-3-1/index.html',
   './lesson-3-1/01-web-app.html',
   './lesson-3-1/02-three-layers.html',
