@@ -45,7 +45,7 @@ function startStaticServer() {
 }
 
 function collectHtmlPages() {
-  const pages = ['index.html', 'lessons.html', 'review.html', 'about.html'];
+  const pages = ['index.html', 'lessons.html', 'review.html', 'account.html', 'dashboard.html', 'about.html'];
   for (const dir of ['lesson-3-1', 'lesson-3-2', 'lesson-3-3', 'lesson-4-1', 'lesson-4-2', 'lesson-4-3', 'lesson-4-4']) {
     const entries = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).sort();
     for (const f of entries) pages.push(`${dir}/${f}`);
@@ -111,6 +111,8 @@ async function runPageDomTests(baseUrl, pageRel) {
   assert(navItems.some((t) => t.includes('عن الموقع')), `Missing عن الموقع in nav on ${pageRel}`);
   assert(doc.querySelector('#lessonsFinderBtn'), `Missing #lessonsFinderBtn on ${pageRel}`);
   assert(doc.querySelector('#lessonsDrawer'), `Missing injected #lessonsDrawer on ${pageRel}`);
+  assert(doc.querySelector('#navAccBtn'), `Missing #navAccBtn on ${pageRel}`);
+  assert(dom.window.MR1Cloud, `Missing window.MR1Cloud on ${pageRel}`);
 
   // Verify Lesson Finder drawer interaction on homepage & lesson pages
   if (pageRel === 'index.html' || pageRel === 'lesson-4-2/index.html') {
@@ -216,7 +218,7 @@ async function runPageDomTests(baseUrl, pageRel) {
 }
 
 function auditResponsiveCss() {
-  const cssFiles = ['assets/css/style.css', 'assets/css/lesson31.css', 'assets/css/lesson33.css', 'assets/css/review.css', 'assets/css/chapter4.css'];
+  const cssFiles = ['assets/css/style.css', 'assets/css/portal.css', 'assets/css/lesson31.css', 'assets/css/lesson33.css', 'assets/css/review.css', 'assets/css/chapter4.css'];
   for (const rel of cssFiles) {
     const css = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     // Check balanced braces
@@ -235,11 +237,11 @@ async function main() {
   const { server, baseUrl } = await startStaticServer();
   try {
     const pages = collectHtmlPages();
-    assert.equal(pages.length, 67, `Expected 67 HTML pages, got ${pages.length}`);
+    assert.equal(pages.length, 69, `Expected 69 HTML pages, got ${pages.length}`);
     for (const p of pages) {
       await runPageDomTests(baseUrl, p);
     }
-    console.log(`PASS: Verified ${pages.length} HTML pages, all assets, interactive tools, question bank (70 Qs), Chapter 4 (4 lessons), and responsive CSS rules.`);
+    console.log(`PASS: Verified ${pages.length} HTML pages, all assets, interactive tools, question bank, Chapter 4, and cloud portal.`);
   } finally {
     server.close();
   }

@@ -1,19 +1,23 @@
-const CACHE_NAME = 'mr1-web-lessons-v5';
+const CACHE_NAME = 'mr1-web-lessons-v6';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './lessons.html',
   './review.html',
+  './account.html',
+  './dashboard.html',
   './about.html',
   './manifest.webmanifest',
   './assets/css/fonts.css',
   './assets/css/style.css',
+  './assets/css/portal.css',
   './assets/css/lesson31.css',
   './assets/css/lesson33.css',
   './assets/css/review.css',
   './assets/css/chapter4.css',
   './assets/js/app.js',
+  './assets/js/cloud.js',
   './assets/js/lesson31.js',
   './assets/js/lesson33.js',
   './assets/js/bank-data.js',

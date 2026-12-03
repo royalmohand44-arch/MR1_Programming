@@ -69,6 +69,10 @@ code,direction{ltr}
 .nav-lessons-btn.on .ld-badge,.nav-lessons-btn[aria-expanded="true"] .ld-badge{background:var(--sun);color:var(--ink)}
 .nav-lessons-btn .chev{width:14px;height:14px;transition:transform .18s}
 .nav-lessons-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.nav a.nav-acc{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff}
+.nav a.nav-acc.logged{background:#ECFDF5;border-color:#10B981;color:#065F46}
+.nav a.nav-acc.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.nav a.nav-acc .acc-dot{width:8px;height:8px;border-radius:50%;background:#10B981;flex:none}
 .ig-btn{
   width:38px;height:38px;flex:none;border-radius:12px;
   display:inline-grid;place-items:center;

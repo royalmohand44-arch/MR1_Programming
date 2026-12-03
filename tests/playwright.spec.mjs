@@ -6,6 +6,8 @@ const PAGES = [
   'index.html',
   'lessons.html',
   'review.html',
+  'account.html',
+  'dashboard.html',
   'about.html',
   ...fs.readdirSync('lesson-3-1').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-3-1/${f}`),
   ...fs.readdirSync('lesson-3-2').filter((f) => f.endsWith('.html')).sort().map((f) => `lesson-3-2/${f}`),
