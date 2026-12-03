@@ -1,5 +1,5 @@
 /* =====================================================================
-   منطق صفحة المراجعة وبنك الأسئلة الشامل (70 سؤال)
+   منطق صفحة المراجعة وبنك الأسئلة الشامل
    ===================================================================== */
 (function () {
   "use strict";
@@ -41,7 +41,7 @@
       return okL && okV;
     });
 
-    $('#mcqCount').textContent = filtered.length + ' من ' + bank.mcqs.length;
+    $('#mcqCount').textContent = filtered.length + ' سؤال';
 
     if (!filtered.length) {
       mcqList.innerHTML = '<div class="note blue">لا توجد أسئلة تطابق الفلتر الحالي — اختر «الكل» لعرض جميع الأسئلة.</div>';
@@ -111,7 +111,7 @@
       return okL && okV;
     });
 
-    $('#essayCount').textContent = filtered.length + ' من ' + bank.essays.length;
+    $('#essayCount').textContent = filtered.length + ' سؤال';
 
     essayList.innerHTML = filtered.map(function (q) {
       return '<article class="qb-card" id="essay-' + q.id + '">' +
@@ -172,8 +172,8 @@
       var b = byLesson[k];
       var pct = showGrades && b.solved ? Math.round((b.ok / b.solved) * 100) : Math.round((b.solved / b.total) * 100);
       var sub = showGrades
-        ? (b.solved ? 'صحيح ' + b.ok + ' من ' + b.solved + ' (الإجمالي ' + b.total + ')' : 'لم تحل أسئلة بعد (' + b.total + ' سؤال)')
-        : ('تمت الإجابة على ' + b.solved + ' من ' + b.total);
+        ? (b.solved ? 'صحيح ' + b.ok + ' من ' + b.solved : 'لم تحل أسئلة بعد')
+        : ('تمت الإجابة على ' + b.solved);
       return '<div class="bd-item">' +
         '<div class="bd-h"><span>' + b.name + '</span><span>' + pct + '%</span></div>' +
         '<div class="bd-bar"><i style="width:' + pct + '%"></i></div>' +

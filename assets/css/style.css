@@ -49,11 +49,26 @@ code,direction{ltr}
 .nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
 .nav::-webkit-scrollbar{display:none}
 .nav a{
-  text-decoration:none;padding:6px 9px;border-radius:999px;font-size:13px;font-weight:500;
+  text-decoration:none;padding:6px 11px;border-radius:999px;font-size:13.5px;font-weight:600;
   color:var(--ink-2);white-space:nowrap;transition:background .15s,color .15s
 }
 .nav a:hover{background:rgba(36,18,79,.07);color:var(--ink)}
 .nav a.on{background:var(--ink);color:#fff}
+.nav-lessons-btn{
+  display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);
+  background:var(--sun);color:var(--ink);padding:5px 12px;border-radius:999px;
+  font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s,background .15s
+}
+.nav-lessons-btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
+.nav-lessons-btn[aria-expanded="true"],.nav-lessons-btn.on{background:var(--ink);color:#fff}
+.nav-lessons-btn .ld-badge{
+  display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;
+  border-radius:999px;background:#fff;color:var(--ink);font-size:11px;font-weight:700
+}
+.nav-lessons-btn.on .ld-badge,.nav-lessons-btn[aria-expanded="true"] .ld-badge{background:var(--sun);color:var(--ink)}
+.nav-lessons-btn .chev{width:14px;height:14px;transition:transform .18s}
+.nav-lessons-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .ig-btn{
   width:38px;height:38px;flex:none;border-radius:12px;
   display:inline-grid;place-items:center;
@@ -561,9 +576,110 @@ main > .sec:first-of-type{margin-top:20px}
 @media(max-width:760px){
   .pager{grid-template-columns:1fr}
   .top-in > .btn{display:none}
-  .nav a{padding:7px 9px;font-size:13px}
+  .nav a{padding:6px 9px;font-size:12.5px}
+  .nav-lessons-btn{padding:4px 10px;font-size:12.5px}
   .pager .nx{align-items:stretch;text-align:start}
 }
 @media(max-width:900px){
   .hero-art img{max-width:260px}
+}
+
+/* ===================== مستكشف الدروس السريع (Drawer) ===================== */
+.lessons-drawer{
+  position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;
+  padding:74px 16px 24px;overflow-y:auto
+}
+.lessons-drawer.open{display:flex}
+.ld-backdrop{position:fixed;inset:0;background:rgba(15,10,36,.52);backdrop-filter:blur(5px)}
+.ld-panel{
+  position:relative;z-index:1;width:min(100%,960px);background:var(--paper);
+  border:2.5px solid var(--ink);border-radius:26px;padding:22px;
+  box-shadow:0 24px 60px -18px rgba(15,10,36,.6),0 6px 0 var(--ink);
+  color:var(--ink);max-height:calc(100vh - 96px);overflow-y:auto
+}
+.ld-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ld-title{display:flex;align-items:center;gap:10px}
+.ld-title h2{font-size:1.55rem;line-height:1.15;color:var(--ink)}
+.ld-title .ld-pill{background:var(--sun);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.ld-close{
+  width:36px;height:36px;border-radius:11px;border:2px solid var(--ink);background:var(--bg);
+  color:var(--ink);display:grid;place-items:center;font-weight:700;flex:none
+}
+.ld-close:hover{background:var(--sun)}
+.ld-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.ld-search-wrap{position:relative;flex:1;min-width:min(100%,250px)}
+.ld-search-wrap svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-3);pointer-events:none}
+.ld-search{
+  width:100%;padding:10px 38px 10px 14px;border-radius:14px;border:2px solid var(--line);
+  background:var(--bg);color:var(--ink);font:500 14px/1.4 var(--font)
+}
+.ld-search:focus{border-color:var(--ink);background:#fff;outline:none}
+.ld-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.ld-tab{
+  border:2px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:6px 13px;font-size:12.5px;font-weight:700
+}
+.ld-tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ld-sec-lbl{font:700 13px/1.4 var(--font);color:var(--ink-3);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.ld-sec-lbl span{padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--ink)}
+.ld-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}
+.ld-card{
+  display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;
+  border:2px solid var(--line);background:#FAF9FE;transition:border-color .15s,transform .12s
+}
+.ld-card:hover{border-color:var(--ink);transform:translateY(-1px)}
+.ld-card.active{border-color:var(--ink);background:var(--tint-static);box-shadow:0 3px 0 var(--ink)}
+.ld-card.ch4{background:#F3FAFC;border-color:#CFE2EC}
+.ld-card.ch4.active{background:#E0F7FA;border-color:#0891B2;box-shadow:0 3px 0 #0A2233}
+.ld-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ld-code{font:700 11.5px/1 var(--font);padding:4px 9px;border-radius:999px;background:var(--ink);color:#fff}
+.ld-card.ch4 .ld-code{background:#0A2233;color:#22D3EE}
+.ld-cur{font-size:11px;font-weight:700;color:#0F5132;background:#DCFCE7;padding:2px 8px;border-radius:999px}
+.ld-card h3{font-size:17.5px;line-height:1.25;color:var(--ink)}
+.ld-card p{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.ld-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.ld-open,.ld-pdf{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none
+}
+.ld-open{background:var(--ink);color:#fff;flex:1}
+.ld-card.ch4 .ld-open{background:#0891B2;color:#fff}
+.ld-pdf{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.ld-pdf:hover{background:var(--sun)}
+.ld-chapters{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.ld-ch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin-top:8px}
+.ld-ch-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;
+  border-radius:12px;border:1.5px solid var(--line);background:#fff;text-decoration:none;font-size:12.5px
+}
+.ld-ch-item:hover{border-color:var(--ink);background:var(--tint-static)}
+.ld-ch-item small{color:var(--ink-3);font-weight:700;flex:none}
+.ld-foot{
+  margin-top:14px;padding:11px 14px;border-radius:16px;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+
+/* مكتبة تحميل الدروس PDF في الرئيسية وخريطة المنهج */
+.pdf-lib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.pdf-dl{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;
+  border-radius:18px;background:#fff;border:2px solid var(--line);text-decoration:none;
+  transition:transform .12s,border-color .15s,box-shadow .15s
+}
+.pdf-dl:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.pdf-dl.ch4{border-color:#BBD6E4;background:#F6FBFD}
+.pdf-dl.ch4:hover{border-color:#0891B2;box-shadow:0 4px 0 #0A2233}
+.pdf-dl-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pdf-dl-meta small{font-size:11px;font-weight:700;color:var(--gold)}
+.pdf-dl.ch4 .pdf-dl-meta small{color:#0891B2}
+.pdf-dl-meta b{font-size:14px;color:var(--ink);line-height:1.35}
+.pdf-dl-ic{
+  width:34px;height:34px;border-radius:10px;background:var(--tint-static);color:var(--ink);
+  display:grid;place-items:center;flex:none;border:1.5px solid var(--ink)
+}
+.pdf-dl.ch4 .pdf-dl-ic{background:#E0F7FA;border-color:#0891B2}
+
+@media(max-width:640px){
+  .lessons-drawer{padding:58px 10px 16px}
+  .ld-panel{padding:15px;border-radius:20px;max-height:calc(100vh - 74px)}
 }

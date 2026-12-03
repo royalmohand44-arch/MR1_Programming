@@ -102,13 +102,34 @@ async function runPageDomTests(baseUrl, pageRel) {
     assert.equal(aRes.status, 200, `Asset ${assetUrl} failed on ${pageRel}`);
   }
 
-  // Verify nav ordering 3-1 -> 3-2 -> 3-3 -> 4-1 -> 4-2 -> 4-3 -> 4-4 -> بنك الأسئلة
-  const navTexts = [...doc.querySelectorAll('#nav a')].map((a) => a.textContent.trim());
-  const expectedOrder = ['الدرس 3-1', 'الدرس 3-2', 'الدرس 3-3', 'الدرس 4-1', 'الدرس 4-2', 'الدرس 4-3', 'الدرس 4-4', 'بنك الأسئلة'];
-  const indices = expectedOrder.map((lbl) => navTexts.indexOf(lbl));
-  assert(indices.every((i) => i !== -1), `Missing nav item on ${pageRel}: ${navTexts.join(', ')}`);
-  for (let k = 1; k < indices.length; k++) {
-    assert(indices[k - 1] < indices[k], `Wrong nav order on ${pageRel}: ${navTexts.join(' -> ')}`);
+  // Verify simplified nav bar + Lesson Finder trigger
+  const navItems = [...doc.querySelectorAll('#nav > a, #nav > button')].map((el) => el.textContent.trim().replace(/\s+/g, ' '));
+  assert(navItems.some((t) => t.includes('الرئيسية')), `Missing الرئيسية in nav on ${pageRel}`);
+  assert(navItems.some((t) => t.includes('خريطة المنهج')), `Missing خريطة المنهج in nav on ${pageRel}`);
+  assert(navItems.some((t) => t.includes('الدروس')), `Missing الدروس finder button in nav on ${pageRel}`);
+  assert(navItems.some((t) => t.includes('بنك الأسئلة')), `Missing بنك الأسئلة in nav on ${pageRel}`);
+  assert(navItems.some((t) => t.includes('عن الموقع')), `Missing عن الموقع in nav on ${pageRel}`);
+  assert(doc.querySelector('#lessonsFinderBtn'), `Missing #lessonsFinderBtn on ${pageRel}`);
+  assert(doc.querySelector('#lessonsDrawer'), `Missing injected #lessonsDrawer on ${pageRel}`);
+
+  // Verify Lesson Finder drawer interaction on homepage & lesson pages
+  if (pageRel === 'index.html' || pageRel === 'lesson-4-2/index.html') {
+    const btn = doc.querySelector('#lessonsFinderBtn');
+    btn.click();
+    assert(doc.querySelector('#lessonsDrawer').classList.contains('open'), `Drawer failed to open on ${pageRel}`);
+    assert.equal(doc.querySelectorAll('#lessonsDrawer .ld-card').length, 7, 'Expected 7 lessons in Lesson Finder');
+    const search = doc.querySelector('#lessonSearchInput');
+    search.value = 'CRAP';
+    search.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+    assert(doc.querySelectorAll('#lessonsDrawer .ld-ch-item').length >= 1, 'Expected live chapter search match for CRAP');
+    // Verify all lesson links & PDF links inside drawer exist on disk
+    for (const a of doc.querySelectorAll('#lessonsDrawer a[href]')) {
+      const targetUrl = new URL(a.getAttribute('href'), `${baseUrl}/${pageRel}`).href;
+      const tRes = await fetch(targetUrl);
+      assert.equal(tRes.status, 200, `Drawer link ${targetUrl} failed on ${pageRel}`);
+    }
+    doc.querySelector('#lessonsDrawer .ld-close').click();
+    assert(!doc.querySelector('#lessonsDrawer').classList.contains('open'), `Drawer failed to close on ${pageRel}`);
   }
 
   // Page-specific interactive tests

@@ -91,8 +91,15 @@ test('Question Bank (review.html) interactive flow & PDF links', async ({ page }
   await page.click('#mcq-1 .opt[data-idx="1"]');
   await expect(page.locator('#stSolved')).toHaveText('1 / 50');
 
-  // Verify PDF files are served with application/pdf
+  // Verify all PDF files (all 7 lessons + question bank) are served with application/pdf
   for (const pdf of [
+    '/assets/pdf/mr1-lesson-3-1.pdf',
+    '/assets/pdf/mr1-lesson-3-2.pdf',
+    '/assets/pdf/mr1-lesson-3-3.pdf',
+    '/assets/pdf/mr1-lesson-4-1.pdf',
+    '/assets/pdf/mr1-lesson-4-2.pdf',
+    '/assets/pdf/mr1-lesson-4-3.pdf',
+    '/assets/pdf/mr1-lesson-4-4.pdf',
     '/assets/pdf/mr1-unit3-question-bank-full.pdf',
     '/assets/pdf/mr1-unit3-question-bank-exam.pdf',
   ]) {
@@ -100,4 +107,11 @@ test('Question Bank (review.html) interactive flow & PDF links', async ({ page }
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('application/pdf');
   }
+
+  // Test Lesson Finder drawer on mobile
+  await page.click('#lessonsFinderBtn');
+  await expect(page.locator('#lessonsDrawer')).toHaveClass(/open/);
+  await page.fill('#lessonSearchInput', 'PDCA');
+  await expect(page.locator('#lessonsDrawer .ld-ch-item').first()).toBeVisible();
+  await page.click('#lessonsDrawer .ld-close');
 });

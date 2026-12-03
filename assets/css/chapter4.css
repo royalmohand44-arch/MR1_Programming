@@ -45,6 +45,15 @@ body.ch4 .brand-txt small{color:#8CE0F0}
 body.ch4 .nav a{color:#CBE3EE}
 body.ch4 .nav a:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
 body.ch4 .nav a.on{background:linear-gradient(135deg,#FF6B35,#FFB703);color:#0A2233;font-weight:700}
+body.ch4 .nav-lessons-btn{
+  background:linear-gradient(135deg,#22D3EE,#0891B2);
+  color:#051B26;border-color:#FFFFFF;box-shadow:0 2px 0 #051B26
+}
+body.ch4 .nav-lessons-btn.on,body.ch4 .nav-lessons-btn[aria-expanded="true"]{
+  background:linear-gradient(135deg,#FF6B35,#FFB703);color:#0A2233;border-color:#FFFFFF
+}
+body.ch4 .nav-lessons-btn .ld-badge{background:#051B26;color:#FFFFFF}
+body.ch4 .nav-lessons-btn.on .ld-badge,body.ch4 .nav-lessons-btn[aria-expanded="true"] .ld-badge{background:#0A2233;color:#FFB703}
 body.ch4 .ig-btn{
   background:rgba(255,255,255,.1);
   border-color:rgba(255,255,255,.25);
