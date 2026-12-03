@@ -6,10 +6,10 @@
   "use strict";
 
   var SUPABASE_URL = "https://yugwczhoibeqajxnwrgu.supabase.co";
-  var SUPABASE_KEY = "sb_publishable_jZcqiPCZ2oEm1OuTsmgNBg_7aNTHSds";
-  var API_BASE = SUPABASE_URL + "/functions/v1/mr1-api";
+  var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1Z3djemhvaWJlcWFqeG53cmd1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMTIzMjgsImV4cCI6MjExMTg4ODMyOH0.KVHyiE-0mAo-_nDwDtrNHi6WwNVbL1PhRccqrQqqFNA";
 
   var SESSION_KEY = "mr1_cloud_session_v1";
+  var STU_CRED_KEY = "mr1_stu_cred_v1";
   var DEVICE_KEY = "mr1_device_id_v1";
   var LOCAL_PROG_KEY = "mr1_local_progress_v1";
   var LOCAL_QUIZ_KEY = "mr1_local_quizzes_v1";
@@ -36,7 +36,6 @@
     teacher: "المشرف الرئيسي للمنصة"
   };
 
-  // Vault in memory so trial users cannot inspect real PDF URLs in DOM
   var pdfVault = typeof WeakMap !== "undefined" ? new WeakMap() : null;
 
   function safeJsonParse(str, fallback) {
@@ -71,6 +70,7 @@
     if (s) lsSet(SESSION_KEY, s);
     else lsDel(SESSION_KEY);
     updateAccountNavUI();
+    renderBottomAccountBtn();
     enforcePdfProtection();
   }
 
@@ -90,27 +90,62 @@
   }
 
   function authHeaders(token) {
-    var h = {
+    return {
       "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + (token || SUPABASE_KEY),
       "Content-Type": "application/json"
     };
-    if (token) h["Authorization"] = "Bearer " + token;
-    else h["Authorization"] = "Bearer " + SUPABASE_KEY;
-    return h;
+  }
+
+  function sanitizeErrorText(raw) {
+    var s = String(raw || "").trim();
+    var idx = s.indexOf("MR1_ERR:");
+    if (idx > -1) {
+      return s.slice(idx + 8).split("\n")[0].trim();
+    }
+    var low = s.toLowerCase();
+    if (!s || low.indexOf("failed to fetch") > -1 || low.indexOf("networkerror") > -1 || low.indexOf("load failed") > -1 || low.indexOf("abort") > -1) {
+      return "تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت وحاول مرة أخرى.";
+    }
+    if (low.indexOf("invalid login credentials") > -1) {
+      return "بيانات الدخول غير صحيحة.";
+    }
+    if (low.indexOf("already registered") > -1 || low.indexOf("already exists") > -1) {
+      return "هذا الحساب مسجّل بالفعل.";
+    }
+    if (low.indexOf("password") > -1 && low.indexOf("6") > -1) {
+      return "يجب أن تكون كلمة المرور 6 أحرف على الأقل.";
+    }
+    if (low.indexOf("jwt") > -1 || low.indexOf("pgrst") > -1 || low.indexOf("postgres") > -1 || low.indexOf("supabase") > -1 || /^http\s*\d+/i.test(s)) {
+      return "تعذر إتمام الطلب الآن، حاول مرة أخرى.";
+    }
+    return s;
   }
 
   async function reqJson(url, opts) {
-    var res = await fetch(url, opts);
+    var res;
+    try {
+      res = await fetch(url, opts);
+    } catch (netErr) {
+      throw new Error(sanitizeErrorText(netErr && netErr.message ? netErr.message : "Failed to fetch"));
+    }
     var txt = await res.text();
     var data = safeJsonParse(txt, {});
     if (!res.ok) {
-      var msg = (data && (data.msg || data.error_description || data.error || data.message)) || ("HTTP " + res.status);
-      var err = new Error(msg);
+      var rawMsg = (data && (data.msg || data.error_description || data.message || data.error)) || ("HTTP " + res.status);
+      var err = new Error(sanitizeErrorText(rawMsg));
       err.status = res.status;
-      err.data = data;
       throw err;
     }
     return data;
+  }
+
+  async function callRpc(fnName, params, token) {
+    return await reqJson(SUPABASE_URL + "/rest/v1/rpc/" + fnName, {
+      method: "POST",
+      headers: authHeaders(token),
+      body: JSON.stringify(params || {})
+    });
   }
 
   async function ensureValidToken() {
@@ -153,26 +188,94 @@
     return Array.isArray(rows) && rows[0] ? rows[0] : null;
   }
 
-  async function redeemCode(payload) {
-    var data = await reqJson(API_BASE + "/redeem-code", {
+  function randomCreds() {
+    var rnd = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    var pw = "Mr1_" + Math.random().toString(36).slice(2, 12) + "_" + Math.random().toString(36).slice(2, 10);
+    return { email: "stu_" + rnd + "@mr1-edu.app", password: pw };
+  }
+
+  async function ensureAuthForCode(fullName, groupName) {
+    var existingTok = await ensureValidToken();
+    var existingSess = getSession();
+    if (existingTok && existingSess && existingSess.user) {
+      return existingSess;
+    }
+
+    var saved = lsGet(STU_CRED_KEY, null);
+    if (saved && saved.email && saved.password) {
+      try {
+        var loginData = await reqJson(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: authHeaders(null),
+          body: JSON.stringify({ email: saved.email, password: saved.password })
+        });
+        if (loginData && loginData.access_token) {
+          return {
+            access_token: loginData.access_token,
+            refresh_token: loginData.refresh_token,
+            expires_at: Math.floor(Date.now() / 1000) + Number(loginData.expires_in || 86400),
+            user: loginData.user,
+            profile: null
+          };
+        }
+      } catch (_) {}
+    }
+
+    var creds = randomCreds();
+    var regData = await reqJson(SUPABASE_URL + "/auth/v1/signup", {
       method: "POST",
       headers: authHeaders(null),
       body: JSON.stringify({
-        code: String(payload.code || "").trim(),
-        full_name: String(payload.fullName || "").trim(),
-        group_name: String(payload.groupName || "").trim(),
-        device_id: getDeviceId()
+        email: creds.email,
+        password: creds.password,
+        data: {
+          full_name: String(fullName || "").trim() || "طالب MR1",
+          group_name: String(groupName || "").trim() || "تانية بكالوريا"
+        }
       })
     });
-    var sess = {
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 86400),
-      user: data.user,
-      profile: data.profile || null,
-      code_info: data.code_info || null
+    lsSet(STU_CRED_KEY, creds);
+
+    if (!regData || !regData.access_token) {
+      var tokData = await reqJson(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: authHeaders(null),
+        body: JSON.stringify({ email: creds.email, password: creds.password })
+      });
+      return {
+        access_token: tokData.access_token,
+        refresh_token: tokData.refresh_token,
+        expires_at: Math.floor(Date.now() / 1000) + Number(tokData.expires_in || 86400),
+        user: tokData.user,
+        profile: null
+      };
+    }
+
+    return {
+      access_token: regData.access_token,
+      refresh_token: regData.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + Number(regData.expires_in || 86400),
+      user: regData.user,
+      profile: null
     };
+  }
+
+  async function redeemCode(payload) {
+    var codeVal = String((payload && payload.code) || "").trim();
+    if (!codeVal) throw new Error("أدخل كود الدخول أولاً.");
+
+    var sess = await ensureAuthForCode(payload.fullName, payload.groupName);
+    var res = await callRpc("redeem_student_code", {
+      p_code: codeVal,
+      p_full_name: String(payload.fullName || "").trim(),
+      p_group_name: String(payload.groupName || "تانية بكالوريا").trim(),
+      p_device_id: getDeviceId()
+    }, sess.access_token);
+
+    sess.profile = (res && res.profile) || null;
+    sess.code_info = (res && res.code_info) || null;
     setSession(sess);
+
     await flushLocalToCloud().catch(function () {});
     await pullCloudState().catch(function () {});
     return sess;
@@ -180,19 +283,18 @@
 
   async function upgradeCode(code) {
     var token = await ensureValidToken();
-    if (!token) throw new Error("يجب تسجيل الدخول أولاً");
-    var data = await reqJson(API_BASE + "/upgrade-code", {
-      method: "POST",
-      headers: authHeaders(token),
-      body: JSON.stringify({ code: String(code || "").trim(), device_id: getDeviceId() })
-    });
+    if (!token) throw new Error("يجب تسجيل الدخول أولاً.");
+    var data = await callRpc("upgrade_student_code", {
+      p_code: String(code || "").trim(),
+      p_device_id: getDeviceId()
+    }, token);
     var s = getSession();
-    if (s && data.profile) {
+    if (s && data && data.profile) {
       s.profile = data.profile;
-      s.code_info = {
+      s.code_info = data.code_info || {
         code: data.profile.access_code,
         plan_type: data.profile.plan_type,
-        expires_at: data.expires_at || null
+        expires_at: data.profile.access_expires_at || null
       };
       setSession(s);
     }
@@ -226,8 +328,8 @@
     setSession(sess);
     sess.profile = await fetchOwnProfile(sess.access_token, sess.user.id).catch(function () { return null; });
     setSession(sess);
-    await flushLocalToCloud();
-    await pullCloudState();
+    await flushLocalToCloud().catch(function () {});
+    await pullCloudState().catch(function () {});
     return sess;
   }
 
@@ -250,9 +352,9 @@
     setSession(sess);
     sess.profile = await fetchOwnProfile(sess.access_token, sess.user.id).catch(function () { return null; });
     setSession(sess);
-    await flushLocalToCloud();
-    await pullCloudState();
-    fetch(API_BASE + "/sync-ping", { method: "POST", headers: authHeaders(sess.access_token) }).catch(function () {});
+    await flushLocalToCloud().catch(function () {});
+    await pullCloudState().catch(function () {});
+    callRpc("sync_my_ping", {}, sess.access_token).catch(function () {});
     return sess;
   }
 
@@ -283,7 +385,7 @@
   async function updateProfile(patch) {
     var token = await ensureValidToken();
     var s = getSession();
-    if (!token || !s || !s.user) throw new Error("يجب تسجيل الدخول أولاً");
+    if (!token || !s || !s.user) throw new Error("يجب تسجيل الدخول أولاً.");
     var clean = {};
     if (patch.full_name) clean.full_name = String(patch.full_name).trim();
     if (patch.group_name) clean.group_name = String(patch.group_name).trim();
@@ -339,7 +441,7 @@
           updated_at: new Date().toISOString()
         })
       });
-      fetch(API_BASE + "/sync-ping", { method: "POST", headers: authHeaders(token) }).catch(function () {});
+      callRpc("sync_my_ping", {}, token).catch(function () {});
     } catch (_) {}
   }
 
@@ -371,7 +473,7 @@
           updated_at: new Date().toISOString()
         })
       });
-      fetch(API_BASE + "/sync-ping", { method: "POST", headers: authHeaders(token) }).catch(function () {});
+      callRpc("sync_my_ping", {}, token).catch(function () {});
     } catch (_) {}
   }
 
@@ -451,39 +553,55 @@
 
   async function claimTeacher(passcode) {
     var token = await ensureValidToken();
-    if (!token) throw new Error("يجب تسجيل الدخول أولاً");
-    var data = await reqJson(API_BASE + "/claim-teacher", {
-      method: "POST",
-      headers: authHeaders(token),
-      body: JSON.stringify({ passcode: passcode || "" })
-    });
-    if (data && data.profile) {
-      var s = getSession();
-      if (s) {
-        s.profile = data.profile;
-        setSession(s);
-      }
+    if (!token) throw new Error("يجب تسجيل الدخول أولاً.");
+    var ok = await callRpc("verify_and_claim_teacher", { p_passcode: String(passcode || "") }, token);
+    if (!ok) {
+      throw new Error("كود المشرف غير صحيح.");
     }
-    return data;
+    var prof = await refreshProfile();
+    return { ok: true, profile: prof };
   }
 
   async function getTeacherSummary() {
     var token = await ensureValidToken();
-    if (!token) throw new Error("يجب تسجيل الدخول أولاً");
-    return await reqJson(API_BASE + "/teacher-summary", {
-      method: "GET",
-      headers: authHeaders(token)
-    });
+    if (!token) throw new Error("يجب تسجيل الدخول أولاً.");
+    return await callRpc("admin_get_dashboard", {}, token);
   }
 
   async function teacherAction(payload) {
     var token = await ensureValidToken();
-    if (!token) throw new Error("يجب تسجيل الدخول أولاً");
-    return await reqJson(API_BASE + "/teacher-action", {
-      method: "POST",
-      headers: authHeaders(token),
-      body: JSON.stringify(payload || {})
-    });
+    if (!token) throw new Error("يجب تسجيل الدخول أولاً.");
+    var act = payload && payload.action;
+    if (act === "generate_codes") {
+      return await callRpc("admin_generate_codes", {
+        p_plan_type: payload.plan_type,
+        p_count: Number(payload.count || 1),
+        p_note: String(payload.note || "")
+      }, token);
+    }
+    if (act === "code_action") {
+      return await callRpc("admin_code_action", {
+        p_code_id: payload.code_id,
+        p_op: payload.op,
+        p_minutes: Number(payload.minutes || 15)
+      }, token);
+    }
+    if (act === "update_student" || act === "reset_student_progress" || act === "delete_student") {
+      return await callRpc("admin_student_action", {
+        p_action: act,
+        p_student_id: payload.student_id,
+        p_full_name: payload.full_name || null,
+        p_group_name: payload.group_name || null,
+        p_student_code: payload.student_code || null,
+        p_target: payload.target || "all"
+      }, token);
+    }
+    if (act === "update_passcode") {
+      return await callRpc("admin_update_passcode", {
+        p_new_passcode: String(payload.new_passcode || "")
+      }, token);
+    }
+    throw new Error("إجراء غير معروف.");
   }
 
   function updateAccountNavUI() {
@@ -501,6 +619,67 @@
       btn.classList.remove("logged");
       btn.textContent = "حسابي";
       btn.setAttribute("href", getBasePrefix() + "account.html");
+    }
+  }
+
+  /* ---------- أيقونة "حسابي" السفلية الثابتة ---------- */
+  function formatCountdown(remSec) {
+    var mins = String(Math.floor(remSec / 60)).padStart(2, "0");
+    var secs = String(remSec % 60).padStart(2, "0");
+    return mins + ":" + secs;
+  }
+
+  function renderBottomAccountBtn() {
+    if (typeof document === "undefined" || !document.body) return;
+    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
+    var page = document.body.getAttribute("data-page") || "";
+    var existing = document.getElementById("mr1BottomAcc");
+    if (page === "account") {
+      if (existing) existing.remove();
+      return;
+    }
+
+    var btn = existing;
+    if (!btn) {
+      btn = document.createElement("a");
+      btn.id = "mr1BottomAcc";
+      btn.className = "mr1-bottom-acc";
+      btn.setAttribute("aria-label", "حسابي — عرض الاشتراك والوقت المتبقي");
+      document.body.appendChild(btn);
+    }
+
+    var base = getBasePrefix();
+    btn.setAttribute("href", base + "account.html");
+
+    var s = getSession();
+    var iconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
+    var expMs = getSessionExpiryMs();
+    var isSup = s && s.profile && s.profile.role === "teacher";
+
+    btn.classList.remove("logged", "trial", "urgent", "paid");
+    if (!s || !s.user) {
+      btn.innerHTML = '<span class="ba-ico">' + iconSvg + '</span><span class="ba-txt"><span class="ba-title">حسابي</span><span class="ba-meta">دخول بالكود</span></span>';
+      return;
+    }
+
+    btn.classList.add("logged");
+    var rawName = (s.profile && s.profile.full_name) || "حسابي";
+    var first = String(rawName).trim().split(/\s+/)[0] || "حسابي";
+    var safeName = first.replace(/</g, "&lt;");
+
+    if (isSup) {
+      btn.classList.add("paid");
+      btn.innerHTML = '<span class="ba-ico">' + iconSvg + '</span><span class="ba-txt"><span class="ba-title">حسابي · ' + safeName + '</span><span class="ba-meta">المشرف الرئيسي ✓</span></span>';
+    } else if (expMs) {
+      var remSec = Math.max(0, Math.floor((expMs - Date.now()) / 1000));
+      btn.classList.add("trial");
+      if (remSec <= 180) btn.classList.add("urgent");
+      btn.innerHTML = '<span class="ba-ico">' + iconSvg + '</span><span class="ba-txt"><span class="ba-title">حسابي · ' + safeName + '</span><span class="ba-meta">⏳ متبقي ' + formatCountdown(remSec) + '</span></span>';
+    } else {
+      btn.classList.add("paid");
+      var plan = (s.profile && s.profile.plan_type) || "";
+      var metaLbl = plan === "term2_100" ? "الترم الثاني ✓" : "اشتراك مفعل ✓";
+      btn.innerHTML = '<span class="ba-ico">' + iconSvg + '</span><span class="ba-txt"><span class="ba-title">حسابي · ' + safeName + '</span><span class="ba-meta">' + metaLbl + '</span></span>';
     }
   }
 
@@ -636,6 +815,7 @@
   }
 
   function renderTrialTimerPill() {
+    renderBottomAccountBtn();
     var topIn = document.querySelector(".top-in");
     if (!topIn) return;
     var pill = document.getElementById("mr1TrialPill");
@@ -659,9 +839,7 @@
       if (nav && nav.parentNode === topIn) topIn.insertBefore(pill, nav.nextSibling);
       else topIn.appendChild(pill);
     }
-    var mins = String(Math.floor(remSec / 60)).padStart(2, "0");
-    var secs = String(remSec % 60).padStart(2, "0");
-    pill.textContent = "⏳ " + mins + ":" + secs;
+    pill.textContent = "⏳ " + formatCountdown(remSec);
     pill.classList.toggle("urgent", remSec <= 180);
   }
 
@@ -692,11 +870,11 @@
       var cur = getSession();
       if (!cur || !cur.access_token) return;
       ensureValidToken().then(function (tok) {
-        if (!tok) return;
-        return reqJson(API_BASE + "/session-status", { method: "GET", headers: authHeaders(tok) });
+        if (!tok) return null;
+        return callRpc("get_my_session_status", {}, tok);
       }).then(function (st) {
         if (!st) return;
-        if (st.valid === false) {
+        if (st.valid === false && (st.revoked || st.expired)) {
           handleExpiredSession(st.revoked ? "تم إيقاف الكود من الإدارة." : "انتهت مدة الكود التجريبي! اشترك الآن بـ 50 جنيه للفتح الكامل.");
         } else if (st.profile) {
           var ss = getSession();
@@ -709,7 +887,7 @@
       }).catch(function () {});
     };
 
-    setTimeout(checkServer, 600);
+    setTimeout(checkServer, 700);
     setInterval(checkServer, 45000);
   }
 
@@ -770,7 +948,7 @@
 
           '<div class="mr1-gate-login">' +
             '<h3>تسجيل الدخول بالكود</h3>' +
-            '<p class="sub">حسابات المنصة مخصّصة للطلاب عبر <b>كود التفعيل</b> (ومنه دخول المشرف الرئيسي عند إدخال بيانات المشرف). لو أول مرة تستخدم الكود، اكتب اسمك وصفك.</p>' +
+            '<p class="sub">حسابات المنصة مخصّصة للطلاب عبر <b>كود التفعيل</b> (ويُفتح حساب المشرف الرئيسي تلقائيًا عند إدخال كود المشرف). لو أول مرة تستخدم الكود، اكتب اسمك وصفك.</p>' +
             '<div class="mr1-gmsg' + (forcedErrMsg ? " show err" : "") + '" id="gMsg">' + (forcedErrMsg ? forcedErrMsg.replace(/</g, "&lt;") : "") + '</div>' +
             '<form id="gCodeForm">' +
               '<div class="mr1-gf">' +
@@ -1000,6 +1178,7 @@
   };
 
   updateAccountNavUI();
+  renderBottomAccountBtn();
   setupLessonAutoTracking();
   enforcePdfProtection();
   initEntryAuthGate();
@@ -1010,6 +1189,7 @@
       refreshProfile().then(function () {
         pullCloudState();
         enforcePdfProtection();
+        renderBottomAccountBtn();
       }).catch(function () {});
     }, 350);
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr1-web-lessons-v10';
+const CACHE_NAME = 'mr1-web-lessons-v11';
 
 const PRECACHE_ASSETS = [
   './',
@@ -161,8 +161,9 @@ self.addEventListener('fetch', function (event) {
 
   var isNav = req.mode === 'navigate' ||
     (req.headers.get('accept') || '').indexOf('text/html') !== -1;
+  var isCodeAsset = /\.(js|css)$/i.test(url.pathname);
 
-  if (isNav) {
+  if (isNav || isCodeAsset) {
     event.respondWith(
       fetch(req).then(function (res) {
         if (res && res.ok) {
@@ -172,7 +173,7 @@ self.addEventListener('fetch', function (event) {
         return res;
       }).catch(function () {
         return caches.match(req).then(function (cached) {
-          return cached || caches.match('./index.html');
+          return cached || (isNav ? caches.match('./index.html') : undefined);
         });
       })
     );

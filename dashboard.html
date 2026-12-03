@@ -70,13 +70,13 @@
     <form id="dashCodeForm">
       <div class="f-grp">
         <label for="dAdminCode">كود المشرف الرئيسي</label>
-        <input id="dAdminCode" class="mr1-code-inp" type="text" required placeholder="MR1-ADMIN-2026">
+        <input id="dAdminCode" class="mr1-code-inp" type="password" required autocomplete="off" placeholder="أدخل كود المشرف">
       </div>
       <button class="btn btn-sun" type="submit" style="width:100%">دخول إلى لوحة المشرف</button>
     </form>
 
     <form id="dashLoginForm" style="display:none">
-      <div class="f-grp"><label for="dLoginEmail">البريد الإلكتروني للمشرف</label><input id="dLoginEmail" type="email" required placeholder="royalmohand44@gmail.com"></div>
+      <div class="f-grp"><label for="dLoginEmail">البريد الإلكتروني للمشرف</label><input id="dLoginEmail" type="email" required placeholder="name@example.com"></div>
       <div class="f-grp"><label for="dLoginPass">كلمة المرور</label><input id="dLoginPass" type="password" required minlength="6" placeholder="••••••••"></div>
       <button class="btn btn-sun" type="submit" style="width:100%">دخول بالإيميل</button>
       <div style="margin-top:10px;text-align:center">
@@ -85,8 +85,8 @@
     </form>
 
     <form id="dashSignupForm" style="display:none">
-      <div class="f-grp"><label for="dRegName">اسم المشرف</label><input id="dRegName" type="text" required placeholder="م. مهند"></div>
-      <div class="f-grp"><label for="dRegEmail">البريد الإلكتروني</label><input id="dRegEmail" type="email" required placeholder="royalmohand44@gmail.com"></div>
+      <div class="f-grp"><label for="dRegName">اسم المشرف</label><input id="dRegName" type="text" required placeholder="الاسم الكامل"></div>
+      <div class="f-grp"><label for="dRegEmail">البريد الإلكتروني</label><input id="dRegEmail" type="email" required placeholder="name@example.com"></div>
       <div class="f-grp"><label for="dRegPass">كلمة المرور</label><input id="dRegPass" type="password" required minlength="6" placeholder="••••••••"></div>
       <button class="btn btn-sun" type="submit" style="width:100%">إنشاء الحساب والمتابعة</button>
     </form>
@@ -106,7 +106,7 @@
     </form>
   </div>
 
-  <!-- لوحة المعلم الفعلية -->
+  <!-- لوحة المشرف الفعلية -->
   <div id="teacherPanel" style="display:none">
     <div class="kpi-grid">
       <div class="kpi accent">
@@ -276,7 +276,7 @@
     <div style="display:flex;align-items:center;gap:14px">
       <span class="foot-logo"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
       <div>
-        <p><b>دروس تطبيقات الويب</b> — لوحة المعلم وإدارة الأكواد</p>
+        <p><b>دروس البرمجة والذكاء الاصطناعي</b> — لوحة المشرف الرئيسي</p>
         <p style="color:#9C93BF">توليد الأكواد ومراقبة الطلاب لحظيًا.</p>
       </div>
     </div>
@@ -285,7 +285,7 @@
       <a href="lessons.html">خريطة المنهج</a>
       <a href="review.html">بنك الأسئلة</a>
       <a href="account.html">حسابي</a>
-      <a href="dashboard.html">لوحة المعلم</a>
+      <a href="dashboard.html">لوحة المشرف</a>
       <a href="about.html">عن الموقع</a>
     </div>
   </div>
@@ -659,11 +659,11 @@
   $("#dashCodeForm").addEventListener("submit", async function(e){
     e.preventDefault();
     try{
-      showMsg($("#dashAuthMsg"), "info", "جارٍ التحقق من كود المعلم…");
+      showMsg($("#dashAuthMsg"), "info", "جارٍ التحقق من كود المشرف…");
       await Cloud.redeemCode({ code: $("#dAdminCode").value });
       loadDashboard();
     }catch(err){
-      showMsg($("#dashAuthMsg"), "err", err.message || "كود المعلم غير صحيح");
+      showMsg($("#dashAuthMsg"), "err", err.message || "كود المشرف غير صحيح");
     }
   });
 
@@ -682,7 +682,7 @@
     e.preventDefault();
     try{
       showMsg($("#dashAuthMsg"), "info", "جارٍ إنشاء الحساب…");
-      await Cloud.signUp({ fullName: $("#dRegName").value, groupName: "هيئة التدريس", email: $("#dRegEmail").value, password: $("#dRegPass").value });
+      await Cloud.signUp({ fullName: $("#dRegName").value, groupName: "إدارة المنصة", email: $("#dRegEmail").value, password: $("#dRegPass").value });
       loadDashboard();
     }catch(err){
       showMsg($("#dashAuthMsg"), "err", err.message || "خطأ في التسجيل");
@@ -692,11 +692,11 @@
   $("#claimForm").addEventListener("submit", async function(e){
     e.preventDefault();
     try{
-      showMsg($("#claimMsg"), "info", "جارٍ التحقق من كود المعلم…");
+      showMsg($("#claimMsg"), "info", "جارٍ التحقق من كود المشرف…");
       await Cloud.claimTeacher($("#teacherCodeInput").value);
       loadDashboard();
     }catch(err){
-      showMsg($("#claimMsg"), "err", err.message || "كود المعلم غير صحيح");
+      showMsg($("#claimMsg"), "err", err.message || "كود المشرف غير صحيح");
     }
   });
 
@@ -705,7 +705,7 @@
     try{
       await Cloud.teacherAction({ action: "update_passcode", new_passcode: $("#newPasscodeInput").value });
       $("#newPasscodeInput").value = "";
-      showMsg($("#secMsg"), "ok", "تم تحديث كود المعلم بنجاح ✓");
+      showMsg($("#secMsg"), "ok", "تم تحديث كود المشرف بنجاح ✓");
     }catch(err){
       showMsg($("#secMsg"), "err", err.message || "تعذر تحديث الكود");
     }
