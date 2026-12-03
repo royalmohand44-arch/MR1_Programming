@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>أمثلة محلولة وتطبيق عملي — الدرس 3-1 | MR1</title>
+<meta name="description" content="المثال المحلول وسؤال على نمط الامتحان (نشر صورة) وتطبيق الطقس في الطبقات الثلاث">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-3-1/06-full-example.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="أمثلة محلولة وتطبيق عملي — الدرس 3-1 | MR1">
+<meta property="og:description" content="المثال المحلول وسؤال على نمط الامتحان (نشر صورة) وتطبيق الطقس في الطبقات الثلاث">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أمثلة محلولة وتطبيق عملي — الدرس 3-1 | MR1">
+<meta name="twitter:description" content="المثال المحلول وسؤال على نمط الامتحان (نشر صورة) وتطبيق الطبقات الثلاث">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson31.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html" class="on">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="07-exercises.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-1</a><span class="sep">/</span>
+      <b>الفصل 6 · أمثلة محلولة وتطبيق عملي</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-web-app.html" aria-label="ماهية تطبيق الويب">1</a>
+      <a href="02-three-layers.html" aria-label="الطبقات الثلاث">2</a>
+      <a href="03-request-flow.html" aria-label="تدفق الطبقات الثلاث">3</a>
+      <a href="04-familiar-apps.html" aria-label="تطبيقات الويب المألوفة">4</a>
+      <a href="05-engineer-design.html" aria-label="فكّر كمهندس">5</a>
+      <a href="06-full-example.html" class="on" aria-label="أمثلة وتطبيق عملي">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s6">
+      <div class="sec-h"><span class="sec-n">6</span><h2>أمثلة محلولة وتطبيق عملي</h2></div>
+      <p class="sec-sub">المثال المحلول، سؤال الامتحان (6 درجات)، وتطبيق الطقس</p>
+
+      <h3 class="h3"><span class="k">1</span> المثال المحلول</h3>
+      <div class="card" style="background:#FFF7F8;border-color:#F5B7C0">
+        <h4 class="h4" style="margin-top:0">✎ (1) صح أم خطأ؟ (○) أو (×)</h4>
+        <ul class="ul">
+          <li><b>أ.</b> الواجهة الأمامية هي مكوّن الشاشة الذي يراه المستخدمون مباشرة. ← <span class="tag t-ok">○ صحيحة</span> — ده تعريف الواجهة الأمامية بالظبط.</li>
+          <li><b>ب.</b> الواجهة الخلفية هي الجزء الذي يعمل على المتصفح. ← <span class="tag t-bad">× خاطئة</span> — الواجهة الخلفية بتعمل على <b>الخادم</b>، لا على المتصفح.</li>
+          <li><b>جـ.</b> قاعدة البيانات هي نظام ينظم البيانات ويخزنها ويديرها. ← <span class="tag t-ok">○ صحيحة</span> — تعريف صحيح لقاعدة البيانات.</li>
+          <li><b>د.</b> يعمل تطبيق الويب بالواجهة الأمامية وحدها. ← <span class="tag t-bad">× خاطئة</span> — يعمل تطبيق الويب بثلاث طبقات: الواجهة الأمامية، والواجهة الخلفية، وقاعدة البيانات.</li>
+        </ul>
+
+        <h4 class="h4">✎ (2) اربط كل وصف بالمصطلح الأنسب</h4>
+        <ul class="ul" style="margin-bottom:0">
+          <li><b>1 ·</b> الجزء المسؤول عن المعالجة من جانب الخادم التي لا يراها المستخدمون ← <b>الواجهة الخلفية</b>.</li>
+          <li><b>2 ·</b> مكوّن الشاشة الذي يتفاعل معه المستخدمون مباشرة ← <b>الواجهة الأمامية</b>.</li>
+          <li><b>3 ·</b> نظام ينظم البيانات ويخزنها ويديرها ← <b>قاعدة البيانات</b>.</li>
+        </ul>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> سؤال على نمط الامتحان (6 درجات)</h3>
+      <div class="think">
+        <div class="think-h"><span class="b">📝</span> اشرح كيف تتعاون الطبقات الثلاث لتطبيق الويب عندما ينشر المستخدم صورة على تطبيق تواصل اجتماعي [6 درجات]</div>
+        <p>أشر في إجابتك إلى دور: <b>الواجهة الأمامية</b>، و<b>الواجهة الخلفية</b>، و<b>قاعدة البيانات</b>. اكتب إجابتك في دماغك الأول ثم افتح الحل النموذجي:</p>
+        <details>
+          <summary>اعرض الإجابة النموذجية الكاملة (6 درجات)</summary>
+          <div class="ans">
+            <b>1) دور الواجهة الأمامية (درجتان):</b> تعرض شاشة النشر على المتصفح وتستقبل الصورة والتعليق اللذين أدخلهما المستخدم، ثم ترسلهما كطلب إلى الواجهة الخلفية، وبعد انتهاء المعالجة تعرض المنشور الجديد للمستخدم في الخط الزمني.<br>
+            <b>2) دور الواجهة الخلفية (درجتان):</b> تستقبل الطلب على الخادم، وتتحقق من صلاحية المستخدم وتطبق قواعد النشر (مثل تحديد الجمهور المستهدف وإعداد الإشعارات الفورية)، ثم تطلب من طبقة البيانات حفظ المنشور والصورة وتجهّز رد التأكيد.<br>
+            <b>3) دور قاعدة البيانات (درجتان):</b> تحفظ بيانات المنشور والصورة وسجل المستخدم وعلاقات المتابعة وتوفّرها عند طلبها لعرضها في الخط الزمني.
+          </div>
+        </details>
+      </div>
+
+      <h3 class="h3"><span class="k">3</span> طبّق ما تعلمته: تطبيق الطقس</h3>
+      <p class="p">يتيح تطبيق طقس للمستخدمين كتابة اسم مدينة ورؤية توقعات الطقس. باستخدام نموذج الطبقات الثلاث، سمِّ أي طبقة تقوم بكل مهمة:</p>
+
+      <div class="sim">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b"><svg class="ic" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9z"/></svg></span> تطبيق عملي: تطبيق الطقس</div>
+          <button class="btn btn-sm btn-paper" id="weatherReset31">إعادة</button>
+        </div>
+        <div class="pick" id="weatherPick31">
+          <div class="pick-it" data-a="fe">
+            <span class="q">1 · أخذ اسم المدينة الذي يكتبه المستخدم وعرض التوقعات له</span>
+            <div class="pick-btns">
+              <button class="pick-b" data-v="fe">أمامية</button>
+              <button class="pick-b" data-v="be">خلفية</button>
+              <button class="pick-b" data-v="db">بيانات</button>
+            </div>
+            <span class="pick-fb"><b>الواجهة الأمامية</b> هي المسؤولة عن شاشة الإدخال وعرض النتيجة.</span>
+          </div>
+          <div class="pick-it" data-a="be">
+            <span class="q">2 · البحث عن بيانات التوقعات وتنسيقها بناءً على اسم المدينة</span>
+            <div class="pick-btns">
+              <button class="pick-b" data-v="fe">أمامية</button>
+              <button class="pick-b" data-v="be">خلفية</button>
+              <button class="pick-b" data-v="db">بيانات</button>
+            </div>
+            <span class="pick-fb"><b>الواجهة الخلفية</b> تستقبل الطلب، تبحث وتطلب البيانات أو تتواصل مع خدمة الطقس وتجهّز النتيجة.</span>
+          </div>
+          <div class="pick-it" data-a="db">
+            <span class="q">3 · تخزين التوقعات السابقة وبيانات المدن</span>
+            <div class="pick-btns">
+              <button class="pick-b" data-v="fe">أمامية</button>
+              <button class="pick-b" data-v="be">خلفية</button>
+              <button class="pick-b" data-v="db">بيانات</button>
+            </div>
+            <span class="pick-fb"><b>قاعدة البيانات</b> تحفظ التوقعات السابقة وتوفرها عند الاستعلام.</span>
+          </div>
+        </div>
+        <div class="note blue" style="margin-bottom:0">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+          <div><b>مهمة لا يمكن للواجهة الأمامية القيام بها وحدها:</b> تخزين توقعات الطقس السابقة لجميع المدن والمستخدمين والبحث المركزي الآمن فيها — ده يحتاج الواجهة الخلفية وقاعدة البيانات.</div>
+        </div>
+      </div>
+
+      <h3 class="h3"><span class="k">4</span> تأمّل وتحدّ نفسك</h3>
+      <div class="think">
+        <div class="think-h"><span class="b">⭐</span> سؤال تأمّل + تحدٍّ</div>
+        <p><b>تأمّل:</b> أي طبقة تعتقد أن فشلها يكون أكثر وضوحًا للمستخدم عندما يحدث خطأ ما، ولماذا؟<br><b>تحدّ:</b> اذكر خدمة واحدة عبر الإنترنت تستخدمها وصف ما تقوم به واجهتها الأمامية وواجهتها الخلفية وقاعدة بياناتها.</p>
+        <details>
+          <summary>شوف نموذج للتأمل والتحدي</summary>
+          <div class="ans">
+            <b>إجابة التأمّل:</b> غالبًا فشل <b>الواجهة الأمامية</b> هو الأكثر وضوحًا مباشرةً لأنها الجزء الذي يراه المستخدم على الشاشة (مثل شاشة بيضاء أو زر لا يعمل أو تخطيط مكسور). لكن حتى لو فشلت <b>الواجهة الخلفية</b> أو <b>قاعدة البيانات</b>، يظهر للمستخدم رسالة خطأ أو عدم ظهور البيانات في الواجهة الأمامية!<br>
+            <b>مثال للتحدّي (خدمة حجز تذاكر قطار/سينما):</b><br>
+            • <b>الواجهة الأمامية:</b> عرض المقاعد المتاحة وشاشة اختيار التذكرة والدفع.<br>
+            • <b>الواجهة الخلفية:</b> التحقق من عدم حجز المقعد لشخص آخر، حساب السعر، ومعالجة الدفع.<br>
+            • <b>قاعدة البيانات:</b> حفظ جدول الرحلات، حالة المقاعد، وتذاكر المستخدمين.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="05-engineer-design.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">فكّر كمهندس</span>
+      </a>
+      <a class="nx" href="07-exercises.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">تمارين</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-web-app.html">ماهية تطبيق الويب</a></li>
+      <li><a href="02-three-layers.html">الطبقات الثلاث</a></li>
+      <li><a href="03-request-flow.html">تدفق الطبقات الثلاث</a></li>
+      <li><a href="04-familiar-apps.html">تطبيقات الويب المألوفة</a></li>
+      <li><a href="05-engineer-design.html">فكّر كمهندس</a></li>
+      <li><a href="06-full-example.html" class="on">أمثلة وتطبيق عملي</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-1</b> · البنية العامة لتطبيقات الويب<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson31.js"></script>
+</body>
+</html>
