@@ -288,4 +288,13 @@
       'الإجابات: (1) العميل · (2) الخادم · (3) HTTP · (4) HTTPS</div>';
     fillFb.classList.add('show');
   });
+
+  /* ---------- تسجيل Service Worker (PWA) ---------- */
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      var m = $('link[rel="manifest"]');
+      var swUrl = m ? m.getAttribute('href').replace(/manifest\.webmanifest$/, 'sw.js') : './sw.js';
+      navigator.serviceWorker.register(swUrl).catch(function(){});
+    });
+  }
 })();

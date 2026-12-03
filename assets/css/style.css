@@ -54,6 +54,18 @@ code,direction{ltr}
 }
 .nav a:hover{background:rgba(36,18,79,.07);color:var(--ink)}
 .nav a.on{background:var(--ink);color:#fff}
+.ig-btn{
+  width:38px;height:38px;flex:none;border-radius:12px;
+  display:inline-grid;place-items:center;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);
+  text-decoration:none;transition:transform .12s,box-shadow .12s,background .15s,color .15s
+}
+.ig-btn:hover{
+  background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);
+  color:#fff;transform:translateY(-1px);box-shadow:0 4px 0 var(--ink)
+}
+.ig-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .prog{height:4px;background:rgba(36,18,79,.08)}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--gold));transition:width .1s linear}
 
@@ -417,9 +429,16 @@ td code{font-family:var(--mono);font-size:12.5px;background:rgba(36,18,79,.06);p
 .foot-logo img{width:80px;height:auto}
 .foot p{font-size:13px;line-height:1.7}
 .foot b{color:#fff}
-.foot-links{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+.foot-links{display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
 .foot-links a{text-decoration:none;color:#C9C1E4}
 .foot-links a:hover{color:var(--sun)}
+.foot-links a.foot-ig{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);
+  color:#fff;font-weight:700;transition:background .15s,border-color .15s,color .15s
+}
+.foot-links a.foot-ig:hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ===================== استجابة ===================== */
