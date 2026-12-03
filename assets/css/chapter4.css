@@ -54,6 +54,8 @@ body.ch4 .nav-lessons-btn.on,body.ch4 .nav-lessons-btn[aria-expanded="true"]{
 }
 body.ch4 .nav-lessons-btn .ld-badge{background:#051B26;color:#FFFFFF}
 body.ch4 .nav-lessons-btn.on .ld-badge,body.ch4 .nav-lessons-btn[aria-expanded="true"] .ld-badge{background:#0A2233;color:#FFB703}
+body.ch4 .nav a.nav-acc{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#FFFFFF}
+body.ch4 .nav a.nav-acc.logged{background:rgba(16,185,129,.18);border-color:#10B981;color:#A7F3D0}
 body.ch4 .ig-btn{
   background:rgba(255,255,255,.1);
   border-color:rgba(255,255,255,.25);

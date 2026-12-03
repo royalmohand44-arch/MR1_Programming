@@ -24,6 +24,21 @@
     answers: {} // { qId: chosenIndex }
   };
 
+  function hydrateSavedBank() {
+    if (!window.MR1Cloud || !window.MR1Cloud.getLocalQuizzes) return;
+    var qz = window.MR1Cloud.getLocalQuizzes();
+    var saved = qz && qz['bank-unit3'];
+    if (saved && saved.details && saved.details.answers && typeof saved.details.answers === 'object') {
+      state.answers = Object.assign({}, saved.details.answers);
+      if (saved.details.examMode) {
+        state.examMode = Boolean(saved.details.examMode);
+        state.revealed = Boolean(saved.details.revealed);
+        if ($('#examModeToggle')) $('#examModeToggle').checked = state.examMode;
+      }
+    }
+  }
+  hydrateSavedBank();
+
   function esc(s) {
     return String(s)
       .replace(/&/g, '&amp;')
@@ -211,6 +226,16 @@
       examBar.classList.toggle('show', state.examMode && !state.revealed);
       $('#examBarInfo').textContent = 'تمت الإجابة على ' + solved + ' من ' + total + ' سؤال';
     }
+
+    if (window.MR1Cloud && window.MR1Cloud.syncQuizAttempt && !state._hydrating) {
+      window.MR1Cloud.syncQuizAttempt('bank-unit3', correct, total, {
+        solved: solved,
+        examMode: state.examMode,
+        revealed: state.revealed,
+        answers: state.answers,
+        byLesson: byLesson
+      });
+    }
   }
 
   // ربط أزرار الفلاتر للأسئلة الاختيارية
@@ -286,7 +311,17 @@
     $('#printBankBtn').addEventListener('click', function () { window.print(); });
   }
 
+  window.addEventListener('mr1:cloud-synced', function () {
+    state._hydrating = true;
+    hydrateSavedBank();
+    renderMcqs();
+    updateDashboard();
+    state._hydrating = false;
+  });
+
+  state._hydrating = true;
   renderMcqs();
   renderEssays();
   updateDashboard();
+  state._hydrating = false;
 })();

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>حسابي وتقدّمي السحابي — دروس تطبيقات الويب | MR1</title>
+<meta name="description" content="حساب الطالب في منصة MR1: حفظ التقدّم ونتائج الاختبارات ومزامنتها سحابيًا عبر أجهزتك.">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/mr1-logo.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/portal.css">
+</head>
+<body id="top" data-page="account">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">7</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="account.html" class="nav-acc on" id="navAccBtn">حسابي</a>
+      <a href="about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="dashboard.html" style="flex:none">لوحة المعلم</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="portal-wrap">
+  <nav class="crumbs" aria-label="مسار التنقل">
+    <a href="index.html">الرئيسية</a><span class="sep">/</span><b>حسابي وتقدّمي السحابي</b>
+  </nav>
+
+  <section class="portal-hero" id="accHero">
+    <span class="eyebrow">الحساب الشخصي · المزامنة السحابية</span>
+    <h1 id="accHeroTitle">سجّل دخولك لحفظ تقدّمك</h1>
+    <p id="accHeroSub">اربط تقدّمك في الفصول ونتائج التمارين وبنك الأسئلة بحسابك السحابي، وتابع دراستك من أي جهاز.</p>
+    <div class="portal-hero-acts" id="accHeroActs" style="display:none">
+      <button class="btn btn-sun btn-sm" id="syncNowBtn" type="button">مزامنة الآن</button>
+      <a class="btn btn-paper btn-sm" id="goTeacherBtn" href="dashboard.html" style="display:none">فتح لوحة المعلم</a>
+      <button class="btn btn-paper btn-sm" id="logoutBtn" type="button">تسجيل الخروج</button>
+    </div>
+  </section>
+
+  <div id="authSection" class="auth-box">
+    <div class="auth-tabs">
+      <button class="auth-tab on" type="button" data-auth-tab="login">تسجيل الدخول</button>
+      <button class="auth-tab" type="button" data-auth-tab="signup">حساب طالب جديد</button>
+    </div>
+    <div id="authMsg" class="msg-box"></div>
+
+    <form id="loginForm">
+      <div class="f-grp">
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input id="loginEmail" type="email" required placeholder="student@example.com" autocomplete="email">
+      </div>
+      <div class="f-grp">
+        <label for="loginPass">كلمة المرور</label>
+        <input id="loginPass" type="password" required minlength="6" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-sun" type="submit" style="width:100%">دخول ومزامنة التقدّم</button>
+    </form>
+
+    <form id="signupForm" style="display:none">
+      <div class="f-grp">
+        <label for="regName">الاسم الكامل</label>
+        <input id="regName" type="text" required placeholder="أحمد محمد علي">
+      </div>
+      <div class="f-row2">
+        <div class="f-grp">
+          <label for="regGroup">المجموعة / الفصل</label>
+          <input id="regGroup" type="text" required value="الصف الأول" placeholder="مثال: 1/أ">
+        </div>
+        <div class="f-grp">
+          <label for="regCode">كود الطالب (اختياري)</label>
+          <input id="regCode" type="text" placeholder="مثال: STD-105">
+        </div>
+      </div>
+      <div class="f-grp">
+        <label for="regEmail">البريد الإلكتروني</label>
+        <input id="regEmail" type="email" required placeholder="student@example.com" autocomplete="email">
+      </div>
+      <div class="f-grp">
+        <label for="regPass">كلمة المرور (6 أحرف على الأقل)</label>
+        <input id="regPass" type="password" required minlength="6" placeholder="••••••••" autocomplete="new-password">
+      </div>
+      <button class="btn btn-sun" type="submit" style="width:100%">إنشاء الحساب وبدء المزامنة</button>
+    </form>
+
+    <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)">
+      <span>هل أنت المعلم المشرف؟</span>
+      <a href="dashboard.html" style="font-weight:700;color:var(--ink)">انتقل إلى لوحة المتابعة ←</a>
+    </div>
+  </div>
+
+  <div id="studentBoard" style="display:none">
+    <div class="kpi-grid">
+      <div class="kpi accent">
+        <small>إجمالي إتمام المنهج</small>
+        <b id="stProgPct">0%</b>
+        <div class="sub" id="stProgCount">0 من 56 فصل</div>
+      </div>
+      <div class="kpi">
+        <small>نتيجة بنك الأسئلة (الوحدة 3)</small>
+        <b id="stBankScore">—</b>
+        <div class="sub" id="stBankSub">لم يُسجّل بعد</div>
+      </div>
+      <div class="kpi">
+        <small>المجموعة / الفصل</small>
+        <b id="stGroupVal" style="font-size:1.5rem">—</b>
+        <div class="sub" id="stCodeVal">بدون كود طالب</div>
+      </div>
+      <div class="kpi">
+        <small>حالة المزامنة السحابية</small>
+        <b id="stSyncState" style="font-size:1.45rem;color:var(--good)">متزامن ✓</b>
+        <div class="sub" id="stSyncTime">تم الحفظ سحابيًا</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>تقدّمك في الدروس السبعة</h2>
+        <a class="btn btn-sm btn-paper" href="review.html">افتح بنك الأسئلة</a>
+      </div>
+      <div class="prog-grid" id="stLessonsGrid"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>بيانات الحساب والتعديل</h2>
+        <a class="btn btn-sm btn-paper" href="dashboard.html">بوابة المعلم</a>
+      </div>
+      <div id="profileMsg" class="msg-box"></div>
+      <form id="profileForm">
+        <div class="f-row2">
+          <div class="f-grp">
+            <label for="edName">الاسم الكامل</label>
+            <input id="edName" type="text" required>
+          </div>
+          <div class="f-grp">
+            <label for="edGroup">المجموعة / الفصل</label>
+            <input id="edGroup" type="text" required>
+          </div>
+        </div>
+        <div class="f-row2">
+          <div class="f-grp">
+            <label for="edCode">كود الطالب</label>
+            <input id="edCode" type="text" placeholder="اختياري">
+          </div>
+          <div class="f-grp" style="justify-content:flex-end">
+            <button class="btn btn-sun" type="submit">حفظ البيانات سحابيًا</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">خريطة المنهج</a>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="account.html">حسابي</a>
+      <a href="dashboard.html">لوحة المعلم</a>
+      <a href="about.html">عن الموقع</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/cloud.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s) };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)) };
+  var Cloud = window.MR1Cloud;
+  if(!Cloud) return;
+
+  function showMsg(el, type, txt){
+    if(!el) return;
+    el.className = "msg-box show " + type;
+    el.textContent = txt;
+  }
+
+  $$("[data-auth-tab]").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var mode = tab.getAttribute("data-auth-tab");
+      $$("[data-auth-tab]").forEach(function(x){ x.classList.toggle("on", x === tab) });
+      $("#loginForm").style.display = mode === "login" ? "block" : "none";
+      $("#signupForm").style.display = mode === "signup" ? "block" : "none";
+      $("#authMsg").className = "msg-box";
+    });
+  });
+
+  function renderAccount(){
+    var s = Cloud.getSession();
+    var logged = Boolean(s && s.user);
+    $("#authSection").style.display = logged ? "none" : "block";
+    $("#studentBoard").style.display = logged ? "block" : "none";
+    $("#accHeroActs").style.display = logged ? "flex" : "none";
+
+    if(!logged){
+      $("#accHeroTitle").textContent = "سجّل دخولك لحفظ تقدّمك";
+      $("#accHeroSub").textContent = "اربط تقدّمك في الفصول ونتائج التمارين وبنك الأسئلة بحسابك السحابي، وتابع دراستك من أي جهاز.";
+      return;
+    }
+
+    var p = s.profile || {};
+    var name = p.full_name || (s.user.user_metadata && s.user.user_metadata.full_name) || s.user.email;
+    var isTeacher = p.role === "teacher";
+    $("#accHeroTitle").textContent = "أهلاً، " + name;
+    $("#accHeroSub").textContent = isTeacher
+      ? "حساب معلم مفعّل — يمكنك إدارة ومتابعة جميع الطلاب من لوحة المعلم."
+      : "حسابك متصل بالسحابة؛ كل فصل تقرأه أو اختبار تحلّه يتم حفظه تلقائيًا.";
+    $("#goTeacherBtn").style.display = isTeacher ? "inline-flex" : "none";
+
+    $("#stGroupVal").textContent = p.group_name || "الصف الأول";
+    $("#stCodeVal").textContent = p.student_code ? ("كود الطالب: " + p.student_code) : "بدون كود طالب";
+    $("#edName").value = name || "";
+    $("#edGroup").value = p.group_name || "الصف الأول";
+    $("#edCode").value = p.student_code || "";
+
+    var prog = Cloud.getLocalProgress();
+    var quizzes = Cloud.getLocalQuizzes();
+    var doneTotal = Object.keys(prog).length;
+    var pct = Math.min(100, Math.round((doneTotal / 56) * 100));
+    $("#stProgPct").textContent = pct + "%";
+    $("#stProgCount").textContent = doneTotal + " من 56 فصل";
+
+    var bankQ = quizzes["bank-unit3"];
+    if(bankQ && bankQ.total_questions > 0){
+      var bPct = Math.round((bankQ.score / bankQ.total_questions) * 100);
+      $("#stBankScore").textContent = bankQ.score + " / " + bankQ.total_questions;
+      $("#stBankSub").textContent = "الدقة: " + bPct + "%";
+    } else {
+      $("#stBankScore").textContent = "—";
+      $("#stBankSub").textContent = "لم تبدأ بعد";
+    }
+
+    $("#stLessonsGrid").innerHTML = Cloud.LESSONS_META.map(function(l){
+      var done = Object.keys(prog).filter(function(k){ return k.indexOf(l.code + "/") === 0 }).length;
+      var lp = Math.min(100, Math.round((done / l.chapters) * 100));
+      var q = quizzes["lesson-" + l.code];
+      var qTxt = (q && q.total_questions > 0) ? ("تمارين الدرس: " + q.score + " / " + q.total_questions) : "لم تُحل التمارين بعد";
+      return '<div class="prog-card' + (l.unit===4?" ch4":"") + '">' +
+        '<div class="prog-top"><span class="prog-code">الدرس ' + l.code + '</span><b>' + lp + '%</b></div>' +
+        '<b style="font-size:15px">' + l.title + '</b>' +
+        '<div class="prog-bar"><i style="width:' + lp + '%"></i></div>' +
+        '<div class="prog-meta"><span>' + done + ' / ' + l.chapters + ' فصول</span><span>' + qTxt + '</span></div>' +
+        '<div style="display:flex;gap:8px;margin-top:4px">' +
+          '<a class="ld-open" href="lesson-' + l.code + '/index.html">فتح الدرس</a>' +
+          '<a class="ld-pdf" href="assets/pdf/mr1-lesson-' + l.code + '.pdf" download="MR1-Lesson-' + l.code + '.pdf">PDF</a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  $("#loginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var msg = $("#authMsg");
+    try{
+      showMsg(msg, "info", "جارٍ تسجيل الدخول والمزامنة…");
+      await Cloud.signIn({ email: $("#loginEmail").value, password: $("#loginPass").value });
+      renderAccount();
+    }catch(err){
+      showMsg(msg, "err", "تعذر تسجيل الدخول: " + (err.message || "تأكد من البريد وكلمة المرور"));
+    }
+  });
+
+  $("#signupForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var msg = $("#authMsg");
+    try{
+      showMsg(msg, "info", "جارٍ إنشاء الحساب وربط التقدّم…");
+      await Cloud.signUp({
+        fullName: $("#regName").value,
+        groupName: $("#regGroup").value,
+        studentCode: $("#regCode").value,
+        email: $("#regEmail").value,
+        password: $("#regPass").value
+      });
+      renderAccount();
+    }catch(err){
+      showMsg(msg, "err", "تعذر إنشاء الحساب: " + (err.message || "تحقق من البيانات"));
+    }
+  });
+
+  $("#profileForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    var msg = $("#profileMsg");
+    try{
+      showMsg(msg, "info", "جارٍ حفظ البيانات…");
+      await Cloud.updateProfile({
+        full_name: $("#edName").value,
+        group_name: $("#edGroup").value,
+        student_code: $("#edCode").value
+      });
+      showMsg(msg, "ok", "تم حفظ بياناتك سحابيًا بنجاح ✓");
+      renderAccount();
+    }catch(err){
+      showMsg(msg, "err", err.message || "فشل تحديث البيانات");
+    }
+  });
+
+  $("#syncNowBtn").addEventListener("click", async function(){
+    $("#stSyncState").textContent = "جارٍ المزامنة…";
+    await Cloud.flushLocalToCloud();
+    await Cloud.pullCloudState();
+    $("#stSyncState").textContent = "متزامن ✓";
+    $("#stSyncTime").textContent = "آخر مزامنة: الآن";
+    renderAccount();
+  });
+
+  $("#logoutBtn").addEventListener("click", async function(){
+    await Cloud.signOut();
+    renderAccount();
+  });
+
+  window.addEventListener("mr1:cloud-synced", renderAccount);
+  renderAccount();
+})();
+</script>
+</body>
+</html>

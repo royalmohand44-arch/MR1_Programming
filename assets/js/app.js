@@ -169,8 +169,11 @@
         '</div>' +
         '<div id="ldContent"></div>' +
         '<div class="ld-foot">' +
-          '<span><b>المراجعة الشاملة:</b> اختبر نفسك أو حمّل بنك الأسئلة بصيغة PDF</span>' +
-          '<a class="btn btn-sun btn-sm" href="' + base + 'review.html">افتح بنك الأسئلة</a>' +
+          '<span><b>المراجعة والحساب:</b> اختبر نفسك أو تابع تقدّمك السحابي</span>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<a class="btn btn-paper btn-sm" href="' + base + 'account.html">حسابي وتقدّمي</a>' +
+            '<a class="btn btn-sun btn-sm" href="' + base + 'review.html">بنك الأسئلة</a>' +
+          '</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(drawer);
@@ -185,10 +188,12 @@
 
     function renderCard(l){
       var isCur = activeDir === l.dir;
+      var prog = (window.MR1Cloud && window.MR1Cloud.getLocalProgress) ? window.MR1Cloud.getLocalProgress() : {};
+      var doneCount = l.chapters.filter(function(ch){ return prog[l.code + '/' + ch[0]]; }).length;
       return '<div class="ld-card' + (l.unit===4?' ch4':'') + (isCur?' active':'') + '">' +
         '<div class="ld-card-top">' +
           '<span class="ld-code">الدرس ' + l.code + '</span>' +
-          (isCur ? '<span class="ld-cur">الدرس الحالي</span>' : '') +
+          (doneCount ? '<span class="ld-cur">مكتمل ' + doneCount + '/8</span>' : (isCur ? '<span class="ld-cur">الدرس الحالي</span>' : '')) +
         '</div>' +
         '<h3>' + l.title + '</h3>' +
         '<p>' + l.desc + '</p>' +
