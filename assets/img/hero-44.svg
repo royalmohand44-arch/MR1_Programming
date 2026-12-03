@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <linearGradient id="bg44" x1="0" y1="0" x2="360" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13253F"/>
+      <stop offset="100%" stop-color="#091526"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="332" height="272" rx="28" fill="url(#bg44)" stroke="#FFB703" stroke-opacity=".45" stroke-width="2"/>
+  <!-- PDCA Loop -->
+  <circle cx="132" cy="150" r="64" stroke="#22D3EE" stroke-opacity=".35" stroke-width="4" stroke-dasharray="10 6"/>
+  <rect x="100" y="64" width="64" height="32" rx="10" fill="#22D3EE"/>
+  <text x="132" y="84" text-anchor="middle" fill="#091526" font-family="sans-serif" font-size="11" font-weight="800">P · Plan</text>
+  <rect x="164" y="134" width="64" height="32" rx="10" fill="#FFB703"/>
+  <text x="196" y="154" text-anchor="middle" fill="#091526" font-family="sans-serif" font-size="11" font-weight="800">D · Do</text>
+  <rect x="100" y="204" width="64" height="32" rx="10" fill="#10B981"/>
+  <text x="132" y="224" text-anchor="middle" fill="#091526" font-family="sans-serif" font-size="11" font-weight="800">C · Check</text>
+  <rect x="36" y="134" width="64" height="32" rx="10" fill="#FF6B35"/>
+  <text x="68" y="154" text-anchor="middle" fill="#091526" font-family="sans-serif" font-size="11" font-weight="800">A · Act</text>
+  <text x="132" y="154" text-anchor="middle" fill="#E0F2FE" font-family="sans-serif" font-size="11" font-weight="700">PDCA</text>
+  <!-- A/B Comparison Panel -->
+  <rect x="246" y="62" width="82" height="176" rx="16" fill="#102238" stroke="#38BDF8" stroke-opacity=".55" stroke-width="2"/>
+  <text x="287" y="84" text-anchor="middle" fill="#FFB703" font-family="sans-serif" font-size="11" font-weight="800">A / B TEST</text>
+  <rect x="258" y="98" width="58" height="44" rx="9" fill="#183454" stroke="#22D3EE" stroke-width="1.5"/>
+  <rect x="268" y="114" width="38" height="14" rx="7" fill="#22D3EE"/>
+  <text x="287" y="124" text-anchor="middle" fill="#091526" font-family="sans-serif" font-size="9" font-weight="800">A · 14%</text>
+  <rect x="258" y="154" width="58" height="44" rx="9" fill="#183454" stroke="#10B981" stroke-width="2"/>
+  <rect x="268" y="170" width="38" height="14" rx="7" fill="#10B981"/>
+  <text x="287" y="180" text-anchor="middle" fill="#091526" font-family="sans-serif" font-size="9" font-weight="800">B · 23%</text>
+  <text x="287" y="220" text-anchor="middle" fill="#A7F3D0" font-family="sans-serif" font-size="9.5" font-weight="700">WINNER: B</text>
+</svg>

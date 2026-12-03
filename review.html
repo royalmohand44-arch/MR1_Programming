@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFC72C">
-<title>المراجعة النهائية وبنك الأسئلة (70 سؤال) — الفصل الثالث | MR1</title>
-<meta name="description" content="بنك الأسئلة الشامل للفصل الثالث: 50 سؤال اختيار من متعدد بمستويات متدرجة + 20 سؤال مقالي تحليلي مع إمكانية تحميل PDF بهوية MR1.">
+<title>المراجعة النهائية وبنك الأسئلة — الفصل الثالث | MR1</title>
+<meta name="description" content="بنك الأسئلة الشامل للفصل الثالث: أسئلة اختيار من متعدد بمستويات متدرجة وأسئلة مقالية تحليلية مع إمكانية تحميل PDF بهوية MR1.">
 <meta property="og:url" content="https://mr1-programming.vercel.app/review.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
-<meta property="og:title" content="المراجعة النهائية وبنك الأسئلة (70 سؤال) — الفصل الثالث | MR1">
-<meta property="og:description" content="بنك الأسئلة الشامل للفصل الثالث: 50 سؤال اختيار من متعدد بمستويات متدرجة + 20 سؤال مقالي تحليلي مع إمكانية تحميل PDF بهوية MR1.">
+<meta property="og:title" content="المراجعة النهائية وبنك الأسئلة — الفصل الثالث | MR1">
+<meta property="og:description" content="بنك الأسئلة الشامل للفصل الثالث: أسئلة اختيار من متعدد بمستويات متدرجة وأسئلة مقالية تحليلية مع إمكانية تحميل PDF بهوية MR1.">
 <meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="المراجعة النهائية وبنك الأسئلة (70 سؤال) — الفصل الثالث | MR1">
-<meta name="twitter:description" content="بنك الأسئلة الشامل للفصل الثالث: 50 سؤال اختيار من متعدد بمستويات متدرجة + 20 سؤال مقالي تحليلي مع إمكانية تحميل PDF بهوية MR1.">
+<meta name="twitter:title" content="المراجعة النهائية وبنك الأسئلة — الفصل الثالث | MR1">
+<meta name="twitter:description" content="بنك الأسئلة الشامل للفصل الثالث: أسئلة اختيار من متعدد بمستويات متدرجة وأسئلة مقالية تحليلية مع إمكانية تحميل PDF بهوية MR1.">
 <meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,9 +39,11 @@
     <nav class="nav" id="nav">
       <a href="index.html">الرئيسية</a>
       <a href="lessons.html">خريطة المنهج</a>
-      <a href="lesson-3-1/index.html">الدرس 3-1</a>
-      <a href="lesson-3-2/index.html">الدرس 3-2</a>
-      <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <button class="nav-lessons-btn" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">7</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
       <a href="review.html" class="on">بنك الأسئلة</a>
       <a href="about.html">عن الموقع</a>
     </nav>
@@ -63,8 +65,8 @@
       <div class="hero-in">
         <div>
           <span class="eyebrow">الوحدة الثالثة · المراجعة النهائية الشاملة</span>
-          <h1>بنك الأسئلة الشامل<br>(70 سؤال تفاعلي + PDF)</h1>
-          <p class="lead">50 سؤال اختيار من متعدد بسيناريوهات واقعية ومستويات متدرجة، بالإضافة إلى 20 سؤال مقالي تحليلي تغطي الدروس <b>3-1</b> و<b>3-2</b> و<b>3-3</b> بالكامل — مع تصحيح ذكي وتحليل نقاط الضعف وإمكانية تحميل PDF منسّق.</p>
+          <h1>بنك الأسئلة الشامل<br>(تدريب تفاعلي + PDF)</h1>
+          <p class="lead">أسئلة اختيار من متعدد بسيناريوهات واقعية ومستويات متدرجة، بالإضافة إلى أسئلة مقالية تحليلية تغطي الدروس <b>3-1</b> و<b>3-2</b> و<b>3-3</b> بالكامل — مع تصحيح ذكي وتحليل نقاط الضعف وإمكانية تحميل PDF منسّق.</p>
           <div class="hero-cta">
             <a class="btn btn-sun btn-lg" href="#mcqSection">
               <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -76,10 +78,10 @@
             </a>
           </div>
           <ul class="hero-meta">
-            <li><b>70</b> سؤال شامل</li>
-            <li><b>50</b> اختيار من متعدد</li>
-            <li><b>20</b> سؤال مقالي</li>
-            <li><b>3</b> مستويات صعوبة</li>
+            <li><b>بنك</b> شامل تفاعلي</li>
+            <li><b>اختيار</b> من متعدد</li>
+            <li><b>أسئلة</b> مقالية تحليلية</li>
+            <li><b>مستويات</b> متدرجة</li>
           </ul>
         </div>
         <div class="hero-art" aria-hidden="true"><img src="assets/img/hero.svg" alt=""></div>
@@ -94,8 +96,8 @@
         <a class="pdf-card primary" href="assets/pdf/mr1-unit3-question-bank-full.pdf" download="MR1-Unit3-Question-Bank-Full.pdf">
           <span class="pdf-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
           <span class="pdf-meta">
-            <b>النسخة الكاملة PDF (70 سؤال + الحلول)</b>
-            <span>تضم الأسئلة الـ 70 كاملة مع الإجابة الصحيحة والتعليل ونماذج الإجابة المقالية (20 صفحة).</span>
+            <b>النسخة الكاملة PDF (الأسئلة + الحلول)</b>
+            <span>تضم أسئلة البنك كاملة مع الإجابة الصحيحة والتعليل ونماذج الإجابة المقالية (20 صفحة).</span>
           </span>
         </a>
         <a class="pdf-card" href="assets/pdf/mr1-unit3-question-bank-exam.pdf" download="MR1-Unit3-Question-Bank-Exam.pdf">
@@ -140,23 +142,23 @@
     </section>
 
     <section class="sec" id="mcqSection">
-      <div class="sec-h"><span class="sec-n">1</span><h2>أولاً: أسئلة الاختيار من متعدد (50 سؤال)</h2></div>
-      <p class="sec-sub">أسئلة عملية وتشخيص أعطال موزعة على 3 مستويات صعوبة — المعروض حاليًا: <b id="mcqCount">50 من 50</b></p>
+      <div class="sec-h"><span class="sec-n">1</span><h2>أولاً: أسئلة الاختيار من متعدد</h2></div>
+      <p class="sec-sub">أسئلة عملية وتشخيص أعطال بمستويات صعوبة متدرجة — المعروض حاليًا: <b id="mcqCount">—</b></p>
 
       <div class="filters" aria-label="تصفية أسئلة الاختيار">
         <div class="f-row">
           <span class="f-lbl">حسب الدرس:</span>
-          <button class="f-btn on" data-mf-lesson="all" type="button">الكل (50)</button>
-          <button class="f-btn" data-mf-lesson="3-1" type="button">3-1 · البنية العامة (16)</button>
-          <button class="f-btn" data-mf-lesson="3-2" type="button">3-2 · طرق الاتصال (17)</button>
-          <button class="f-btn" data-mf-lesson="3-3" type="button">3-3 · الواجهة الأمامية (17)</button>
+          <button class="f-btn on" data-mf-lesson="all" type="button">الكل</button>
+          <button class="f-btn" data-mf-lesson="3-1" type="button">3-1 · البنية العامة</button>
+          <button class="f-btn" data-mf-lesson="3-2" type="button">3-2 · طرق الاتصال</button>
+          <button class="f-btn" data-mf-lesson="3-3" type="button">3-3 · الواجهة الأمامية</button>
         </div>
         <div class="f-row">
           <span class="f-lbl">حسب المستوى:</span>
           <button class="f-btn on" data-mf-level="all" type="button">كل المستويات</button>
-          <button class="f-btn med" data-mf-level="medium" type="button">متوسط (16)</button>
-          <button class="f-btn hard" data-mf-level="hard" type="button">قوي (18)</button>
-          <button class="f-btn eng" data-mf-level="engineer" type="button">تحدّي مهندس (16)</button>
+          <button class="f-btn med" data-mf-level="medium" type="button">متوسط</button>
+          <button class="f-btn hard" data-mf-level="hard" type="button">قوي</button>
+          <button class="f-btn eng" data-mf-level="engineer" type="button">تحدّي مهندس</button>
         </div>
       </div>
 
@@ -164,31 +166,31 @@
 
       <div class="exam-submit-bar" id="examSubmitBar">
         <div>
-          <b style="color:var(--sun)">وضع الامتحان مفعّل</b> — <span id="examBarInfo">تمت الإجابة على 0 من 50 سؤال</span>
+          <b style="color:var(--sun)">وضع الامتحان مفعّل</b> — <span id="examBarInfo">تمت الإجابة على 0 سؤال</span>
         </div>
         <button class="btn btn-sun btn-sm" id="gradeExamBtn" type="button">اعتماد وتصحيح الامتحان</button>
       </div>
     </section>
 
     <section class="sec" id="essaySection">
-      <div class="sec-h"><span class="sec-n">2</span><h2>ثانيًا: الأسئلة المقالية والتحليلية (20 سؤال)</h2></div>
-      <p class="sec-sub">أسئلة تفسير ومقارنة وتشخيص أعطال وتصميم معماري مع عناصر التقييم ونموذج الإجابة — المعروض: <b id="essayCount">20 من 20</b></p>
+      <div class="sec-h"><span class="sec-n">2</span><h2>ثانيًا: الأسئلة المقالية والتحليلية</h2></div>
+      <p class="sec-sub">أسئلة تفسير ومقارنة وتشخيص أعطال وتصميم معماري مع عناصر التقييم ونموذج الإجابة — المعروض: <b id="essayCount">—</b></p>
 
       <div class="filters" aria-label="تصفية الأسئلة المقالية">
         <div class="f-row">
           <span class="f-lbl">حسب الدرس:</span>
-          <button class="f-btn on" data-ef-lesson="all" type="button">الكل (20)</button>
-          <button class="f-btn" data-ef-lesson="3-1" type="button">3-1 (5)</button>
-          <button class="f-btn" data-ef-lesson="3-2" type="button">3-2 (6)</button>
-          <button class="f-btn" data-ef-lesson="3-3" type="button">3-3 (6)</button>
-          <button class="f-btn" data-ef-lesson="شامل" type="button">أسئلة شاملة للوحدة (3)</button>
+          <button class="f-btn on" data-ef-lesson="all" type="button">الكل</button>
+          <button class="f-btn" data-ef-lesson="3-1" type="button">3-1</button>
+          <button class="f-btn" data-ef-lesson="3-2" type="button">3-2</button>
+          <button class="f-btn" data-ef-lesson="3-3" type="button">3-3</button>
+          <button class="f-btn" data-ef-lesson="شامل" type="button">أسئلة شاملة للوحدة</button>
         </div>
         <div class="f-row">
           <span class="f-lbl">حسب المستوى:</span>
           <button class="f-btn on" data-ef-level="all" type="button">كل المستويات</button>
-          <button class="f-btn med" data-ef-level="medium" type="button">متوسط (6)</button>
-          <button class="f-btn hard" data-ef-level="hard" type="button">قوي (8)</button>
-          <button class="f-btn eng" data-ef-level="engineer" type="button">تحدّي مهندس (6)</button>
+          <button class="f-btn med" data-ef-level="medium" type="button">متوسط</button>
+          <button class="f-btn hard" data-ef-level="hard" type="button">قوي</button>
+          <button class="f-btn eng" data-ef-level="engineer" type="button">تحدّي مهندس</button>
           <button class="btn btn-sm btn-paper" id="toggleEssaysBtn" type="button" style="margin-inline-start:auto">فتح كل الإجابات المقالية</button>
         </div>
       </div>
@@ -202,10 +204,10 @@
     <ol>
       <li><a href="#pdfDownloads" class="on">تحميل PDF</a></li>
       <li><a href="#dash">لوحة الأداء</a></li>
-      <li><a href="#mcqSection">50 سؤال اختياري</a></li>
-      <li><a href="#essaySection">20 سؤال مقالي</a></li>
+      <li><a href="#mcqSection">اختيار من متعدد</a></li>
+      <li><a href="#essaySection">أسئلة مقالية</a></li>
     </ol>
-    <div class="toc-foot"><b>بنك الوحدة الثالثة</b><br>70 سؤال شامل لدروس:<br>3-1 · 3-2 · 3-3</div>
+    <div class="toc-foot"><b>بنك الوحدة الثالثة</b><br>مراجعة شاملة لدروس:<br>3-1 · 3-2 · 3-3</div>
   </aside>
 </div>
 
@@ -224,6 +226,10 @@
       <a href="lesson-3-1/index.html">الدرس 3-1</a>
       <a href="lesson-3-2/index.html">الدرس 3-2</a>
       <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="lesson-4-4/index.html">الدرس 4-4</a>
       <a href="review.html">بنك الأسئلة</a>
       <a href="about.html">عن الموقع</a>
       <a href="#top">أعلى الصفحة</a>

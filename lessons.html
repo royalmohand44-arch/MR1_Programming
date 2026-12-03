@@ -27,6 +27,7 @@
 <link rel="icon" href="assets/img/mr1-logo.png">
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/chapter4.css">
 </head>
 <body id="top" data-page="lessons">
 <header class="top">
@@ -38,9 +39,11 @@
     <nav class="nav" id="nav">
       <a href="index.html">الرئيسية</a>
       <a href="lessons.html" class="on">خريطة المنهج</a>
-      <a href="lesson-3-1/index.html">الدرس 3-1</a>
-      <a href="lesson-3-2/index.html">الدرس 3-2</a>
-      <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <button class="nav-lessons-btn" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">7</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
       <a href="review.html">بنك الأسئلة</a>
       <a href="about.html">عن الموقع</a>
     </nav>
@@ -70,7 +73,7 @@
           <div class="meta">
             <span class="mtag">8 فصول</span>
             <span class="mtag">6 أدوات تفاعلية</span>
-            <span class="mtag">25 سؤال</span>
+            <span class="mtag">تمارين تفاعلية</span>
           </div>
           <span class="go">افتح الدرس
             <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -83,7 +86,7 @@
           <div class="meta">
             <span class="mtag">8 فصول</span>
             <span class="mtag">4 أدوات تفاعلية</span>
-            <span class="mtag">13 سؤال</span>
+            <span class="mtag">تمارين تفاعلية</span>
           </div>
           <span class="go">افتح الدرس
             <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -96,7 +99,7 @@
           <div class="meta">
             <span class="mtag">8 فصول</span>
             <span class="mtag">6 أدوات تفاعلية</span>
-            <span class="mtag">24 سؤال</span>
+            <span class="mtag">تمارين تفاعلية</span>
           </div>
           <span class="go">افتح الدرس
             <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -104,11 +107,11 @@
         </a>
         <a class="lcard" href="review.html" style="background:var(--tint-static)">
           <span class="lb">الوحدة 3 · المراجعة النهائية</span>
-          <h3>بنك الأسئلة الشامل (70 سؤال + PDF)</h3>
-          <p>50 سؤال اختيار من متعدد + 20 سؤال مقالي بمستويات متدرجة، مع تحليل نقاط الضعف ونسختي PDF للتحميل.</p>
+          <h3>بنك الأسئلة الشامل (تفاعلي + PDF)</h3>
+          <p>أسئلة اختيار من متعدد وأسئلة مقالية بمستويات متدرجة، مع تحليل نقاط الضعف ونسختي PDF للتحميل.</p>
           <div class="meta">
-            <span class="mtag">50 اختياري</span>
-            <span class="mtag">20 مقالي</span>
+            <span class="mtag">اختيار من متعدد</span>
+            <span class="mtag">أسئلة مقالية</span>
             <span class="mtag">نسختا PDF</span>
           </div>
           <span class="go">افتح بنك الأسئلة
@@ -129,7 +132,7 @@
             <tr><td><b>4</b></td><td><a href="lesson-3-1/04-familiar-apps.html" style="font-weight:700;text-decoration:none">تطبيقات الويب المألوفة</a></td><td>مواقع الفيديو، التواصل الاجتماعي، والتجارة الإلكترونية على نفس البنية</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>5</b></td><td><a href="lesson-3-1/05-engineer-design.html" style="font-weight:700;text-decoration:none">فكّر كمهندس</a></td><td>تطبيق العيادة: توزيع المسؤوليات، تشخيص عطل الأوقات، وفصل الطبقات</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>6</b></td><td><a href="lesson-3-1/06-full-example.html" style="font-weight:700;text-decoration:none">أمثلة وتطبيق عملي</a></td><td>المثال المحلول، سؤال الامتحان (نشر صورة)، وتطبيق الطقس</td><td><span class="tag t-ok">متاح</span></td></tr>
-            <tr><td><b>7</b></td><td><a href="lesson-3-1/07-exercises.html" style="font-weight:700;text-decoration:none">تمارين</a></td><td>25 سؤال من ملف الدرس بتصحيح فوري وشرح لسبب الإجابة</td><td><span class="tag t-ok">متاح</span></td></tr>
+            <tr><td><b>7</b></td><td><a href="lesson-3-1/07-exercises.html" style="font-weight:700;text-decoration:none">تمارين</a></td><td>تمارين تفاعلية بتصحيح فوري وشرح لسبب الإجابة</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>8</b></td><td><a href="lesson-3-1/08-summary.html" style="font-weight:700;text-decoration:none">الخلاصة والمعجم</a></td><td>كل الدرس في صفحة واحدة + إجابة السؤال الرئيسي ومعجم المصطلحات</td><td><span class="tag t-ok">متاح</span></td></tr>
           </tbody>
         </table>
@@ -147,7 +150,7 @@
             <tr><td><b>4</b></td><td><a href="lesson-3-2/04-status-codes.html" style="font-weight:700;text-decoration:none">رموز الحالة</a></td><td>الخادم بيقولك إيه؟ 200 و 404 و 500 ومين المسؤول في كل حالة</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>5</b></td><td><a href="lesson-3-2/05-api-json.html" style="font-weight:700;text-decoration:none">API و JSON</a></td><td>العقد وصيغة الكلام: دور واجهة برمجة التطبيقات وصيغة تبادل البيانات</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>6</b></td><td><a href="lesson-3-2/06-full-example.html" style="font-weight:700;text-decoration:none">مثال متكامل</a></td><td>كل حاجة مع بعض: رحلة تسجيل الدخول من أول ضغطة لآخر ملف</td><td><span class="tag t-ok">متاح</span></td></tr>
-            <tr><td><b>7</b></td><td><a href="lesson-3-2/07-exercises.html" style="font-weight:700;text-decoration:none">تمارين</a></td><td>اختبر فهمك: أسئلة من ملف الدرس بتصحيح فوري وشرح لسبب الإجابة</td><td><span class="tag t-ok">متاح</span></td></tr>
+            <tr><td><b>7</b></td><td><a href="lesson-3-2/07-exercises.html" style="font-weight:700;text-decoration:none">تمارين</a></td><td>اختبر فهمك: تمارين تفاعلية بتصحيح فوري وشرح لسبب الإجابة</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>8</b></td><td><a href="lesson-3-2/08-summary.html" style="font-weight:700;text-decoration:none">الخلاصة والمعجم</a></td><td>كل الدرس في صفحة واحدة + معجم المصطلحات الأساسية</td><td><span class="tag t-ok">متاح</span></td></tr>
           </tbody>
         </table>
@@ -165,21 +168,66 @@
             <tr><td><b>4</b></td><td><a href="lesson-3-3/04-responsive.html" style="font-weight:700;text-decoration:none">التصميم المتجاوب</a></td><td>تخطيط بيتغيّر تلقائيًا مع حجم الشاشة + نهج الأولوية للجوال</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>5</b></td><td><a href="lesson-3-3/05-frameworks.html" style="font-weight:700;text-decoration:none">المكتبات وأطر العمل</a></td><td>React و Vue و Next.js: الفرق بين مكتبة وإطار، وإمتى تختار إيه</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>6</b></td><td><a href="lesson-3-3/06-full-example.html" style="font-weight:700;text-decoration:none">مثال متكامل</a></td><td>صفحة مكتبة: قائمة كتب وبحث فوري — الطبقات الثلاثة في مشروع واحد</td><td><span class="tag t-ok">متاح</span></td></tr>
-            <tr><td><b>7</b></td><td><a href="lesson-3-3/07-exercises.html" style="font-weight:700;text-decoration:none">تمارين</a></td><td>24 سؤال من ملف الدرس: صح/خطأ، مطابقة، فراغات، اختيار تقنية، واختيار متعدد</td><td><span class="tag t-ok">متاح</span></td></tr>
+            <tr><td><b>7</b></td><td><a href="lesson-3-3/07-exercises.html" style="font-weight:700;text-decoration:none">تمارين</a></td><td>تمارين متنوعة: صح/خطأ، مطابقة، فراغات، اختيار تقنية، واختيار متعدد</td><td><span class="tag t-ok">متاح</span></td></tr>
             <tr><td><b>8</b></td><td><a href="lesson-3-3/08-summary.html" style="font-weight:700;text-decoration:none">الخلاصة والمعجم</a></td><td>الفكرة الرئيسة وإجابة السؤال الرئيسي + معجم 10 مصطلحات</td><td><span class="tag t-ok">متاح</span></td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="h3" style="margin-top:30px"><span class="k">4</span> خطة المنهج</h3>
-      <p class="p">المنهج ماشي بالوحدة، وكل درس بيتضاف في صفحة مستقلة بالترتيب.</p>
+      <h3 class="h3" style="margin-top:34px"><span class="k">4</span> دروس وفصول الفصل الرابع (4-1 إلى 4-4)</h3>
+      <p class="p" style="margin-top:4px;font-size:14px;color:var(--ink-3)">تصميم الوسائط وتجربة المستخدم وطرق التقييم والتحسين التكراري — 32 فصلًا متاحًا بهوية استوديو التصميم.</p>
+      <div class="lgrid" style="margin-top:14px">
+        <a class="lcard ch4-card" href="lesson-4-1/index.html">
+          <span class="lb">الوحدة 4 · الدرس 1</span>
+          <h3>أنواع الوسائط وخصائصها</h3>
+          <p>مقارنة الوسائط الخمس، نقاط القوة والقيود للمواقع، واختيار مزيج الوسائط وفق الغرض والجمهور.</p>
+          <div class="meta"><span class="mtag">8 فصول</span><span class="mtag">6 أدوات تفاعلية</span><span class="mtag">متاح</span></div>
+          <span class="go">افتح الدرس 4-1 <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="lcard ch4-card" href="lesson-4-2/index.html">
+          <span class="lb">الوحدة 4 · الدرس 2</span>
+          <h3>تصميم المعلومات وتجربة المستخدم</h3>
+          <p>شخصية المستخدم (Persona)، المخطط الهيكلي (Wireframe)، مبادئ CRAP، التصميم المتمحور حول المستخدم UCD، وإمكانية الوصول.</p>
+          <div class="meta"><span class="mtag">8 فصول</span><span class="mtag">6 أدوات تفاعلية</span><span class="mtag">متاح</span></div>
+          <span class="go">افتح الدرس 4-2 <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="lcard ch4-card" href="lesson-4-3/index.html">
+          <span class="lb">الوحدة 4 · الدرس 3</span>
+          <h3>طرق تقييم المواقع الإلكترونية</h3>
+          <p>التقييم النوعي والكمي، تحليلات الويب (PV، معدل الارتداد، CVR)، والتقييم الإرشادي (الاتساق، منع الأخطاء، وضوح الحالة).</p>
+          <div class="meta"><span class="mtag">8 فصول</span><span class="mtag">6 أدوات تفاعلية</span><span class="mtag">متاح</span></div>
+          <span class="go">افتح الدرس 4-3 <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+        </a>
+        <a class="lcard ch4-card" href="lesson-4-4/index.html">
+          <span class="lb">الوحدة 4 · الدرس 4</span>
+          <h3>عملية التحسين التكراري للمواقع</h3>
+          <p>دورة PDCA، أنماط التفكير التصميمي الخمسة غير الخطية، وتصميم اختبارات A/B المنضبطة.</p>
+          <div class="meta"><span class="mtag">8 فصول</span><span class="mtag">6 أدوات تفاعلية</span><span class="mtag">متاح</span></div>
+          <span class="go">افتح الدرس 4-4 <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+        </a>
+      </div>
+
+      <h3 class="h3" style="margin-top:30px"><span class="k">5</span> خطة المنهج الكاملة</h3>
+      <p class="p">المنهج ماشي بالوحدة، وكل درس متاح في صفحة مستقلة بالترتيب.</p>
       <ol class="msteps" style="margin-top:12px">
         <li><b>الوحدة 3 · الدرس 1 — متاح</b><br>البنية العامة لتطبيقات الويب: الواجهة الأمامية والخلفية وقاعدة البيانات.</li>
         <li><b>الوحدة 3 · الدرس 2 — متاح</b><br>طرق اتصال تطبيقات الويب: إزاي الصفحة بتوصل للجهاز أصلاً.</li>
         <li><b>الوحدة 3 · الدرس 3 — متاح</b><br>أساسيات تقنية الواجهة الأمامية: إيه اللي الصفحة نفسها اتبنت بيه.</li>
-        <li><b>المراجعة النهائية وبنك الأسئلة (70 سؤال + PDF) — متاح</b><br><a href="review.html" style="font-weight:700;text-decoration:underline">بنك الأسئلة الشامل للفصل الثالث</a>: 50 اختياري + 20 مقالي + تحميل PDF.</li>
-        <li><b>الفصل الرابع (4 دروس) — قريبًا</b><br>هيتم إضافته تباعًا بنفس الهيكل والأدوات التفاعلية.</li>
+        <li><b>المراجعة النهائية وبنك الأسئلة الشامل (تفاعلي + PDF) — متاح</b><br><a href="review.html" style="font-weight:700;text-decoration:underline">بنك الأسئلة الشامل للفصل الثالث</a>: أسئلة اختيار من متعدد ومقالية + تحميل PDF.</li>
+        <li><b>الفصل الرابع (4-1 إلى 4-4) — متاح الآن</b><br>الوسائط، تجربة المستخدم وCRAP، التقييم النوعي والكمي، والتحسين التكراري (PDCA وA/B).</li>
       </ol>
+
+      <h3 class="h3" style="margin-top:30px"><span class="k">↓</span> تحميل الدروس بصيغة PDF</h3>
+      <p class="p">ملفات PDF منظّمة ومرتّبة بدون تداخل صفحات للمذاكرة والطباعة:</p>
+      <div class="pdf-lib">
+        <a class="pdf-dl" href="assets/pdf/mr1-lesson-3-1.pdf" download="MR1-Lesson-3-1.pdf"><span class="pdf-dl-meta"><small>الدرس 3-1</small><b>البنية العامة لتطبيقات الويب</b></span><span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span></a>
+        <a class="pdf-dl" href="assets/pdf/mr1-lesson-3-2.pdf" download="MR1-Lesson-3-2.pdf"><span class="pdf-dl-meta"><small>الدرس 3-2</small><b>طرق اتصال تطبيقات الويب</b></span><span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span></a>
+        <a class="pdf-dl" href="assets/pdf/mr1-lesson-3-3.pdf" download="MR1-Lesson-3-3.pdf"><span class="pdf-dl-meta"><small>الدرس 3-3</small><b>أساسيات تقنية الواجهة الأمامية</b></span><span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span></a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-1.pdf" download="MR1-Lesson-4-1.pdf"><span class="pdf-dl-meta"><small>الدرس 4-1</small><b>أنواع الوسائط وخصائصها</b></span><span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span></a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-2.pdf" download="MR1-Lesson-4-2.pdf"><span class="pdf-dl-meta"><small>الدرس 4-2</small><b>تصميم المعلومات وتجربة المستخدم</b></span><span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span></a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-3.pdf" download="MR1-Lesson-4-3.pdf"><span class="pdf-dl-meta"><small>الدرس 4-3</small><b>طرق تقييم المواقع الإلكترونية</b></span><span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span></a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-4.pdf" download="MR1-Lesson-4-4.pdf"><span class="pdf-dl-meta"><small>الدرس 4-4</small><b>عملية التحسين التكراري للمواقع</b></span><span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span></a>
+      </div>
     </section>
   </main>
 </div>
@@ -199,6 +247,10 @@
       <a href="lesson-3-1/index.html">الدرس 3-1</a>
       <a href="lesson-3-2/index.html">الدرس 3-2</a>
       <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="lesson-4-4/index.html">الدرس 4-4</a>
       <a href="review.html">بنك الأسئلة</a>
       <a href="lesson-3-3/07-exercises.html">تمارين</a>
       <a href="about.html">عن الموقع</a>

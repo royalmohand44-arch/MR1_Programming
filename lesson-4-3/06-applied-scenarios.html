@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>تحدّي المؤشر الواحد والاختبار النوعي — الدرس 4-3 | MR1</title>
+<meta name="description" content="تحليل مفاضلة اختيار مؤشر واحد وتصميم اختبار نوعي سريع لصفحة ذات معدل ارتداد مرتفع.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-3/06-applied-scenarios.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="تحدّي المؤشر الواحد والاختبار النوعي — الدرس 4-3 | MR1">
+<meta property="og:description" content="تحليل مفاضلة اختيار مؤشر واحد وتصميم اختبار نوعي سريع لصفحة ذات معدل ارتداد مرتفع.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تحدّي المؤشر الواحد والاختبار النوعي — الدرس 4-3 | MR1">
+<meta name="twitter:description" content="تحليل مفاضلة اختيار مؤشر واحد وتصميم اختبار نوعي سريع لصفحة ذات معدل ارتداد مرتفع.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l43">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn on" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">4-3</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="../assets/pdf/mr1-lesson-4-3.pdf" download="MR1-Lesson-4-3.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-3</a><span class="sep">/</span><b>الفصل 6 · تحدّي المؤشر الواحد</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-qualitative-vs-quantitative.html" aria-label="التقييم النوعي والكمي">1</a>
+      <a href="02-web-analytics.html" aria-label="تحليلات الويب (PV / الارتداد / CVR)">2</a>
+      <a href="03-heuristic-evaluation.html" aria-label="التقييم الإرشادي (Heuristic)">3</a>
+      <a href="04-engineer-bookstore.html" aria-label="فكّر كمهندس: متجر الكتب والمدرسة">4</a>
+      <a href="05-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">5</a>
+      <a href="06-applied-scenarios.html" class="on" aria-label="تحدّي المؤشر الواحد والاختبار">6</a>
+      <a href="07-exercises.html" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">6</span><h2>فكّر وتحدَّ نفسك: قرارات التقييم</h2></div>
+      <p class="sec-sub">مفاضلة المؤشرات وتصميم اختبار نوعي لصفحة عالية الارتداد</p>
+
+      <div class="ch4-lab" id="oneMetricLab">
+        <div class="ch4-lab-h"><div class="ch4-lab-t"><span class="b">🧭</span> تأمّل: لو سُمح لك برؤية مؤشر واحد فقط؟</div></div>
+        <p class="p" style="margin-top:0;font-size:14px">إذا كان بإمكانك رؤية مؤشر واحد فقط لموقع تستخدمه، فهل تختار PV أم معدل الارتداد أم CVR — ولماذا؟</p>
+        <div class="ch4-tabs">
+          <button class="ch4-tab" data-m="pv">PV (مشاهدات الصفحة)</button>
+          <button class="ch4-tab" data-m="bounce">معدل الارتداد</button>
+          <button class="ch4-tab on" data-m="cvr">CVR (معدل التحويل)</button>
+        </div>
+        <div class="ch4-panel" id="oneMetricOut"></div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">★</span> تحدٍّ: صفحة ذات معدل ارتداد مرتفع</div>
+        <p>صفحة ما لديها معدل ارتداد مرتفع. صمّم اختبارًا نوعيًا قصيرًا يكشف السبب، وحدد ما الذي ستغيّره أولًا.</p>
+        <details><summary>شوف خطة الحل المقترحة</summary>
+          <div class="ans"><b>الاختبار النوعي القصير:</b> اطلب من 3 إلى 5 مستخدمين فتح الصفحة أمامك وأداء مهمة واحدة (مثل إيجاد زر التسجيل) مع التفكير بصوت عالٍ (اختبار قابلية استخدام قصير)، ثم اسألهم سؤال مقابلة: «ما الذي توقعت رؤيته ولم تجده؟».<br><b>التغيير الأول:</b> إذا قالوا إن العنوان غامض أو الزر غير واضح، نُبرز الهدف الرئيسي في أعلى الصفحة بتباين واضح ونعيد القياس.</div>
+        </details>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="05-full-example.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">أمثلة محلولة وسؤال الامتحان</span>
+      </a>
+      <a class="nx" href="07-exercises.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">تمارين شاملة</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-qualitative-vs-quantitative.html">التقييم النوعي والكمي</a></li>
+      <li><a href="02-web-analytics.html">تحليلات الويب (PV / الارتداد / CVR)</a></li>
+      <li><a href="03-heuristic-evaluation.html">التقييم الإرشادي (Heuristic)</a></li>
+      <li><a href="04-engineer-bookstore.html">فكّر كمهندس: متجر الكتب والمدرسة</a></li>
+      <li><a href="05-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="06-applied-scenarios.html" class="on">تحدّي المؤشر الواحد والاختبار</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-3</b> · طرق تقييم المواقع الإلكترونية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>
