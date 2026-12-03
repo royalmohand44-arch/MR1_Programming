@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>تمارين — الدرس 3-1 | MR1</title>
+<meta name="description" content="أسئلة الدرس 3-1 التفاعلية بتصحيح فوري وسبب لكل إجابة">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-3-1/07-exercises.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="تمارين — الدرس 3-1 | MR1">
+<meta property="og:description" content="أسئلة الدرس 3-1 التفاعلية بتصحيح فوري وسبب لكل إجابة">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تمارين — الدرس 3-1 | MR1">
+<meta name="twitter:description" content="أسئلة الدرس 3-1 التفاعلية بتصحيح فوري وسبب لكل إجابة">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson31.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html" class="on">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="08-summary.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-1</a><span class="sep">/</span>
+      <b>الفصل 7 · تمارين</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-web-app.html" aria-label="ماهية تطبيق الويب">1</a>
+      <a href="02-three-layers.html" aria-label="الطبقات الثلاث">2</a>
+      <a href="03-request-flow.html" aria-label="تدفق الطبقات الثلاث">3</a>
+      <a href="04-familiar-apps.html" aria-label="تطبيقات الويب المألوفة">4</a>
+      <a href="05-engineer-design.html" aria-label="فكّر كمهندس">5</a>
+      <a href="06-full-example.html" aria-label="أمثلة وتطبيق عملي">6</a>
+      <a href="07-exercises.html" class="on" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s7">
+      <div class="sec-h"><span class="sec-n">7</span><h2>تمارين: اختبر فهمك</h2></div>
+      <p class="sec-sub">25 سؤال شامل بتصحيح فوري وسبب لكل إجابة</p>
+
+      <div class="note blue" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div style="display:flex;gap:11px;align-items:flex-start;flex:1 1 260px">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+          <div>جاوب بنفسك الأول، وبعد كل إجابة هيظهرلك <b>ليه</b> دي صح أو غلط. تقدر تعيد التمارين في أي وقت.</div>
+        </div>
+        <button class="btn btn-sm btn-paper" id="resetQuiz31">إعادة كل التمارين</button>
+      </div>
+
+      <!-- صفر: أسئلة المصطلحات (تدرّب 1) -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">أولًا · اكتب المصطلح المناسب (تدرّب 1)</h4>
+        <div class="qa">
+          <div class="qa-it"><span>1 · ما هو المصطلح الذي يُطلق على تطبيق يُستخدم عبر متصفح الويب؟</span><details><summary>الإجابة</summary><b>تطبيق الويب</b></details></div>
+          <div class="qa-it"><span>2 · ما هو المصطلح الذي يُطلق على مكوّن الشاشة الذي يراه المستخدمون مباشرة؟</span><details><summary>الإجابة</summary><b>الواجهة الأمامية</b></details></div>
+          <div class="qa-it"><span>3 · ما هو المصطلح الذي يُطلق على الجزء المسؤول عن المعالجة من جانب الخادم التي لا يراها المستخدمون؟</span><details><summary>الإجابة</summary><b>الواجهة الخلفية</b></details></div>
+          <div class="qa-it"><span>4 · ما هو المصطلح الذي يُطلق على نظام ينظم البيانات ويخزنها ويديرها؟</span><details><summary>الإجابة</summary><b>قاعدة البيانات</b></details></div>
+        </div>
+      </div>
+
+      <!-- ثانيًا: أكمل الفراغات (تمارين 2) -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ثانيًا · اقرأ الفقرة واملأ الفراغات (1) – (3)</h4>
+        <p class="p" style="font-size:14.5px">
+          يمكن شرح كثير من تطبيقات الويب بنموذج مبسط من ثلاث طبقات. تسمى الواجهة التي يراها المستخدم ويتعامل معها ( <b>1</b> ). ويسمى الجزء الذي يعمل على الخادم ويعالج الطلبات ( <b>2</b> ). وتسمى الطبقة التي تحفظ البيانات وتوفرها ( <b>3</b> ). وتتعاون هذه الأجزاء لتنفيذ طلب المستخدم.
+        </p>
+        <div class="fill">
+          <div class="fill-row"><span>1</span><input data-ans="الواجهة الامامية|واجهة امامية|Frontend" placeholder="الفراغ الأول" aria-label="الفراغ 1"></div>
+          <div class="fill-row"><span>2</span><input data-ans="الواجهة الخلفية|واجهة خلفية|Backend" placeholder="الفراغ الثاني" aria-label="الفراغ 2"></div>
+          <div class="fill-row"><span>3</span><input data-ans="قاعدة البيانات|طبقة البيانات|Database" placeholder="الفراغ الثالث" aria-label="الفراغ 3"></div>
+          <button class="btn btn-sm btn-sun" id="fillCheck31">تحقّق من الإجابات</button>
+        </div>
+        <div class="fb" id="fillFb31"></div>
+      </div>
+
+      <!-- ثالثًا: صح أم خطأ -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ثالثًا · صح أم خطأ؟</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> الواجهة الأمامية هي مكوّن الشاشة الذي يراه المستخدمون مباشرة.</p>
+          <div class="opts">
+            <button class="opt" data-ok="1" data-why="صحيح: الواجهة الأمامية هي الشاشة التي يراها المستخدم ويتعامل معها في المتصفح."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="0" data-why="العبارة صحيحة: مكوّن الشاشة المرئي للمستخدم هو الواجهة الأمامية."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">2</span> الواجهة الخلفية هي الجزء الذي يعمل على المتصفح.</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="خاطئة: الذي يعمل على المتصفح هو الواجهة الأمامية، أما الواجهة الخلفية فتعمل على الخادم."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="1" data-why="ممتاز: الواجهة الخلفية تعمل على الخادم (Server)، وليس على المتصفح."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">3</span> قاعدة البيانات هي نظام ينظم البيانات ويخزنها ويديرها.</p>
+          <div class="opts">
+            <button class="opt" data-ok="1" data-why="صحيح: هذا هو التعريف الأساسي لقاعدة البيانات."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="0" data-why="العبارة صحيحة تمامًا: قاعدة البيانات تخزن البيانات وتنظمها وتوفرها عند الحاجة."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">4</span> يعمل تطبيق الويب التفاعلي بالواجهة الأمامية وحدها.</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="خاطئة: في النموذج ثلاثي الطبقات تتعاون الواجهة الأمامية والخلفية وقاعدة البيانات معًا."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="1" data-why="صحيح أن العبارة خاطئة: تطبيق الويب يعتمد على تعاون الطبقات الثلاث (عرض + معالجة + بيانات)."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+
+      <!-- رابعًا: تصنيف طبقات موقع التجارة الإلكترونية (تدرّب 2) -->
+      <div class="quiz">
+        <div class="sim-h">
+          <h4 class="h4" style="margin:0">رابعًا · حدّد الطبقة في موقع التجارة الإلكترونية (1 – 6)</h4>
+          <button class="btn btn-sm btn-paper" id="ecomReset31">إعادة</button>
+        </div>
+        <div class="pick" id="ecomPick31">
+          <div class="pick-it" data-a="fe">
+            <span class="q">1 · صفحة عرض المنتجات</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">عرض الصفحات في المتصفح = <b>أ · الواجهة الأمامية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="be">
+            <span class="q">2 · معالجة التحقق من المخزون</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">المعالجة وتطبيق قواعد المتجر = <b>ب · الواجهة الخلفية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="db">
+            <span class="q">3 · تخزين معلومات العملاء</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">تخزين المعلومات والسجلات = <b>جـ · قاعدة البيانات</b>.</span>
+          </div>
+          <div class="pick-it" data-a="fe">
+            <span class="q">4 · شاشة سلة التسوق</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">شاشة يتفاعل معها المستخدم = <b>أ · الواجهة الأمامية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="be">
+            <span class="q">5 · معالجة الدفع</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">إرسال طلبات الدفع والتعامل مع نتائجها = <b>ب · الواجهة الخلفية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="db">
+            <span class="q">6 · تخزين سجل الطلبات</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">حفظ سجل الطلبات = <b>جـ · قاعدة البيانات</b>.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- خامسًا: تصنيف طبقات شبكة التواصل الاجتماعي (تمارين 3) -->
+      <div class="quiz">
+        <div class="sim-h">
+          <h4 class="h4" style="margin:0">خامسًا · حدّد الطبقة في شبكة التواصل الاجتماعي (1 – 6)</h4>
+          <button class="btn btn-sm btn-paper" id="socialReset31">إعادة</button>
+        </div>
+        <div class="pick" id="socialPick31">
+          <div class="pick-it" data-a="fe">
+            <span class="q">1 · شاشة الخط الزمني</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">شاشة عرض الخط الزمني = <b>أ · الواجهة الأمامية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="be">
+            <span class="q">2 · معالجة تحديد الجمهور المستهدف للمنشور</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">تطبيق قواعد الجمهور المستهدف = <b>ب · الواجهة الخلفية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="db">
+            <span class="q">3 · تخزين بيانات المنشورات</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">تخزين بيانات المنشورات = <b>جـ · قاعدة البيانات</b>.</span>
+          </div>
+          <div class="pick-it" data-a="fe">
+            <span class="q">4 · شاشة النشر</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">شاشة إدخال المنشور وإرساله = <b>أ · الواجهة الأمامية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="be">
+            <span class="q">5 · معالجة الإشعارات</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">التحكم في الإشعارات الفورية وإرسالها = <b>ب · الواجهة الخلفية</b>.</span>
+          </div>
+          <div class="pick-it" data-a="db">
+            <span class="q">6 · تخزين علاقات المتابعة</span>
+            <div class="pick-btns"><button class="pick-b" data-v="fe">أ · الأمامية</button><button class="pick-b" data-v="be">ب · الخلفية</button><button class="pick-b" data-v="db">جـ · البيانات</button></div>
+            <span class="pick-fb">حفظ علاقات المتابعة = <b>جـ · قاعدة البيانات</b>.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- سادسًا: اختيار من متعدد -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">سادسًا · اختيار من متعدد</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> عند البحث عن منتج على موقع تسوق إلكتروني، أي مما يلي مسؤول عن البحث في البيانات عن المنتجات المطابقة لكلمات البحث؟</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="الواجهة الأمامية تستقبل كلمات البحث وتعرض النتائج فقط، لا تبحث في البيانات."><span class="m">أ</span> الواجهة الأمامية</button>
+            <button class="opt" data-ok="1" data-why="صحيح: الواجهة الخلفية هي التي تعالج الطلب وتبحث عن المنتجات المطابقة لمعايير البحث وتستعلم من قاعدة البيانات."><span class="m">ب</span> الواجهة الخلفية</button>
+            <button class="opt" data-ok="0" data-why="قاعدة البيانات تحفظ السجلات وتوفرها، لكن التي تنفّذ عملية البحث وتطبيق معايير البحث هي الواجهة الخلفية."><span class="m">جـ</span> قاعدة البيانات</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+
+        <div class="q">
+          <p class="q-t"><span class="q-n">2</span> اختر الخيار الذي يصف بشكل أنسب بنية الطبقات الثلاث لتطبيق الويب.</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="هذا دور قاعدة البيانات، وليس الواجهة الأمامية."><span class="m">أ</span> الواجهة الأمامية لها دور تخزين البيانات وإدارتها.</button>
+            <button class="opt" data-ok="0" data-why="المعكوس هو الصحيح: الواجهة الأمامية هي التي يتفاعل معها المستخدم على المتصفح، أما الخلفية فعلى الخادم."><span class="m">ب</span> الواجهة الخلفية هي الجزء الذي يتفاعل معه المستخدمون مباشرة على المتصفح.</button>
+            <button class="opt" data-ok="1" data-why="صحيح تمامًا: استجابةً لإجراءات المستخدم، تتعاون الواجهة الأمامية والواجهة الخلفية وقاعدة البيانات لتنفيذ المعالجة."><span class="m">جـ</span> استجابةً لإجراءات المستخدم، تتعاون الواجهة الأمامية والواجهة الخلفية وقاعدة البيانات لتنفيذ المعالجة.</button>
+            <button class="opt" data-ok="0" data-why="عرض الشاشات للمستخدمين هو دور الواجهة الأمامية، وليس قاعدة البيانات."><span class="m">د</span> قاعدة البيانات لها دور عرض الشاشات للمستخدمين.</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="06-full-example.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">أمثلة محلولة وتطبيق عملي</span>
+      </a>
+      <a class="nx" href="08-summary.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">الخلاصة والمعجم</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-web-app.html">ماهية تطبيق الويب</a></li>
+      <li><a href="02-three-layers.html">الطبقات الثلاث</a></li>
+      <li><a href="03-request-flow.html">تدفق الطبقات الثلاث</a></li>
+      <li><a href="04-familiar-apps.html">تطبيقات الويب المألوفة</a></li>
+      <li><a href="05-engineer-design.html">فكّر كمهندس</a></li>
+      <li><a href="06-full-example.html">أمثلة وتطبيق عملي</a></li>
+      <li><a href="07-exercises.html" class="on">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-1</b> · البنية العامة لتطبيقات الويب<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson31.js"></script>
+</body>
+</html>

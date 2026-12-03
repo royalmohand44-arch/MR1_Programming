@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>فكّر كمهندس — الدرس 3-1 | MR1</title>
+<meta name="description" content="تطبيق ويب للعيادة: توزيع المسؤوليات، تشخيص الأعطال، وفائدة فصل الطبقات">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-3-1/05-engineer-design.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="فكّر كمهندس — الدرس 3-1 | MR1">
+<meta property="og:description" content="تطبيق ويب للعيادة: توزيع المسؤوليات، تشخيص الأعطال، وفائدة فصل الطبقات">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="فكّر كمهندس — الدرس 3-1 | MR1">
+<meta name="twitter:description" content="تطبيق ويب للعيادة: توزيع المسؤوليات، تشخيص الأعطال، وفائدة فصل الطبقات">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson31.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html" class="on">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="06-full-example.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-1</a><span class="sep">/</span>
+      <b>الفصل 5 · فكّر كمهندس</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-web-app.html" aria-label="ماهية تطبيق الويب">1</a>
+      <a href="02-three-layers.html" aria-label="الطبقات الثلاث">2</a>
+      <a href="03-request-flow.html" aria-label="تدفق الطبقات الثلاث">3</a>
+      <a href="04-familiar-apps.html" aria-label="تطبيقات الويب المألوفة">4</a>
+      <a href="05-engineer-design.html" class="on" aria-label="فكّر كمهندس">5</a>
+      <a href="06-full-example.html" aria-label="أمثلة وتطبيق عملي">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s5">
+      <div class="sec-h"><span class="sec-n">5</span><h2>فكّر كمهندس: ابحث ثم قرّر</h2></div>
+      <p class="sec-sub">تطبيق ويب لعيادة — توزيع المسؤوليات وتشخيص الأعطال</p>
+
+      <div class="card" style="background:#EEFBF4;border-color:#A9E5C9">
+        <h4 class="h4" style="margin-top:0;color:var(--mat-d)">🏥 السيناريو المطلوب تصميمه</h4>
+        <p class="p" style="margin-bottom:0">
+          تريد عيادة <b>تطبيق ويب</b> يحجز فيه المرضى المواعيد، ويتحققون من الأوقات المتاحة، ويطلعون على زياراتهم السابقة. <b>أنت تخطط لطبقاته الثلاث.</b>
+        </p>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> وزّع المهام على الطبقات الثلاث</h3>
+      <p class="p">بالنسبة للميزات الثلاثة في تطبيق العيادة، حدد أي طبقة (الواجهة الأمامية، أو الخلفية، أو قاعدة البيانات) تتولى كل ميزة:</p>
+
+      <div class="sim">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span> توزيع مهام العيادة</div>
+          <button class="btn btn-sm btn-paper" id="clinicReset31">إعادة</button>
+        </div>
+        <div class="pick" id="clinicPick31">
+          <div class="pick-it" data-a="fe">
+            <span class="q">1 · نموذج الحجز (شاشة اختيار التاريخ والطبيب وإدخال بيانات المريض)</span>
+            <div class="pick-btns">
+              <button class="pick-b" data-v="fe">أمامية</button>
+              <button class="pick-b" data-v="be">خلفية</button>
+              <button class="pick-b" data-v="db">بيانات</button>
+            </div>
+            <span class="pick-fb"><b>الواجهة الأمامية:</b> لأنها الجزء الذي يعرض النموذج ويستقبل ما يكتبه أو يختاره المريض.</span>
+          </div>
+          <div class="pick-it" data-a="be">
+            <span class="q">2 · التحقق من الأوقات المتاحة (تطبيق قواعد العيادة ومقارنة المواعيد المحجوزة)</span>
+            <div class="pick-btns">
+              <button class="pick-b" data-v="fe">أمامية</button>
+              <button class="pick-b" data-v="be">خلفية</button>
+              <button class="pick-b" data-v="db">بيانات</button>
+            </div>
+            <span class="pick-fb"><b>الواجهة الخلفية:</b> لأنها تعالج الطلب وتتحقق من توفر الموعد وتطبّق قواعد العيادة (ولا يترك التحقق للمتصفح حتى لا يحدث تضارب).</span>
+          </div>
+          <div class="pick-it" data-a="db">
+            <span class="q">3 · تخزين الزيارات السابقة وسجل المواعيد</span>
+            <div class="pick-btns">
+              <button class="pick-b" data-v="fe">أمامية</button>
+              <button class="pick-b" data-v="be">خلفية</button>
+              <button class="pick-b" data-v="db">بيانات</button>
+            </div>
+            <span class="pick-fb"><b>قاعدة البيانات:</b> لأنها تحفظ السجلات والزيارات وتوفرها عند الحاجة لاحقًا.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> شخّص العطل: صفحة الحجز فتحت، لكن لا تظهر أوقات متاحة!</h3>
+      <p class="p">دي مهارة مهمة لأي مهندس برمجيات: لما يحصل عطل زي ده، المشكلة ممكن تكون في أكتر من طبقة. اضغط على كل طبقة في المختبر تحت عشان تفحص احتمال العطل وإيه المعلومة اللي تحتاجها لتتأكد:</p>
+
+      <div class="eng" id="faultLab">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span> مختبر تشخيص العطل</div>
+        </div>
+        <p class="p" style="margin-top:0;font-size:14px">تفتح صفحة الحجز، لكن لا تظهر أوقات متاحة. اضغط على الطبقة التي تريد فحصها:</p>
+        <div class="fault-btns">
+          <button class="fault-b" data-f="fe">فحص الواجهة الأمامية<span>هل الطلب اتبعت والنتائج اتعرضت؟</span></button>
+          <button class="fault-b" data-f="be">فحص الواجهة الخلفية<span>هل المعالجة وقواعد المواعيد شغّالة؟</span></button>
+          <button class="fault-b" data-f="db">فحص قاعدة البيانات<span>هل المواعيد متخزنة ومتاحة للاستعلام؟</span></button>
+        </div>
+        <div class="fault-res" id="faultOut">اختر أي طبقة فوق عشان تعرف: إيه احتمال سبب العطل فيها، وإيه المعلومة اللي تحتاج إليها للتأكد.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">3</span> قرّر: هل نخلط المسؤوليات أم نفصلها في طبقات واضحة؟</h3>
+      <div class="grid g2" style="margin-top:10px">
+        <div class="card tight" style="border-color:#F5B7C0;background:#FFF7F8">
+          <b>✕ خلط مسؤوليات العرض والمعالجة والبيانات دون فصل واضح</b>
+          <p class="p" style="margin-bottom:0;font-size:14px">يجعل الكود متشابكًا وصعب الصيانة؛ أي تعديل في شكل الصفحة قد يكسر منطق التحقق أو الوصول للبيانات، وتشخيص الأعطال يصبح أصعب بكثير.</p>
+        </div>
+        <div class="card tight" style="border-color:#8FD9B6;background:#F4FCF8">
+          <b>✓ تنظيم مسؤوليات العرض والمعالجة والبيانات في طبقات واضحة</b>
+          <p class="p" style="margin-bottom:0;font-size:14px">هو القرار الهندسي الصحيح، ويفيدنا بسببين رئيسيين:</p>
+          <ul class="ul" style="margin-bottom:0;font-size:13.5px;margin-top:6px">
+            <li><b>سهولة الصيانة والتطوير:</b> تعديل واجهة الحجز لا يفسد قواعد التحقق أو قاعدة البيانات، ويمكن للفرق العمل بالتوازي.</li>
+            <li><b>الأمان وسهولة تشخيص الأعطال:</b> حماية قواعد البيانات ومنطق التحقق على الخادم، ومعرفة مكان العطل بسرعة عند حدوث مشكلة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div><b>تلميح:</b> تذكر القاعدة الذهبية: <b>الواجهة الأمامية</b> تعرض وتجمع؛ و<b>الواجهة الخلفية</b> تقرر وتعالج؛ و<b>قاعدة البيانات</b> تخزن وتسترجع.</div>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">★ خلاصة الفصل</div>
+        <ul>
+          <li>في تطبيق العيادة: <b>نموذج الحجز</b> = أمامية · <b>التحقق من المواعيد</b> = خلفية · <b>سجل الزيارات</b> = قاعدة بيانات.</li>
+          <li>فصل المسؤوليات يسهّل <b>الصيانة</b> و<b>تشخيص الأعطال</b> ويحمي <b>الأمان</b>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="04-familiar-apps.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">تطبيقات الويب المألوفة</span>
+      </a>
+      <a class="nx" href="06-full-example.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">أمثلة محلولة وتطبيق عملي</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-web-app.html">ماهية تطبيق الويب</a></li>
+      <li><a href="02-three-layers.html">الطبقات الثلاث</a></li>
+      <li><a href="03-request-flow.html">تدفق الطبقات الثلاث</a></li>
+      <li><a href="04-familiar-apps.html">تطبيقات الويب المألوفة</a></li>
+      <li><a href="05-engineer-design.html" class="on">فكّر كمهندس</a></li>
+      <li><a href="06-full-example.html">أمثلة وتطبيق عملي</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-1</b> · البنية العامة لتطبيقات الويب<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson31.js"></script>
+</body>
+</html>

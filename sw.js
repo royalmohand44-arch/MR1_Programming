@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr1-web-lessons-v1';
+const CACHE_NAME = 'mr1-web-lessons-v2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -8,8 +8,10 @@ const PRECACHE_ASSETS = [
   './manifest.webmanifest',
   './assets/css/fonts.css',
   './assets/css/style.css',
+  './assets/css/lesson31.css',
   './assets/css/lesson33.css',
   './assets/js/app.js',
+  './assets/js/lesson31.js',
   './assets/js/lesson33.js',
   './assets/fonts/Lalezar-400-arabic.woff2',
   './assets/fonts/Lalezar-400-latin.woff2',
@@ -17,11 +19,21 @@ const PRECACHE_ASSETS = [
   './assets/fonts/ReadexPro-var-latin.woff2',
   './assets/img/mr1-logo.png',
   './assets/img/hero.svg',
+  './assets/img/hero-31.svg',
   './assets/img/hero-33.svg',
   './assets/img/icon-192.png',
   './assets/img/icon-512.png',
   './assets/img/apple-touch-icon.png',
   './assets/img/og-cover.png',
+  './lesson-3-1/index.html',
+  './lesson-3-1/01-web-app.html',
+  './lesson-3-1/02-three-layers.html',
+  './lesson-3-1/03-request-flow.html',
+  './lesson-3-1/04-familiar-apps.html',
+  './lesson-3-1/05-engineer-design.html',
+  './lesson-3-1/06-full-example.html',
+  './lesson-3-1/07-exercises.html',
+  './lesson-3-1/08-summary.html',
   './lesson-3-2/index.html',
   './lesson-3-2/01-client-server.html',
   './lesson-3-2/02-http-https.html',
