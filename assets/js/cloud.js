@@ -606,9 +606,13 @@
 
   function updateAccountNavUI() {
     var btn = document.getElementById("navAccBtn");
-    if (!btn) return;
     var s = getSession();
     var isSupervisor = Boolean(s && s.profile && s.profile.role === "teacher");
+    if (typeof document !== "undefined" && document.body) {
+      var page = document.body.getAttribute("data-page") || "";
+      document.body.classList.toggle("mr1-admin-theme", isSupervisor && (page === "account" || page === "dashboard"));
+    }
+    if (!btn) return;
     if (isSupervisor) {
       // إخفاء أيقونة حساب المشرف من البار العلوي تمامًا (تظهر في بطاقتها المميزة بالأسفل)
       btn.style.display = "none";

@@ -106,3 +106,151 @@
   margin:8px 0 0;padding:10px;border-radius:10px;background:#fff;border:1px solid #A7F3D0;
   font:600 13px/1.6 var(--mono);direction:ltr;text-align:left;max-height:180px;overflow:auto
 }
+
+/* =====================================================================
+   هوية حساب المشرف الملكية الكاملة (مطابقة تمامًا لأيقونة #mr1AdminDock)
+   ===================================================================== */
+body.mr1-admin-theme{
+  background:radial-gradient(circle at 15% 10%,rgba(245,158,11,.14),transparent 42%),
+             radial-gradient(circle at 85% 20%,rgba(91,33,182,.26),transparent 45%),
+             linear-gradient(160deg,#091122 0%,#121B33 55%,#1B1236 100%);
+  color:#F8FAFC;
+}
+body.mr1-admin-theme .crumbs{color:#94A3B8}
+body.mr1-admin-theme .crumbs a{color:#FDE68A}
+body.mr1-admin-theme .crumbs b{color:#FFFBEB}
+
+body.mr1-admin-theme .portal-hero,
+body.mr1-admin-theme .portal-hero.teacher{
+  background:linear-gradient(135deg,#0D1B2A 0%,#1B263B 50%,#3B1F5E 100%);
+  border:2.5px solid #F59E0B;
+  box-shadow:0 6px 0 #78350F,0 20px 44px rgba(0,0,0,.45);
+}
+body.mr1-admin-theme .portal-hero .eyebrow{
+  background:rgba(245,158,11,.16);border:1.5px solid rgba(253,230,138,.45);color:#FDE68A
+}
+body.mr1-admin-theme .portal-hero h1{
+  font-family:var(--display);color:#FDE68A;text-shadow:0 2px 0 rgba(0,0,0,.45)
+}
+body.mr1-admin-theme .portal-hero p{color:#CBD5E1}
+
+body.mr1-admin-theme .btn-sun{
+  background:linear-gradient(135deg,#FDE047,#F59E0B);color:#0F172A;
+  border-color:#FEF08A;box-shadow:0 4px 0 #92400E
+}
+body.mr1-admin-theme .btn-sun:hover{filter:brightness(1.06)}
+body.mr1-admin-theme .btn-paper{
+  background:rgba(255,255,255,.08);color:#FDE68A;
+  border-color:rgba(253,230,138,.45);box-shadow:0 4px 0 rgba(0,0,0,.35)
+}
+body.mr1-admin-theme .btn-paper:hover{background:rgba(255,255,255,.15)}
+
+body.mr1-admin-theme .mr1-sub-banner,
+body.mr1-admin-theme .mr1-sub-banner.admin{
+  background:linear-gradient(135deg,#0D1B2A 0%,#1B263B 55%,#3B1F5E 100%);
+  border:2.5px solid #F59E0B;
+  box-shadow:0 6px 0 #78350F,0 16px 34px rgba(0,0,0,.42);
+  color:#FFFBEB
+}
+body.mr1-admin-theme .mr1-sub-banner h2{
+  font-family:var(--display);color:#FDE68A !important;letter-spacing:.3px
+}
+body.mr1-admin-theme .mr1-sub-banner small{color:#CBD5E1 !important}
+body.mr1-admin-theme .mr1-sub-pill{
+  background:rgba(15,23,42,.72);border-color:rgba(245,158,11,.45);color:#FDE68A
+}
+body.mr1-admin-theme .mr1-sub-pill.ok{
+  background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.5);color:#6EE7B7
+}
+body.mr1-admin-theme .mr1-sub-timer{
+  background:linear-gradient(135deg,#111C33,#1E1B4B);
+  border:2px solid #F59E0B;box-shadow:0 4px 0 #78350F
+}
+body.mr1-admin-theme .mr1-sub-timer small{color:#CBD5E1}
+body.mr1-admin-theme .mr1-sub-timer b{
+  font-family:var(--display);color:#FDE047;letter-spacing:.5px
+}
+
+body.mr1-admin-theme .kpi{
+  background:linear-gradient(155deg,#111C33 0%,#192440 100%);
+  border:2px solid rgba(245,158,11,.42);
+  box-shadow:0 4px 0 rgba(120,53,15,.55);
+  color:#F8FAFC
+}
+body.mr1-admin-theme .kpi.accent{
+  background:linear-gradient(135deg,#1B263B 0%,#3B1F5E 100%);
+  border:2.5px solid #F59E0B;box-shadow:0 5px 0 #78350F
+}
+body.mr1-admin-theme .kpi small{color:#CBD5E1}
+body.mr1-admin-theme .kpi b{font-family:var(--display);color:#FDE68A}
+body.mr1-admin-theme .kpi .sub{color:#94A3B8}
+
+body.mr1-admin-theme .panel-card{
+  background:linear-gradient(160deg,#0F172A 0%,#17203B 100%);
+  border:2px solid rgba(245,158,11,.42);
+  box-shadow:0 14px 32px rgba(0,0,0,.35);
+  color:#F8FAFC
+}
+body.mr1-admin-theme .panel-head h2{
+  font-family:var(--display);color:#FDE68A;letter-spacing:.3px
+}
+body.mr1-admin-theme .panel-head span{color:#CBD5E1 !important}
+
+body.mr1-admin-theme .prog-card,
+body.mr1-admin-theme .prog-card.ch4{
+  background:rgba(15,23,42,.82);
+  border:1.5px solid rgba(245,158,11,.35);
+  color:#F8FAFC
+}
+body.mr1-admin-theme .prog-code,
+body.mr1-admin-theme .prog-card.ch4 .prog-code{
+  background:linear-gradient(135deg,#FDE047,#F59E0B);color:#0F172A
+}
+body.mr1-admin-theme .prog-bar{background:#091122;border-color:rgba(245,158,11,.3)}
+body.mr1-admin-theme .prog-bar i{background:linear-gradient(90deg,#34D399,#F59E0B)}
+body.mr1-admin-theme .prog-meta{color:#CBD5E1}
+
+body.mr1-admin-theme .f-grp label{color:#FDE68A}
+body.mr1-admin-theme .f-grp input,
+body.mr1-admin-theme .f-grp select,
+body.mr1-admin-theme .toolbar input,
+body.mr1-admin-theme .toolbar select{
+  background:#091122;border-color:rgba(245,158,11,.4);color:#FFFBEB
+}
+body.mr1-admin-theme .f-grp input:focus,
+body.mr1-admin-theme .f-grp select:focus,
+body.mr1-admin-theme .toolbar input:focus,
+body.mr1-admin-theme .toolbar select:focus{
+  border-color:#F59E0B;background:#0D1B2A
+}
+body.mr1-admin-theme .code-gen-box{
+  background:rgba(9,17,34,.75);border-color:rgba(245,158,11,.4)
+}
+body.mr1-admin-theme .tbl-wrap{border-color:rgba(245,158,11,.35)}
+body.mr1-admin-theme .dash-tbl th,
+body.mr1-admin-theme .dash-tbl td{border-bottom-color:rgba(245,158,11,.2);color:#E2E8F0}
+body.mr1-admin-theme .dash-tbl thead th{background:#091122;color:#FDE68A}
+body.mr1-admin-theme .dash-tbl tbody tr:hover{background:rgba(245,158,11,.08)}
+body.mr1-admin-theme .code-pill{
+  background:#091122;border-color:#F59E0B;color:#FDE047
+}
+body.mr1-admin-theme .act-btn{
+  background:rgba(255,255,255,.07);border-color:rgba(253,230,138,.35);color:#FDE68A
+}
+body.mr1-admin-theme .act-btn:hover{background:rgba(245,158,11,.22);border-color:#F59E0B}
+body.mr1-admin-theme .gen-out{background:rgba(16,185,129,.14);border-color:#34D399}
+body.mr1-admin-theme .gen-out b{color:#6EE7B7 !important}
+body.mr1-admin-theme .gen-out pre{background:#091122;border-color:rgba(52,211,153,.4);color:#6EE7B7}
+body.mr1-admin-theme .modal-card{
+  background:linear-gradient(160deg,#0F172A,#1B263B);border:2.5px solid #F59E0B;color:#F8FAFC
+}
+body.mr1-admin-theme .modal-card h2{font-family:var(--display);color:#FDE68A}
+
+.mr1-admin-crown-inline{
+  display:none;width:44px;height:44px;border-radius:14px;flex:none;
+  background:linear-gradient(135deg,#FEF08A 0%,#F59E0B 55%,#D97706 100%);
+  color:#0F172A;place-items:center;border:2px solid #FFFBEB;
+  box-shadow:0 0 0 3px rgba(245,158,11,.28)
+}
+body.mr1-admin-theme .mr1-admin-crown-inline{display:grid}
+

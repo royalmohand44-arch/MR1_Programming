@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/mr1-logo.png">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=12">
-<link rel="stylesheet" href="assets/css/portal.css">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+<link rel="stylesheet" href="assets/css/portal.css?v=14">
 </head>
 <body id="top" data-page="account">
 <header class="top">
@@ -140,13 +140,18 @@
   <!-- حالة تسجيل الدخول -->
   <div id="studentBoard" style="display:none">
     <div class="mr1-sub-banner" id="stSubBanner">
-      <div>
-        <small style="font-size:12px;font-weight:700;color:var(--ink-3);display:block;margin-bottom:3px">حالة الاشتراك الحالية — البرمجة والذكاء الاصطناعي (تانية بكالوريا)</small>
-        <h2 id="stBannerPlan" style="font-size:1.4rem;margin:0;color:var(--ink)">—</h2>
-        <div class="mr1-sub-pills">
-          <span class="mr1-sub-pill" id="stBannerCode">الكود: —</span>
-          <span class="mr1-sub-pill" id="stBannerPdf">ملفات PDF: —</span>
-          <span class="mr1-sub-pill" id="stBannerGroup">الصف: —</span>
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="mr1-admin-crown-inline" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>
+        </div>
+        <div>
+          <small style="font-size:12px;font-weight:700;color:var(--ink-3);display:block;margin-bottom:3px">حالة الاشتراك الحالية — البرمجة والذكاء الاصطناعي (تانية بكالوريا)</small>
+          <h2 id="stBannerPlan" style="font-size:1.4rem;margin:0;color:var(--ink)">—</h2>
+          <div class="mr1-sub-pills">
+            <span class="mr1-sub-pill" id="stBannerCode">الكود: —</span>
+            <span class="mr1-sub-pill" id="stBannerPdf">ملفات PDF: —</span>
+            <span class="mr1-sub-pill" id="stBannerGroup">الصف: —</span>
+          </div>
         </div>
       </div>
       <div class="mr1-sub-timer" id="stBannerTimerBox">
@@ -248,7 +253,7 @@
   <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 <script src="assets/js/app.js"></script>
-<script src="assets/js/cloud.js?v=12"></script>
+<script src="assets/js/cloud.js?v=14"></script>
 <script>
 (function(){
   "use strict";
@@ -315,7 +320,9 @@
     $("#accHeroActs").style.display = logged ? "flex" : "none";
 
     if(!logged){
+      document.body.classList.remove("mr1-admin-theme");
       if(accTimer){ clearInterval(accTimer); accTimer = null; }
+      $("#accEyebrow").textContent = "دخول بالكود · مزامنة سحابية";
       $("#accTitle").textContent = "بوابة حساب الطالب";
       $("#accSub").textContent = "أدخل كود التفعيل الخاص بك لفتح المنصة وحفظ تقدّمك عبر جميع الدروس وبنك الأسئلة.";
       return;
@@ -326,12 +333,14 @@
     var name = prof.full_name || meta.full_name || "طالب MR1";
     var grp = prof.group_name || meta.group_name || "تانية بكالوريا";
     var isSup = prof.role === "teacher";
+    document.body.classList.toggle("mr1-admin-theme", isSup);
     var code = isSup ? "صلاحية المشرف" : (prof.access_code || prof.student_code || meta.student_code || "حساب بريد");
     var plan = prof.plan_type || "none";
     var planTxt = Cloud.PLAN_LABELS[plan] || (isSup ? "المشرف الرئيسي للمنصة" : "حساب قياسي");
     var isTrial = Cloud.isTrialSession();
 
-    $("#accTitle").textContent = "مرحبًا، " + name;
+    $("#accEyebrow").textContent = isSup ? "المشرف الرئيسي · الإدارة العليا والأكواد" : "دخول بالكود · مزامنة سحابية";
+    $("#accTitle").textContent = isSup ? ("حساب المشرف · " + name) : ("مرحبًا، " + name);
     $("#accSub").textContent = "المجموعة: " + grp + (isSup ? " · المشرف الرئيسي" : (" · الكود: " + code));
     $("#goTeacherBtn").style.display = isSup ? "inline-flex" : "none";
     $("#upgradeBox").style.display = isSup ? "none" : "block";
