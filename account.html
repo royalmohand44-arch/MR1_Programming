@@ -51,7 +51,7 @@
     <p id="accSub">أدخل كود التفعيل الخاص بك لفتح المنصة وحفظ تقدّمك عبر جميع الدروس وبنك الأسئلة.</p>
     <div class="portal-hero-acts" id="accHeroActs" style="display:none">
       <button class="btn btn-sun btn-sm" id="syncNowBtn" type="button">مزامنة الآن</button>
-      <a class="btn btn-paper btn-sm" id="goTeacherBtn" href="dashboard.html" style="display:none">لوحة المعلم والأكواد</a>
+      <a class="btn btn-paper btn-sm" id="goTeacherBtn" href="dashboard.html" style="display:none">لوحة المشرف والأكواد</a>
       <button class="btn btn-paper btn-sm" id="logoutBtn" type="button">تسجيل الخروج</button>
     </div>
   </section>
@@ -59,8 +59,8 @@
   <!-- حالة عدم تسجيل الدخول: الدخول بالكود + عروض الدفع -->
   <div id="authSection" style="display:none">
     <div class="auth-box">
-      <h2 style="font-size:1.45rem;margin-bottom:4px">الدخول بكود التفعيل</h2>
-      <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px">أدخل كود الطالب أو كود التجربة أو كود المعلم للوصول الفوري إلى المنصة.</p>
+      <h2 style="font-size:1.45rem;margin-bottom:4px">حساب الطالب — الدخول بالكود</h2>
+      <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px">منصة مادة <b>البرمجة والذكاء الاصطناعي (تانية بكالوريا)</b>. أدخل كود الطالب الخاص بك — أو بيانات المشرف الرئيسي للدخول إلى لوحة الإدارة.</p>
       <div id="authMsg" class="msg-box"></div>
       <form id="codeLoginForm">
         <div class="f-grp">
@@ -69,39 +69,39 @@
         </div>
         <div class="f-row2">
           <div class="f-grp">
-            <label for="accNameInp">الاسم (عند أول تفعيل)</label>
+            <label for="accNameInp">اسم الطالب (عند أول تفعيل)</label>
             <input id="accNameInp" type="text" placeholder="أحمد محمد علي">
           </div>
           <div class="f-grp">
             <label for="accGroupInp">الصف / المجموعة</label>
-            <input id="accGroupInp" type="text" value="الصف الأول" placeholder="1/أ">
+            <input id="accGroupInp" type="text" value="تانية بكالوريا" placeholder="مثال: تانية بكالوريا - أ">
           </div>
         </div>
         <button class="btn btn-sun" type="submit" style="width:100%">تفعيل الكود والدخول</button>
       </form>
       <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)">
-        <span>هل أنت المعلم / المشرف؟</span>
-        <a href="dashboard.html" style="font-weight:700;color:var(--ink)">الدخول إلى لوحة المعلم ←</a>
+        <span>هل أنت المشرف الرئيسي للمنصة؟</span>
+        <a href="dashboard.html" style="font-weight:700;color:var(--ink)">دخول المشرف الرئيسي ←</a>
       </div>
     </div>
 
     <div class="panel-card" style="margin-top:22px">
       <div class="panel-head">
-        <h2>باقات الاشتراك وطلب الأكواد</h2>
+        <h2>باقات الاشتراك وطلب الأكواد — الصف الثاني بكالوريا</h2>
       </div>
       <div class="mr1-plans">
         <div class="mr1-plan">
           <img class="mr1-plan-img" src="assets/img/illus-trial-timer.jpg" alt="تجربة ربع أو نصف ساعة">
           <span class="mr1-plan-tag">تجربة مجانية</span>
           <div class="mr1-plan-price">15 أو 30 <small>دقيقة</small></div>
-          <p>تواصل عبر إنستجرام <b>@iammuhannd</b> لطلب كود تجربة ربع ساعة أو نصف ساعة مجانًا قبل الاشتراك.</p>
+          <p>تواصل عبر إنستجرام <b>@iammuhannd</b> لطلب كود تجربة مجاني (تحميل ملفات PDF مغلق في التجربة).</p>
           <a class="btn btn-paper btn-sm" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" style="margin-top:auto">اطلب كود تجربة على إنستجرام</a>
         </div>
         <div class="mr1-plan pop">
           <img class="mr1-plan-img" src="assets/img/illus-vip-unlock.jpg" alt="اشتراك المحتوى الكامل">
           <span class="mr1-plan-tag">المحتوى الكامل</span>
           <div class="mr1-plan-price">50 <small>جنيه فقط</small></div>
-          <p>فتح شامل لكل الدروس السبعة والأدوات التفاعلية وبنك الأسئلة وملفات PDF طوال الترم.</p>
+          <p>فتح شامل لكل الدروس السبعة والأدوات التفاعلية وبنك الأسئلة وتنزيل جميع ملفات PDF طوال الترم.</p>
         </div>
         <div class="mr1-plan promo">
           <img class="mr1-plan-img" src="assets/img/illus-vip-unlock.jpg" alt="عرض الترم الثاني">
@@ -117,11 +117,17 @@
           <b style="font-size:15px">طرق الدفع الإلكتروني المباشر</b>
           <div class="mr1-wallets">
             <div class="mr1-wallet vf">
-              <div><b>فودافون كاش</b><span class="num">01013409819</span></div>
+              <div class="mr1-wallet-id">
+                <img class="mr1-wallet-logo" src="assets/img/logo-vodafone-cash.png" alt="شعار فودافون كاش">
+                <div><b>فودافون كاش</b><span class="num">01013409819</span></div>
+              </div>
               <button class="mr1-copy-btn" type="button" data-copy="01013409819">نسخ</button>
             </div>
             <div class="mr1-wallet org">
-              <div><b>أورنج كاش</b><span class="num">01228387319</span></div>
+              <div class="mr1-wallet-id">
+                <img class="mr1-wallet-logo" src="assets/img/logo-orange-cash.png" alt="شعار أورنج كاش">
+                <div><b>أورنج كاش</b><span class="num">01228387319</span></div>
+              </div>
               <button class="mr1-copy-btn" type="button" data-copy="01228387319">نسخ</button>
             </div>
           </div>
@@ -266,7 +272,7 @@
     var prof = s.profile || {};
     var meta = s.user.user_metadata || {};
     var name = prof.full_name || meta.full_name || "طالب MR1";
-    var grp = prof.group_name || meta.group_name || "الصف الأول";
+    var grp = prof.group_name || meta.group_name || "تانية بكالوريا";
     var code = prof.access_code || prof.student_code || meta.student_code || "حساب بريد";
     var plan = prof.plan_type || "none";
     var isTeacher = prof.role === "teacher";

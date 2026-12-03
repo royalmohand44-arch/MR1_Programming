@@ -247,6 +247,9 @@
         html = '<div class="note blue">لا توجد نتائج مطابقة للبحث الحالي — جرّب كلمة أخرى مثل <b>HTTP</b> أو <b>CRAP</b> أو <b>PDCA</b>.</div>';
       }
       ldContent.innerHTML = html;
+      if(window.MR1Cloud && window.MR1Cloud.enforcePdfProtection){
+        window.MR1Cloud.enforcePdfProtection();
+      }
     }
 
     function setDrawer(open){

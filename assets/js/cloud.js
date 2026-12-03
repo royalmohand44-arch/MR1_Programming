@@ -1,5 +1,6 @@
 /* =====================================================================
-   MR1 Cloud Sync — بوابة الأكواد المدفوعة والاشتراكات والمزامنة السحابية
+   MR1 Cloud Sync — بوابة الأكواد المدفوعة وحماية PDF والمزامنة السحابية
+   مادة البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا
    ===================================================================== */
 (function () {
   "use strict";
@@ -30,10 +31,13 @@
   var PLAN_LABELS = {
     trial_15: "تجربة ربع ساعة (15 دقيقة)",
     trial_30: "تجربة نصف ساعة (30 دقيقة)",
-    term1_50: "اشتراك الفصل الكامل (50 جنيه)",
+    term1_50: "اشتراك الترم الكامل (50 جنيه)",
     term2_100: "عرض الترم الثاني (100 جنيه)",
-    teacher: "معلم / مشرف المنصة"
+    teacher: "المشرف الرئيسي للمنصة"
   };
+
+  // Vault in memory so trial users cannot inspect real PDF URLs in DOM
+  var pdfVault = typeof WeakMap !== "undefined" ? new WeakMap() : null;
 
   function safeJsonParse(str, fallback) {
     try { return str ? JSON.parse(str) : fallback; } catch (_) { return fallback; }
@@ -67,11 +71,22 @@
     if (s) lsSet(SESSION_KEY, s);
     else lsDel(SESSION_KEY);
     updateAccountNavUI();
+    enforcePdfProtection();
   }
 
   function getBasePrefix() {
     var m = document.querySelector('link[rel="manifest"]');
     return m ? m.getAttribute("href").replace(/manifest\.webmanifest$/, "") : "";
+  }
+
+  function isTrialSession() {
+    var s = getSession();
+    if (!s || !s.access_token) return true;
+    if (s.profile && s.profile.role === "teacher") return false;
+    var plan = (s.profile && s.profile.plan_type) || (s.code_info && s.code_info.plan_type) || "";
+    if (plan === "trial_15" || plan === "trial_30") return true;
+    if (s.profile && s.profile.access_expires_at) return true;
+    return false;
   }
 
   function authHeaders(token) {
@@ -194,7 +209,7 @@
         data: {
           full_name: String(payload.fullName || "").trim(),
           student_code: String(payload.studentCode || "").trim(),
-          group_name: String(payload.groupName || "الصف الأول").trim()
+          group_name: String(payload.groupName || "تانية بكالوريا").trim()
         }
       })
     });
@@ -478,15 +493,136 @@
     if (s && s.user) {
       var name = (s.profile && s.profile.full_name) || (s.user.user_metadata && s.user.user_metadata.full_name) || "حسابي";
       var first = String(name).trim().split(/\s+/)[0] || "حسابي";
-      var isTeacher = s.profile && s.profile.role === "teacher";
+      var isSupervisor = s.profile && s.profile.role === "teacher";
       btn.classList.add("logged");
-      btn.innerHTML = '<span class="acc-dot"></span><span>' + first.replace(/</g, "&lt;") + (isTeacher ? " (معلم)" : "") + "</span>";
-      btn.setAttribute("href", getBasePrefix() + (isTeacher ? "dashboard.html" : "account.html"));
+      btn.innerHTML = '<span class="acc-dot"></span><span>' + first.replace(/</g, "&lt;") + (isSupervisor ? " (المشرف)" : "") + "</span>";
+      btn.setAttribute("href", getBasePrefix() + (isSupervisor ? "dashboard.html" : "account.html"));
     } else {
       btn.classList.remove("logged");
       btn.textContent = "حسابي";
       btn.setAttribute("href", getBasePrefix() + "account.html");
     }
+  }
+
+  /* ---------- حماية ملفات PDF والطباعة في أكواد التجربة ---------- */
+  function showPdfUpgradeModal() {
+    var existing = document.getElementById("mr1PdfLockModal");
+    if (existing) {
+      existing.classList.add("open");
+      return;
+    }
+    var base = getBasePrefix();
+    var wrap = document.createElement("div");
+    wrap.id = "mr1PdfLockModal";
+    wrap.className = "mr1-gate";
+    wrap.style.zIndex = "1050";
+    wrap.innerHTML =
+      '<div class="mr1-gate-shell" style="max-width:560px;padding:22px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">' +
+          '<h3 style="margin:0;font-size:1.35rem;color:var(--ink)">تحميل ملفات PDF متاح للمشتركين فقط</h3>' +
+          '<button type="button" id="closePdfLock" class="ld-close" aria-label="إغلاق">✕</button>' +
+        '</div>' +
+        '<p style="font-size:13.5px;color:var(--ink-2);line-height:1.7;margin:0 0 12px">أنت حاليًا على <b>كود تجربة مؤقت</b>. لفتح تنزيل وطباعة الـ <b>9 ملفات PDF</b> لمادة <b>البرمجة والذكاء الاصطناعي (تانية بكالوريا)</b>، اشترك في الباقة الكاملة بـ <b>50 جنيه فقط</b> (أو احجز الترم الثاني بـ <b>100 جنيه</b> عرض محدود):</p>' +
+        '<div class="mr1-wallets">' +
+          '<div class="mr1-wallet vf">' +
+            '<div class="mr1-wallet-id"><img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-vodafone-cash.png" alt="فودافون كاش"><div><b>فودافون كاش</b><span class="num">' + VF_NUMBER + '</span></div></div>' +
+            '<button class="mr1-copy-btn" type="button" data-copy="' + VF_NUMBER + '">نسخ</button>' +
+          '</div>' +
+          '<div class="mr1-wallet org">' +
+            '<div class="mr1-wallet-id"><img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-orange-cash.png" alt="أورنج كاش"><div><b>أورنج كاش</b><span class="num">' + ORG_NUMBER + '</span></div></div>' +
+            '<button class="mr1-copy-btn" type="button" data-copy="' + ORG_NUMBER + '">نسخ</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+          '<a class="btn btn-sun btn-sm" href="' + INSTA_URL + '" target="_blank" rel="noopener noreferrer" style="flex:1">أرسل الإيصال على إنستجرام @iammuhannd</a>' +
+          '<a class="btn btn-paper btn-sm" href="' + base + 'account.html" style="flex:1">معي كود اشتراك — ترقية الآن</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    wrap.addEventListener("click", function (e) {
+      if (e.target === wrap || e.target.closest("#closePdfLock")) {
+        wrap.remove();
+        return;
+      }
+      var cp = e.target.closest("[data-copy]");
+      if (cp) copyText(cp.getAttribute("data-copy"), cp);
+    });
+  }
+
+  var printPatched = false;
+  var origPrint = typeof window !== "undefined" && window.print ? window.print : null;
+
+  function enforcePdfProtection() {
+    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+
+    var trial = isTrialSession();
+    var links = document.querySelectorAll('a[href$=".pdf"], a[href*=".pdf?"], a.ld-pdf, a.pdf-dl, a.pdf-card, a[data-mr1-pdf="1"]');
+
+    links.forEach(function (a) {
+      var curHref = a.getAttribute("href");
+      if (curHref && curHref.indexOf(".pdf") > -1) {
+        a.setAttribute("data-mr1-pdf", "1");
+        if (pdfVault) {
+          pdfVault.set(a, {
+            href: curHref,
+            download: a.getAttribute("download") || ""
+          });
+        }
+      }
+      if (a.getAttribute("data-mr1-pdf") !== "1") return;
+
+      if (trial) {
+        a.setAttribute("href", "#pdf-locked");
+        a.removeAttribute("download");
+        a.classList.add("mr1-pdf-locked");
+        if (!a.querySelector(".mr1-pdf-lock-tag")) {
+          var badge = document.createElement("span");
+          badge.className = "mr1-pdf-lock-tag";
+          badge.textContent = "🔒 للمشتركين";
+          a.appendChild(badge);
+        }
+      } else {
+        a.classList.remove("mr1-pdf-locked");
+        var tag = a.querySelector(".mr1-pdf-lock-tag");
+        if (tag) tag.remove();
+        var saved = pdfVault ? pdfVault.get(a) : null;
+        if (saved && saved.href) {
+          a.setAttribute("href", saved.href);
+          if (saved.download) a.setAttribute("download", saved.download);
+        }
+      }
+    });
+
+    if (!printPatched && origPrint) {
+      printPatched = true;
+      window.print = function () {
+        if (isTrialSession()) {
+          showPdfUpgradeModal();
+          return;
+        }
+        return origPrint.apply(window, arguments);
+      };
+    }
+  }
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", function (e) {
+      var lockedLink = e.target.closest(".mr1-pdf-locked, #printBankBtn");
+      if (lockedLink && isTrialSession()) {
+        e.preventDefault();
+        e.stopPropagation();
+        showPdfUpgradeModal();
+      }
+    }, true);
+
+    document.addEventListener("keydown", function (e) {
+      if (!isTrialSession()) return;
+      if ((e.ctrlKey || e.metaKey) && (e.key === "p" || e.key === "P" || e.key === "s" || e.key === "S")) {
+        e.preventDefault();
+        showPdfUpgradeModal();
+      }
+    }, true);
   }
 
   /* ---------- عداد التجربة الحي في الشريط العلوي + التحقق المستمر من السيرفر ---------- */
@@ -547,6 +683,7 @@
     if (!s || !s.access_token) return;
 
     renderTrialTimerPill();
+    enforcePdfProtection();
     if (!trialTimerInterval) {
       trialTimerInterval = setInterval(renderTrialTimerPill, 1000);
     }
@@ -617,52 +754,52 @@
               '<div class="mr1-gate-head">' +
                 '<span class="mr1-gate-logo"><img src="' + base + 'assets/img/mr1-logo.png" alt="MR1"></span>' +
                 '<div>' +
-                  '<h2>منصة MR1 لتطبيقات الويب</h2>' +
-                  '<p>تعلّم الفهم العميق خطوة بخطوة — بدون حفظ، بالتجربة والأدوات الحية</p>' +
+                  '<h2>منصة MR1 · البرمجة والذكاء الاصطناعي</h2>' +
+                  '<p>الصف الثاني بكالوريا — افهم المنهج من الجذور بالأدوات الحية بدون حفظ</p>' +
                 '</div>' +
               '</div>' +
-              '<img class="mr1-pitch-img" src="' + base + 'assets/img/illus-portal-hero.jpg" alt="منصة دروس تطبيقات الويب" style="margin-top:14px">' +
+              '<img class="mr1-pitch-img" src="' + base + 'assets/img/illus-portal-hero.jpg" alt="منصة دروس البرمجة والذكاء الاصطناعي" style="margin-top:14px">' +
             '</div>' +
             '<ul class="mr1-pitch-perks">' +
               '<li><b>7 دروس كاملة:</b> الفصل الثالث والرابع بالكامل</li>' +
               '<li><b>56 فصل + 40 أداة:</b> محاكاة وتطبيق تفاعلي</li>' +
               '<li><b>بنك 70 سؤال:</b> تصحيح فوري وتحليل نقاط الضعف</li>' +
-              '<li><b>9 ملفات PDF:</b> ملخصات وبنك الأسئلة للطباعة</li>' +
+              '<li><b>9 ملفات PDF:</b> ملخصات وبنك الأسئلة (للمشتركين)</li>' +
             '</ul>' +
           '</div>' +
 
           '<div class="mr1-gate-login">' +
-            '<h3>الدخول بالكود الخاص بك</h3>' +
-            '<p class="sub">الدخول للمنصة متاح فقط عبر <b>كود التفعيل</b> (للطلاب أو المعلمين). لو أول مرة تستخدم الكود، اكتب اسمك وصفك ليُحفظ تقدّمك.</p>' +
+            '<h3>تسجيل الدخول بالكود</h3>' +
+            '<p class="sub">حسابات المنصة مخصّصة للطلاب عبر <b>كود التفعيل</b> (ومنه دخول المشرف الرئيسي عند إدخال بيانات المشرف). لو أول مرة تستخدم الكود، اكتب اسمك وصفك.</p>' +
             '<div class="mr1-gmsg' + (forcedErrMsg ? " show err" : "") + '" id="gMsg">' + (forcedErrMsg ? forcedErrMsg.replace(/</g, "&lt;") : "") + '</div>' +
             '<form id="gCodeForm">' +
               '<div class="mr1-gf">' +
-                '<label for="gAccessCode">كود التفعيل (طالب / تجربة / معلم)</label>' +
+                '<label for="gAccessCode">كود الدخول</label>' +
                 '<input id="gAccessCode" class="mr1-code-inp" type="text" required autocomplete="off" placeholder="MR1-XXXX-XXXXXX">' +
               '</div>' +
               '<div class="mr1-gf2">' +
-                '<div class="mr1-gf"><label for="gStName">اسمك (عند أول تفعيل)</label><input id="gStName" type="text" placeholder="مثال: أحمد محمد"></div>' +
-                '<div class="mr1-gf"><label for="gStGroup">الصف / المجموعة</label><input id="gStGroup" type="text" value="الصف الأول" placeholder="مثال: 1/أ"></div>' +
+                '<div class="mr1-gf"><label for="gStName">اسم الطالب (عند أول تفعيل)</label><input id="gStName" type="text" placeholder="مثال: أحمد محمد"></div>' +
+                '<div class="mr1-gf"><label for="gStGroup">الصف / المجموعة</label><input id="gStGroup" type="text" value="تانية بكالوريا" placeholder="تانية بكالوريا - أ"></div>' +
               '</div>' +
-              '<button class="btn btn-sun btn-lg" type="submit" style="width:100%">تفعيل الكود والدخول للمنصة</button>' +
+              '<button class="btn btn-sun btn-lg" type="submit" style="width:100%">دخول وتفعيل المنصة</button>' +
             '</form>' +
             '<div id="gTeacherSuccess" style="display:none;text-align:center;padding:12px 0">' +
-              '<p style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px">أهلاً بحضرتك يا مشرف المنصة — تم تفعيل صلاحية الإدارة!</p>' +
+              '<p style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px">أهلاً بك أيها المشرف الرئيسي — تم فتح جميع الصلاحيات!</p>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-                '<a class="btn btn-sun" href="' + base + 'dashboard.html" style="flex:1">فتح لوحة المعلم والأكواد</a>' +
-                '<button class="btn btn-paper" type="button" id="gContinueSite" style="flex:1">تصفح الدروس</button>' +
+                '<a class="btn btn-sun" href="' + base + 'dashboard.html" style="flex:1">فتح لوحة المشرف والأكواد</a>' +
+                '<button class="btn btn-paper" type="button" id="gContinueSite" style="flex:1">تصفح المنهج</button>' +
               '</div>' +
             '</div>' +
             '<div style="margin-top:12px;padding-top:10px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--ink-2)">' +
-              '<span>ليس لديك كود بعد؟ اطلبه من الباقات بالأسفل ↓</span>' +
-              '<a href="' + base + 'dashboard.html" style="font-weight:700;color:var(--ink)">دخول المعلم بالإيميل</a>' +
+              '<span>ليس لديك كود؟ اطلبه من الباقات بالأسفل ↓</span>' +
+              '<a href="' + base + 'dashboard.html" style="font-weight:700;color:var(--ink)">دخول المشرف بالإيميل</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
 
         '<div class="mr1-biz-sec">' +
           '<div class="mr1-biz-title">' +
-            '<h3>باقات الاشتراك وطلب الأكواد</h3>' +
+            '<h3>باقات الاشتراك — الصف الثاني بكالوريا</h3>' +
             '<span style="font-size:12.5px;font-weight:700;color:var(--ink-2)">اختر الباقة المناسبة واحصل على كود التفعيل فورًا</span>' +
           '</div>' +
 
@@ -671,7 +808,7 @@
               '<img class="mr1-plan-img" src="' + base + 'assets/img/illus-trial-timer.jpg" alt="كود تجربة 15 أو 30 دقيقة">' +
               '<span class="mr1-plan-tag">تجربة مجانية</span>' +
               '<div class="mr1-plan-price">15 أو 30 <small>دقيقة</small></div>' +
-              '<p>جرّب الشرح والأدوات التفاعلية قبل الاشتراك! اطلب <b>كود تجربة ربع ساعة أو نصف ساعة</b> مجانًا عبر حسابنا على إنستجرام.</p>' +
+              '<p>جرّب الشرح والأدوات التفاعلية قبل الاشتراك! (تحميل ملفات PDF مغلق في التجربة). اطلب <b>كود تجربة</b> عبر إنستجرام.</p>' +
               '<a class="btn btn-paper btn-sm" href="' + INSTA_URL + '" target="_blank" rel="noopener noreferrer" style="margin-top:auto">اطلب كود تجربة على إنستجرام</a>' +
             '</div>' +
 
@@ -679,16 +816,16 @@
               '<img class="mr1-plan-img" src="' + base + 'assets/img/illus-vip-unlock.jpg" alt="اشتراك المحتوى الكامل">' +
               '<span class="mr1-plan-tag">الأكثر طلبًا · المحتوى الكامل</span>' +
               '<div class="mr1-plan-price">50 <small>جنيه فقط</small></div>' +
-              '<p>فتح <b>المحتوى بالكامل</b>: كل الدروس السبعة، الـ 40 أداة تفاعلية، بنك الـ 70 سؤال بالحلول، وجميع ملفات الـ PDF.</p>' +
-              '<button class="btn btn-sun btn-sm" type="button" data-copymsg="السلام عليكم، أريد الاشتراك في باقة المحتوى الكامل (50 جنيه) لمنصة MR1. هذا إيصال التحويل:" style="margin-top:auto">نسخ رسالة طلب الاشتراك (50ج)</button>' +
+              '<p>فتح <b>المحتوى بالكامل</b>: كل الدروس السبعة، الـ 40 أداة تفاعلية، بنك الـ 70 سؤال بالحلول، وتنزيل <b>جميع ملفات PDF</b>.</p>' +
+              '<button class="btn btn-sun btn-sm" type="button" data-copymsg="السلام عليكم، أريد الاشتراك في باقة المحتوى الكامل (50 جنيه - البرمجة والذكاء الاصطناعي تانية بكالوريا). هذا إيصال التحويل:" style="margin-top:auto">نسخ رسالة طلب الاشتراك (50ج)</button>' +
             '</div>' +
 
             '<div class="mr1-plan promo">' +
               '<img class="mr1-plan-img" src="' + base + 'assets/img/illus-vip-unlock.jpg" alt="عرض الترم الثاني لفترة محدودة">' +
               '<span class="mr1-plan-tag">عرض لفترة محدودة</span>' +
               '<div class="mr1-plan-price">100 <small>جنيه · الترم الثاني</small></div>' +
-              '<p>احجز باقة <b>الترم الثاني</b> الآن بسعر العرض قبل انتهائه، شاملة كافة الدروس الجديدة والتحديثات وبنوك الأسئلة.</p>' +
-              '<button class="btn btn-ink btn-sm" type="button" data-copymsg="السلام عليكم، أريد حجز عرض الترم الثاني (100 جنيه - لفترة محدودة) لمنصة MR1. هذا إيصال التحويل:" style="margin-top:auto">نسخ رسالة حجز العرض (100ج)</button>' +
+              '<p>احجز باقة <b>الترم الثاني</b> الآن بسعر العرض قبل انتهائه، شاملة كافة الدروس الجديدة والتحديثات وبنوك الأسئلة وPDF.</p>' +
+              '<button class="btn btn-ink btn-sm" type="button" data-copymsg="السلام عليكم، أريد حجز عرض الترم الثاني (100 جنيه - لفترة محدودة - تانية بكالوريا). هذا إيصال التحويل:" style="margin-top:auto">نسخ رسالة حجز العرض (100ج)</button>' +
             '</div>' +
           '</div>' +
 
@@ -699,11 +836,17 @@
               '<p style="font-size:12.5px;color:var(--ink-2);margin:4px 0 0">حوّل قيمة الباقة على أحد الرقمين، ثم صوّر الإيصال وأرسله على إنستجرام لتستلم كودك فورًا:</p>' +
               '<div class="mr1-wallets">' +
                 '<div class="mr1-wallet vf">' +
-                  '<div><b>فودافون كاش (Vodafone Cash)</b><span class="num">' + VF_NUMBER + '</span></div>' +
+                  '<div class="mr1-wallet-id">' +
+                    '<img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-vodafone-cash.png" alt="شعار فودافون كاش">' +
+                    '<div><b>فودافون كاش</b><span class="num">' + VF_NUMBER + '</span></div>' +
+                  '</div>' +
                   '<button class="mr1-copy-btn" type="button" data-copy="' + VF_NUMBER + '">نسخ الرقم</button>' +
                 '</div>' +
                 '<div class="mr1-wallet org">' +
-                  '<div><b>أورنج كاش (Orange Cash)</b><span class="num">' + ORG_NUMBER + '</span></div>' +
+                  '<div class="mr1-wallet-id">' +
+                    '<img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-orange-cash.png" alt="شعار أورنج كاش">' +
+                    '<div><b>أورنج كاش</b><span class="num">' + ORG_NUMBER + '</span></div>' +
+                  '</div>' +
                   '<button class="mr1-copy-btn" type="button" data-copy="' + ORG_NUMBER + '">نسخ الرقم</button>' +
                 '</div>' +
               '</div>' +
@@ -745,7 +888,7 @@
     gate.querySelector("#gCodeForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       try {
-        showGMsg("info", "جارٍ التحقق من كود التفعيل…");
+        showGMsg("info", "جارٍ التحقق من كود الدخول…");
         var sess = await redeemCode({
           code: gate.querySelector("#gAccessCode").value,
           fullName: gate.querySelector("#gStName").value,
@@ -759,7 +902,7 @@
           closeGate();
         }
       } catch (err) {
-        showGMsg("err", err.message || "كود التفعيل غير صالح");
+        showGMsg("err", err.message || "كود الدخول غير صالح");
       }
     });
 
@@ -836,6 +979,8 @@
     VF_NUMBER: VF_NUMBER,
     ORG_NUMBER: ORG_NUMBER,
     getSession: getSession,
+    isTrialSession: isTrialSession,
+    enforcePdfProtection: enforcePdfProtection,
     redeemCode: redeemCode,
     upgradeCode: upgradeCode,
     signUp: signUp,
@@ -856,6 +1001,7 @@
 
   updateAccountNavUI();
   setupLessonAutoTracking();
+  enforcePdfProtection();
   initEntryAuthGate();
   startSessionWatch();
 
@@ -863,6 +1009,7 @@
     setTimeout(function () {
       refreshProfile().then(function () {
         pullCloudState();
+        enforcePdfProtection();
       }).catch(function () {});
     }, 350);
   }

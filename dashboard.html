@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A2233">
-<title>لوحة متابعة المعلم وإدارة الأكواد — دروس تطبيقات الويب | MR1</title>
-<meta name="description" content="لوحة متابعة المعلم: توليد وإدارة أكواد الطلاب، متابعة الاشتراكات والمبيعات، وتقدّم الطلاب.">
+<title>لوحة المشرف الرئيسي وإدارة الأكواد — دروس تطبيقات الويب | MR1</title>
+<meta name="description" content="لوحة المشرف الرئيسي: توليد وإدارة أكواد طلاب مادة البرمجة والذكاء الاصطناعي (تانية بكالوريا)، متابعة الاشتراكات والمبيعات وتقدّم الطلاب.">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/mr1-logo.png">
@@ -18,7 +18,7 @@
   <div class="top-in">
     <a class="brand" href="index.html" aria-label="MR1 — الرئيسية">
       <span class="brand-card"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
-      <span class="brand-txt">دروس الويب<small>لوحة المعلم وإدارة الأكواد</small></span>
+      <span class="brand-txt">دروس الويب<small>لوحة المشرف وإدارة الأكواد</small></span>
     </a>
     <nav class="nav" id="nav">
       <a href="index.html">الرئيسية</a>
@@ -41,14 +41,14 @@
 </header>
 
 <div class="portal-wrap">
-  <nav class="crumbs" aria-label="مسار التنقل">
-    <a href="index.html">الرئيسية</a><span class="sep">/</span><b>لوحة المعلم وإدارة الأكواد</b>
+    <nav class="crumbs" aria-label="مسار التنقل">
+    <a href="index.html">الرئيسية</a><span class="sep">/</span><b>لوحة المشرف الرئيسي</b>
   </nav>
 
   <section class="portal-hero teacher">
-    <span class="eyebrow">إدارة الأكواد والاشتراكات · تحليلات الطلاب</span>
-    <h1>لوحة المعلم والمشرف</h1>
-    <p id="dashHeroSub">توليد أكواد التجربة (15/30 دقيقة) والأكواد المدفوعة (50ج / 100ج)، متابعة المبيعات، ومراقبة أداء جميع الطلاب لحظيًا.</p>
+    <span class="eyebrow">إدارة الأكواد والاشتراكات · البرمجة والذكاء الاصطناعي (تانية بكالوريا)</span>
+    <h1>لوحة المشرف الرئيسي</h1>
+    <p id="dashHeroSub">توليد أكواد التجربة (15/30 دقيقة) والأكواد المدفوعة (50ج / 100ج) للطلاب، متابعة المبيعات، ومراقبة أداء جميع الطلاب لحظيًا.</p>
     <div class="portal-hero-acts" id="dashHeroActs" style="display:none">
       <button class="btn btn-sun btn-sm" id="refreshDashBtn" type="button">تحديث البيانات</button>
       <button class="btn btn-paper btn-sm" id="exportCodesCsvBtn" type="button">تصدير الأكواد CSV</button>
@@ -59,8 +59,8 @@
 
   <!-- حالة عدم تسجيل الدخول -->
   <div id="dashAuthBox" class="auth-box" style="display:none">
-    <h2 style="font-size:1.5rem;margin-bottom:6px">دخول المعلم / المشرف</h2>
-    <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">ادخل بكود المشرف مباشرةً، أو بحساب بريد مطوّر المنصة.</p>
+    <h2 style="font-size:1.5rem;margin-bottom:6px">دخول المشرف الرئيسي</h2>
+    <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">ادخل بكود المشرف الرئيسي مباشرةً، أو بحساب بريد المشرف.</p>
     <div class="auth-tabs">
       <button class="auth-tab on" type="button" data-dtab="code">دخول بكود المشرف</button>
       <button class="auth-tab" type="button" data-dtab="email">دخول بالإيميل</button>
@@ -69,40 +69,40 @@
 
     <form id="dashCodeForm">
       <div class="f-grp">
-        <label for="dAdminCode">كود المعلم / المشرف</label>
+        <label for="dAdminCode">كود المشرف الرئيسي</label>
         <input id="dAdminCode" class="mr1-code-inp" type="text" required placeholder="MR1-ADMIN-2026">
       </div>
-      <button class="btn btn-sun" type="submit" style="width:100%">دخول إلى لوحة المعلم</button>
+      <button class="btn btn-sun" type="submit" style="width:100%">دخول إلى لوحة المشرف</button>
     </form>
 
     <form id="dashLoginForm" style="display:none">
-      <div class="f-grp"><label for="dLoginEmail">البريد الإلكتروني</label><input id="dLoginEmail" type="email" required placeholder="royalmohand44@gmail.com"></div>
+      <div class="f-grp"><label for="dLoginEmail">البريد الإلكتروني للمشرف</label><input id="dLoginEmail" type="email" required placeholder="royalmohand44@gmail.com"></div>
       <div class="f-grp"><label for="dLoginPass">كلمة المرور</label><input id="dLoginPass" type="password" required minlength="6" placeholder="••••••••"></div>
       <button class="btn btn-sun" type="submit" style="width:100%">دخول بالإيميل</button>
       <div style="margin-top:10px;text-align:center">
-        <button type="button" id="toggleRegBtn" style="border:none;background:none;color:var(--ink);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline">أو إنشاء حساب بريد جديد للمعلم</button>
+        <button type="button" id="toggleRegBtn" style="border:none;background:none;color:var(--ink);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline">أو إنشاء حساب بريد المشرف (لأول مرة)</button>
       </div>
     </form>
 
     <form id="dashSignupForm" style="display:none">
-      <div class="f-grp"><label for="dRegName">اسم المعلم</label><input id="dRegName" type="text" required placeholder="أ. مهند"></div>
+      <div class="f-grp"><label for="dRegName">اسم المشرف</label><input id="dRegName" type="text" required placeholder="م. مهند"></div>
       <div class="f-grp"><label for="dRegEmail">البريد الإلكتروني</label><input id="dRegEmail" type="email" required placeholder="royalmohand44@gmail.com"></div>
       <div class="f-grp"><label for="dRegPass">كلمة المرور</label><input id="dRegPass" type="password" required minlength="6" placeholder="••••••••"></div>
       <button class="btn btn-sun" type="submit" style="width:100%">إنشاء الحساب والمتابعة</button>
     </form>
   </div>
 
-  <!-- حالة مستخدم مسجل لكنه ليس معلمًا بعد -->
+  <!-- حالة مستخدم مسجل لكنه ليس مشرفًا بعد -->
   <div id="claimBox" class="auth-box" style="display:none">
-    <h2 style="font-size:1.5rem;margin-bottom:6px">تفعيل صلاحية المعلم</h2>
-    <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">أدخل كود تفعيل المعلم للوصول إلى لوحة إدارة الأكواد ومتابعة الطلاب.</p>
+    <h2 style="font-size:1.5rem;margin-bottom:6px">تفعيل صلاحية المشرف الرئيسي</h2>
+    <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">أدخل كود تفعيل المشرف للوصول إلى لوحة إدارة الأكواد ومتابعة الطلاب.</p>
     <div id="claimMsg" class="msg-box"></div>
     <form id="claimForm">
       <div class="f-grp">
-        <label for="teacherCodeInput">كود تفعيل المعلم</label>
-        <input id="teacherCodeInput" type="password" placeholder="أدخل كود المعلم">
+        <label for="teacherCodeInput">كود تفعيل المشرف</label>
+        <input id="teacherCodeInput" type="password" placeholder="أدخل كود المشرف">
       </div>
-      <button class="btn btn-sun" type="submit" style="width:100%">تفعيل لوحة المعلم</button>
+      <button class="btn btn-sun" type="submit" style="width:100%">تفعيل لوحة المشرف</button>
     </form>
   </div>
 
@@ -141,13 +141,12 @@
 
       <form id="genCodesForm" class="code-gen-box">
         <div class="f-grp" style="margin-bottom:0">
-          <label for="genPlan">نوع الباقة</label>
+          <label for="genPlan">نوع باقة الطالب</label>
           <select id="genPlan">
-            <option value="trial_15">تجربة ربع ساعة (15 دقيقة — مجاني)</option>
-            <option value="trial_30">تجربة نصف ساعة (30 دقيقة — مجاني)</option>
+            <option value="trial_15">تجربة ربع ساعة (15 دقيقة — مجاني · بدون PDF)</option>
+            <option value="trial_30">تجربة نصف ساعة (30 دقيقة — مجاني · بدون PDF)</option>
             <option value="term1_50" selected>اشتراك المحتوى الكامل (50 جنيه)</option>
             <option value="term2_100">عرض الترم الثاني (100 جنيه — محدود)</option>
-            <option value="teacher">كود معلم / مشرف إضافي</option>
           </select>
         </div>
         <div class="f-grp" style="margin-bottom:0">
@@ -177,7 +176,6 @@
           <option value="trial_30">تجربة 30 دقيقة</option>
           <option value="term1_50">اشتراك 50 جنيه</option>
           <option value="term2_100">عرض الترم الثاني 100 جنيه</option>
-          <option value="teacher">معلم / مشرف</option>
         </select>
         <select id="codeStatusFilter">
           <option value="all">كل الحالات</option>
@@ -248,15 +246,15 @@
 
     <div class="panel-card">
       <div class="panel-head">
-        <h2>إعدادات الأمان وكود المعلم</h2>
+        <h2>إعدادات الأمان وكود المشرف</h2>
       </div>
       <div id="secMsg" class="msg-box"></div>
       <form id="passcodeForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
         <div class="f-grp" style="flex:1;min-width:220px;margin-bottom:0">
-          <label for="newPasscodeInput">تغيير كلمة تفعيل المعلم بالإيميل (6 أحرف على الأقل)</label>
+          <label for="newPasscodeInput">تغيير كلمة تفعيل المشرف بالإيميل (6 أحرف على الأقل)</label>
           <input id="newPasscodeInput" type="password" minlength="6" required placeholder="أدخل كودًا جديدًا قويًا">
         </div>
-        <button class="btn btn-sun btn-sm" type="submit">تحديث كود المعلم</button>
+        <button class="btn btn-sun btn-sm" type="submit">تحديث كود المشرف</button>
       </form>
     </div>
   </div>

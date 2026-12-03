@@ -806,12 +806,25 @@ main > .sec:first-of-type{margin-top:20px}
 .mr1-wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 @media(max-width:540px){.mr1-wallets{grid-template-columns:1fr}}
 .mr1-wallet{
-  border-radius:16px;padding:12px 14px;border:2px solid;display:flex;align-items:center;justify-content:space-between;gap:10px
+  border-radius:16px;padding:10px 12px;border:2px solid;display:flex;align-items:center;justify-content:space-between;gap:10px
 }
+.mr1-wallet-id{display:flex;align-items:center;gap:10px;min-width:0}
+.mr1-wallet-logo{
+  width:44px;height:44px;border-radius:12px;object-fit:contain;flex:none;
+  background:#fff;padding:2px;box-shadow:0 2px 6px rgba(0,0,0,.15)
+}
+.mr1-wallet.org .mr1-wallet-logo{background:#000;padding:0}
 .mr1-wallet.vf{background:linear-gradient(135deg,#FFF1F2,#FFE4E6);border-color:#E60000;color:#7F1D1D}
 .mr1-wallet.org{background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border-color:#FF6600;color:#7C2D12}
 .mr1-wallet b{display:block;font-size:12.5px}
-.mr1-wallet .num{font:700 16px/1.2 var(--mono);direction:ltr;display:inline-block;color:#111}
+.mr1-wallet .num{font:700 15.5px/1.2 var(--mono);direction:ltr;display:inline-block;color:#111}
+.mr1-pdf-locked{
+  position:relative;opacity:.86;cursor:not-allowed !important;border-style:dashed !important
+}
+.mr1-pdf-lock-tag{
+  display:inline-block;margin-inline-start:6px;padding:2px 7px;border-radius:999px;
+  background:#FEE2E2;color:#991B1B;font-size:10.5px;font-weight:700;border:1px solid #FCA5A5
+}
 .mr1-copy-btn{
   border:1.5px solid currentColor;background:#fff;color:inherit;border-radius:10px;
   padding:5px 10px;font:700 11.5px/1 var(--font);cursor:pointer;flex:none
