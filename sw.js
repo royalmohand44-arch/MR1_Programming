@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr1-web-lessons-v8';
+const CACHE_NAME = 'mr1-web-lessons-v9';
 
 const PRECACHE_ASSETS = [
   './',
@@ -58,6 +58,10 @@ const PRECACHE_ASSETS = [
   './assets/img/lesson-4-4-cover.jpg',
   './assets/img/review-banner.jpg',
   './assets/img/about-studio.jpg',
+  './assets/img/illus-portal-hero.jpg',
+  './assets/img/illus-trial-timer.jpg',
+  './assets/img/illus-wallets-pay.jpg',
+  './assets/img/illus-vip-unlock.jpg',
   './lesson-3-1/index.html',
   './lesson-3-1/01-web-app.html',
   './lesson-3-1/02-three-layers.html',
