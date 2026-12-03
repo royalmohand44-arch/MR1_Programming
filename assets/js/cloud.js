@@ -1,5 +1,6 @@
 /* =====================================================================
-   MR1 Cloud Sync — بوابة الحسابات والمزامنة السحابية مع Supabase
+   MR1 Cloud Sync — بوابة الأكواد المدفوعة وحماية PDF والمزامنة السحابية
+   مادة البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا
    ===================================================================== */
 (function () {
   "use strict";
@@ -9,8 +10,13 @@
   var API_BASE = SUPABASE_URL + "/functions/v1/mr1-api";
 
   var SESSION_KEY = "mr1_cloud_session_v1";
+  var DEVICE_KEY = "mr1_device_id_v1";
   var LOCAL_PROG_KEY = "mr1_local_progress_v1";
   var LOCAL_QUIZ_KEY = "mr1_local_quizzes_v1";
+
+  var INSTA_URL = "https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2";
+  var VF_NUMBER = "01013409819";
+  var ORG_NUMBER = "01228387319";
 
   var LESSONS_META = [
     { code: "3-1", title: "البنية العامة لتطبيقات الويب", unit: 3, chapters: 8 },
@@ -21,6 +27,17 @@
     { code: "4-3", title: "طرق تقييم المواقع الإلكترونية", unit: 4, chapters: 8 },
     { code: "4-4", title: "عملية التحسين التكراري للمواقع", unit: 4, chapters: 8 }
   ];
+
+  var PLAN_LABELS = {
+    trial_15: "تجربة ربع ساعة (15 دقيقة)",
+    trial_30: "تجربة نصف ساعة (30 دقيقة)",
+    term1_50: "اشتراك الترم الكامل (50 جنيه)",
+    term2_100: "عرض الترم الثاني (100 جنيه)",
+    teacher: "المشرف الرئيسي للمنصة"
+  };
+
+  // Vault in memory so trial users cannot inspect real PDF URLs in DOM
+  var pdfVault = typeof WeakMap !== "undefined" ? new WeakMap() : null;
 
   function safeJsonParse(str, fallback) {
     try { return str ? JSON.parse(str) : fallback; } catch (_) { return fallback; }
@@ -35,6 +52,18 @@
     try { localStorage.removeItem(key); } catch (_) {}
   }
 
+  function getDeviceId() {
+    try {
+      var cur = localStorage.getItem(DEVICE_KEY);
+      if (cur && cur.length >= 8) return cur;
+      var rnd = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      localStorage.setItem(DEVICE_KEY, rnd);
+      return rnd;
+    } catch (_) {
+      return "web-browser";
+    }
+  }
+
   function getSession() {
     return lsGet(SESSION_KEY, null);
   }
@@ -42,11 +71,22 @@
     if (s) lsSet(SESSION_KEY, s);
     else lsDel(SESSION_KEY);
     updateAccountNavUI();
+    enforcePdfProtection();
   }
 
   function getBasePrefix() {
     var m = document.querySelector('link[rel="manifest"]');
     return m ? m.getAttribute("href").replace(/manifest\.webmanifest$/, "") : "";
+  }
+
+  function isTrialSession() {
+    var s = getSession();
+    if (!s || !s.access_token) return true;
+    if (s.profile && s.profile.role === "teacher") return false;
+    var plan = (s.profile && s.profile.plan_type) || (s.code_info && s.code_info.plan_type) || "";
+    if (plan === "trial_15" || plan === "trial_30") return true;
+    if (s.profile && s.profile.access_expires_at) return true;
+    return false;
   }
 
   function authHeaders(token) {
@@ -92,7 +132,8 @@
         refresh_token: refreshed.refresh_token || s.refresh_token,
         expires_at: Math.floor(Date.now() / 1000) + Number(refreshed.expires_in || 3600),
         user: refreshed.user || s.user,
-        profile: s.profile || null
+        profile: s.profile || null,
+        code_info: s.code_info || null
       };
       setSession(next);
       return next.access_token;
@@ -112,6 +153,52 @@
     return Array.isArray(rows) && rows[0] ? rows[0] : null;
   }
 
+  async function redeemCode(payload) {
+    var data = await reqJson(API_BASE + "/redeem-code", {
+      method: "POST",
+      headers: authHeaders(null),
+      body: JSON.stringify({
+        code: String(payload.code || "").trim(),
+        full_name: String(payload.fullName || "").trim(),
+        group_name: String(payload.groupName || "").trim(),
+        device_id: getDeviceId()
+      })
+    });
+    var sess = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 86400),
+      user: data.user,
+      profile: data.profile || null,
+      code_info: data.code_info || null
+    };
+    setSession(sess);
+    await flushLocalToCloud().catch(function () {});
+    await pullCloudState().catch(function () {});
+    return sess;
+  }
+
+  async function upgradeCode(code) {
+    var token = await ensureValidToken();
+    if (!token) throw new Error("يجب تسجيل الدخول أولاً");
+    var data = await reqJson(API_BASE + "/upgrade-code", {
+      method: "POST",
+      headers: authHeaders(token),
+      body: JSON.stringify({ code: String(code || "").trim(), device_id: getDeviceId() })
+    });
+    var s = getSession();
+    if (s && data.profile) {
+      s.profile = data.profile;
+      s.code_info = {
+        code: data.profile.access_code,
+        plan_type: data.profile.plan_type,
+        expires_at: data.expires_at || null
+      };
+      setSession(s);
+    }
+    return data;
+  }
+
   async function signUp(payload) {
     var data = await reqJson(SUPABASE_URL + "/auth/v1/signup", {
       method: "POST",
@@ -122,12 +209,11 @@
         data: {
           full_name: String(payload.fullName || "").trim(),
           student_code: String(payload.studentCode || "").trim(),
-          group_name: String(payload.groupName || "الصف الأول").trim()
+          group_name: String(payload.groupName || "تانية بكالوريا").trim()
         }
       })
     });
     if (!data.access_token) {
-      // Fall back to password sign-in if session not returned directly
       return await signIn({ email: payload.email, password: payload.password });
     }
     var sess = {
@@ -166,7 +252,6 @@
     setSession(sess);
     await flushLocalToCloud();
     await pullCloudState();
-    // Ping last_seen_at
     fetch(API_BASE + "/sync-ping", { method: "POST", headers: authHeaders(sess.access_token) }).catch(function () {});
     return sess;
   }
@@ -408,15 +493,420 @@
     if (s && s.user) {
       var name = (s.profile && s.profile.full_name) || (s.user.user_metadata && s.user.user_metadata.full_name) || "حسابي";
       var first = String(name).trim().split(/\s+/)[0] || "حسابي";
-      var isTeacher = s.profile && s.profile.role === "teacher";
+      var isSupervisor = s.profile && s.profile.role === "teacher";
       btn.classList.add("logged");
-      btn.innerHTML = '<span class="acc-dot"></span><span>' + first.replace(/</g, "&lt;") + (isTeacher ? " (معلم)" : "") + "</span>";
-      btn.setAttribute("href", getBasePrefix() + (isTeacher ? "dashboard.html" : "account.html"));
+      btn.innerHTML = '<span class="acc-dot"></span><span>' + first.replace(/</g, "&lt;") + (isSupervisor ? " (المشرف)" : "") + "</span>";
+      btn.setAttribute("href", getBasePrefix() + (isSupervisor ? "dashboard.html" : "account.html"));
     } else {
       btn.classList.remove("logged");
       btn.textContent = "حسابي";
       btn.setAttribute("href", getBasePrefix() + "account.html");
     }
+  }
+
+  /* ---------- حماية ملفات PDF والطباعة في أكواد التجربة ---------- */
+  function showPdfUpgradeModal() {
+    var existing = document.getElementById("mr1PdfLockModal");
+    if (existing) {
+      existing.classList.add("open");
+      return;
+    }
+    var base = getBasePrefix();
+    var wrap = document.createElement("div");
+    wrap.id = "mr1PdfLockModal";
+    wrap.className = "mr1-gate";
+    wrap.style.zIndex = "1050";
+    wrap.innerHTML =
+      '<div class="mr1-gate-shell" style="max-width:560px;padding:22px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">' +
+          '<h3 style="margin:0;font-size:1.35rem;color:var(--ink)">تحميل ملفات PDF متاح للمشتركين فقط</h3>' +
+          '<button type="button" id="closePdfLock" class="ld-close" aria-label="إغلاق">✕</button>' +
+        '</div>' +
+        '<p style="font-size:13.5px;color:var(--ink-2);line-height:1.7;margin:0 0 12px">أنت حاليًا على <b>كود تجربة مؤقت</b>. لفتح تنزيل وطباعة الـ <b>9 ملفات PDF</b> لمادة <b>البرمجة والذكاء الاصطناعي (تانية بكالوريا)</b>، اشترك في الباقة الكاملة بـ <b>50 جنيه فقط</b> (أو احجز الترم الثاني بـ <b>100 جنيه</b> عرض محدود):</p>' +
+        '<div class="mr1-wallets">' +
+          '<div class="mr1-wallet vf">' +
+            '<div class="mr1-wallet-id"><img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-vodafone-cash.png" alt="فودافون كاش"><div><b>فودافون كاش</b><span class="num">' + VF_NUMBER + '</span></div></div>' +
+            '<button class="mr1-copy-btn" type="button" data-copy="' + VF_NUMBER + '">نسخ</button>' +
+          '</div>' +
+          '<div class="mr1-wallet org">' +
+            '<div class="mr1-wallet-id"><img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-orange-cash.png" alt="أورنج كاش"><div><b>أورنج كاش</b><span class="num">' + ORG_NUMBER + '</span></div></div>' +
+            '<button class="mr1-copy-btn" type="button" data-copy="' + ORG_NUMBER + '">نسخ</button>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+          '<a class="btn btn-sun btn-sm" href="' + INSTA_URL + '" target="_blank" rel="noopener noreferrer" style="flex:1">أرسل الإيصال على إنستجرام @iammuhannd</a>' +
+          '<a class="btn btn-paper btn-sm" href="' + base + 'account.html" style="flex:1">معي كود اشتراك — ترقية الآن</a>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+    wrap.addEventListener("click", function (e) {
+      if (e.target === wrap || e.target.closest("#closePdfLock")) {
+        wrap.remove();
+        return;
+      }
+      var cp = e.target.closest("[data-copy]");
+      if (cp) copyText(cp.getAttribute("data-copy"), cp);
+    });
+  }
+
+  var printPatched = false;
+  var origPrint = typeof window !== "undefined" && window.print ? window.print : null;
+
+  function enforcePdfProtection() {
+    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+
+    var trial = isTrialSession();
+    var links = document.querySelectorAll('a[href$=".pdf"], a[href*=".pdf?"], a.ld-pdf, a.pdf-dl, a.pdf-card, a[data-mr1-pdf="1"]');
+
+    links.forEach(function (a) {
+      var curHref = a.getAttribute("href");
+      if (curHref && curHref.indexOf(".pdf") > -1) {
+        a.setAttribute("data-mr1-pdf", "1");
+        if (pdfVault) {
+          pdfVault.set(a, {
+            href: curHref,
+            download: a.getAttribute("download") || ""
+          });
+        }
+      }
+      if (a.getAttribute("data-mr1-pdf") !== "1") return;
+
+      if (trial) {
+        a.setAttribute("href", "#pdf-locked");
+        a.removeAttribute("download");
+        a.classList.add("mr1-pdf-locked");
+        if (!a.querySelector(".mr1-pdf-lock-tag")) {
+          var badge = document.createElement("span");
+          badge.className = "mr1-pdf-lock-tag";
+          badge.textContent = "🔒 للمشتركين";
+          a.appendChild(badge);
+        }
+      } else {
+        a.classList.remove("mr1-pdf-locked");
+        var tag = a.querySelector(".mr1-pdf-lock-tag");
+        if (tag) tag.remove();
+        var saved = pdfVault ? pdfVault.get(a) : null;
+        if (saved && saved.href) {
+          a.setAttribute("href", saved.href);
+          if (saved.download) a.setAttribute("download", saved.download);
+        }
+      }
+    });
+
+    if (!printPatched && origPrint) {
+      printPatched = true;
+      window.print = function () {
+        if (isTrialSession()) {
+          showPdfUpgradeModal();
+          return;
+        }
+        return origPrint.apply(window, arguments);
+      };
+    }
+  }
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", function (e) {
+      var lockedLink = e.target.closest(".mr1-pdf-locked, #printBankBtn");
+      if (lockedLink && isTrialSession()) {
+        e.preventDefault();
+        e.stopPropagation();
+        showPdfUpgradeModal();
+      }
+    }, true);
+
+    document.addEventListener("keydown", function (e) {
+      if (!isTrialSession()) return;
+      if ((e.ctrlKey || e.metaKey) && (e.key === "p" || e.key === "P" || e.key === "s" || e.key === "S")) {
+        e.preventDefault();
+        showPdfUpgradeModal();
+      }
+    }, true);
+  }
+
+  /* ---------- عداد التجربة الحي في الشريط العلوي + التحقق المستمر من السيرفر ---------- */
+  var trialTimerInterval = null;
+  function getSessionExpiryMs() {
+    var s = getSession();
+    if (!s) return null;
+    if (s.profile && s.profile.role === "teacher") return null;
+    var expStr = (s.profile && s.profile.access_expires_at) || (s.code_info && s.code_info.expires_at);
+    return expStr ? new Date(expStr).getTime() : null;
+  }
+
+  function renderTrialTimerPill() {
+    var topIn = document.querySelector(".top-in");
+    if (!topIn) return;
+    var pill = document.getElementById("mr1TrialPill");
+    var expMs = getSessionExpiryMs();
+    if (!expMs) {
+      if (pill) pill.remove();
+      return;
+    }
+    var remSec = Math.max(0, Math.floor((expMs - Date.now()) / 1000));
+    if (remSec <= 0) {
+      handleExpiredSession("انتهت مدة الكود التجريبي! اشترك الآن بـ 50 جنيه عبر فودافون أو أورنج كاش واستلم كودك الدائم.");
+      return;
+    }
+    if (!pill) {
+      pill = document.createElement("a");
+      pill.id = "mr1TrialPill";
+      pill.className = "mr1-trial-pill";
+      pill.href = getBasePrefix() + "account.html";
+      pill.title = "الوقت المتبقي من التجربة — اضغط للترقية";
+      var nav = document.getElementById("nav");
+      if (nav && nav.parentNode === topIn) topIn.insertBefore(pill, nav.nextSibling);
+      else topIn.appendChild(pill);
+    }
+    var mins = String(Math.floor(remSec / 60)).padStart(2, "0");
+    var secs = String(remSec % 60).padStart(2, "0");
+    pill.textContent = "⏳ " + mins + ":" + secs;
+    pill.classList.toggle("urgent", remSec <= 180);
+  }
+
+  function handleExpiredSession(reason) {
+    if (trialTimerInterval) {
+      clearInterval(trialTimerInterval);
+      trialTimerInterval = null;
+    }
+    setSession(null);
+    var pill = document.getElementById("mr1TrialPill");
+    if (pill) pill.remove();
+    initEntryAuthGate(reason);
+  }
+
+  function startSessionWatch() {
+    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    var s = getSession();
+    if (!s || !s.access_token) return;
+
+    renderTrialTimerPill();
+    enforcePdfProtection();
+    if (!trialTimerInterval) {
+      trialTimerInterval = setInterval(renderTrialTimerPill, 1000);
+    }
+
+    var checkServer = function () {
+      var cur = getSession();
+      if (!cur || !cur.access_token) return;
+      ensureValidToken().then(function (tok) {
+        if (!tok) return;
+        return reqJson(API_BASE + "/session-status", { method: "GET", headers: authHeaders(tok) });
+      }).then(function (st) {
+        if (!st) return;
+        if (st.valid === false) {
+          handleExpiredSession(st.revoked ? "تم إيقاف الكود من الإدارة." : "انتهت مدة الكود التجريبي! اشترك الآن بـ 50 جنيه للفتح الكامل.");
+        } else if (st.profile) {
+          var ss = getSession();
+          if (ss) {
+            ss.profile = st.profile;
+            setSession(ss);
+            renderTrialTimerPill();
+          }
+        }
+      }).catch(function () {});
+    };
+
+    setTimeout(checkServer, 600);
+    setInterval(checkServer, 45000);
+  }
+
+  /* ---------- بوابة الدخول الإجبارية التسويقية + الدخول بالكود ---------- */
+  function copyText(txt, btn) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+      }
+    } catch (_) {}
+    if (btn) {
+      var orig = btn.textContent;
+      btn.textContent = "تم النسخ ✓";
+      setTimeout(function () { btn.textContent = orig; }, 1600);
+    }
+  }
+
+  function initEntryAuthGate(forcedErrMsg) {
+    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    var page = document.body ? document.body.getAttribute("data-page") : "";
+    if (!forcedErrMsg && (page === "account" || page === "dashboard")) return;
+    var s = getSession();
+    if (!forcedErrMsg && s && s.access_token && s.user) return;
+    if (document.getElementById("mr1AuthGate")) return;
+
+    var base = getBasePrefix();
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    var gate = document.createElement("div");
+    gate.className = "mr1-gate";
+    gate.id = "mr1AuthGate";
+    gate.setAttribute("role", "dialog");
+    gate.setAttribute("aria-modal", "true");
+    gate.setAttribute("aria-label", "بوابة الدخول والاشتراك بالكود");
+    gate.innerHTML =
+      '<div class="mr1-gate-shell">' +
+        '<div class="mr1-gate-top">' +
+          '<div class="mr1-gate-pitch">' +
+            '<div>' +
+              '<div class="mr1-gate-head">' +
+                '<span class="mr1-gate-logo"><img src="' + base + 'assets/img/mr1-logo.png" alt="MR1"></span>' +
+                '<div>' +
+                  '<h2>منصة MR1 · البرمجة والذكاء الاصطناعي</h2>' +
+                  '<p>الصف الثاني بكالوريا — افهم المنهج من الجذور بالأدوات الحية بدون حفظ</p>' +
+                '</div>' +
+              '</div>' +
+              '<img class="mr1-pitch-img" src="' + base + 'assets/img/illus-portal-hero.jpg" alt="منصة دروس البرمجة والذكاء الاصطناعي" style="margin-top:14px">' +
+            '</div>' +
+            '<ul class="mr1-pitch-perks">' +
+              '<li><b>7 دروس كاملة:</b> الفصل الثالث والرابع بالكامل</li>' +
+              '<li><b>56 فصل + 40 أداة:</b> محاكاة وتطبيق تفاعلي</li>' +
+              '<li><b>بنك 70 سؤال:</b> تصحيح فوري وتحليل نقاط الضعف</li>' +
+              '<li><b>9 ملفات PDF:</b> ملخصات وبنك الأسئلة (للمشتركين)</li>' +
+            '</ul>' +
+          '</div>' +
+
+          '<div class="mr1-gate-login">' +
+            '<h3>تسجيل الدخول بالكود</h3>' +
+            '<p class="sub">حسابات المنصة مخصّصة للطلاب عبر <b>كود التفعيل</b> (ومنه دخول المشرف الرئيسي عند إدخال بيانات المشرف). لو أول مرة تستخدم الكود، اكتب اسمك وصفك.</p>' +
+            '<div class="mr1-gmsg' + (forcedErrMsg ? " show err" : "") + '" id="gMsg">' + (forcedErrMsg ? forcedErrMsg.replace(/</g, "&lt;") : "") + '</div>' +
+            '<form id="gCodeForm">' +
+              '<div class="mr1-gf">' +
+                '<label for="gAccessCode">كود الدخول</label>' +
+                '<input id="gAccessCode" class="mr1-code-inp" type="text" required autocomplete="off" placeholder="MR1-XXXX-XXXXXX">' +
+              '</div>' +
+              '<div class="mr1-gf2">' +
+                '<div class="mr1-gf"><label for="gStName">اسم الطالب (عند أول تفعيل)</label><input id="gStName" type="text" placeholder="مثال: أحمد محمد"></div>' +
+                '<div class="mr1-gf"><label for="gStGroup">الصف / المجموعة</label><input id="gStGroup" type="text" value="تانية بكالوريا" placeholder="تانية بكالوريا - أ"></div>' +
+              '</div>' +
+              '<button class="btn btn-sun btn-lg" type="submit" style="width:100%">دخول وتفعيل المنصة</button>' +
+            '</form>' +
+            '<div id="gTeacherSuccess" style="display:none;text-align:center;padding:12px 0">' +
+              '<p style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:12px">أهلاً بك أيها المشرف الرئيسي — تم فتح جميع الصلاحيات!</p>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                '<a class="btn btn-sun" href="' + base + 'dashboard.html" style="flex:1">فتح لوحة المشرف والأكواد</a>' +
+                '<button class="btn btn-paper" type="button" id="gContinueSite" style="flex:1">تصفح المنهج</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="margin-top:12px;padding-top:10px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--ink-2)">' +
+              '<span>ليس لديك كود؟ اطلبه من الباقات بالأسفل ↓</span>' +
+              '<a href="' + base + 'dashboard.html" style="font-weight:700;color:var(--ink)">دخول المشرف بالإيميل</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="mr1-biz-sec">' +
+          '<div class="mr1-biz-title">' +
+            '<h3>باقات الاشتراك — الصف الثاني بكالوريا</h3>' +
+            '<span style="font-size:12.5px;font-weight:700;color:var(--ink-2)">اختر الباقة المناسبة واحصل على كود التفعيل فورًا</span>' +
+          '</div>' +
+
+          '<div class="mr1-plans">' +
+            '<div class="mr1-plan">' +
+              '<img class="mr1-plan-img" src="' + base + 'assets/img/illus-trial-timer.jpg" alt="كود تجربة 15 أو 30 دقيقة">' +
+              '<span class="mr1-plan-tag">تجربة مجانية</span>' +
+              '<div class="mr1-plan-price">15 أو 30 <small>دقيقة</small></div>' +
+              '<p>جرّب الشرح والأدوات التفاعلية قبل الاشتراك! (تحميل ملفات PDF مغلق في التجربة). اطلب <b>كود تجربة</b> عبر إنستجرام.</p>' +
+              '<a class="btn btn-paper btn-sm" href="' + INSTA_URL + '" target="_blank" rel="noopener noreferrer" style="margin-top:auto">اطلب كود تجربة على إنستجرام</a>' +
+            '</div>' +
+
+            '<div class="mr1-plan pop">' +
+              '<img class="mr1-plan-img" src="' + base + 'assets/img/illus-vip-unlock.jpg" alt="اشتراك المحتوى الكامل">' +
+              '<span class="mr1-plan-tag">الأكثر طلبًا · المحتوى الكامل</span>' +
+              '<div class="mr1-plan-price">50 <small>جنيه فقط</small></div>' +
+              '<p>فتح <b>المحتوى بالكامل</b>: كل الدروس السبعة، الـ 40 أداة تفاعلية، بنك الـ 70 سؤال بالحلول، وتنزيل <b>جميع ملفات PDF</b>.</p>' +
+              '<button class="btn btn-sun btn-sm" type="button" data-copymsg="السلام عليكم، أريد الاشتراك في باقة المحتوى الكامل (50 جنيه - البرمجة والذكاء الاصطناعي تانية بكالوريا). هذا إيصال التحويل:" style="margin-top:auto">نسخ رسالة طلب الاشتراك (50ج)</button>' +
+            '</div>' +
+
+            '<div class="mr1-plan promo">' +
+              '<img class="mr1-plan-img" src="' + base + 'assets/img/illus-vip-unlock.jpg" alt="عرض الترم الثاني لفترة محدودة">' +
+              '<span class="mr1-plan-tag">عرض لفترة محدودة</span>' +
+              '<div class="mr1-plan-price">100 <small>جنيه · الترم الثاني</small></div>' +
+              '<p>احجز باقة <b>الترم الثاني</b> الآن بسعر العرض قبل انتهائه، شاملة كافة الدروس الجديدة والتحديثات وبنوك الأسئلة وPDF.</p>' +
+              '<button class="btn btn-ink btn-sm" type="button" data-copymsg="السلام عليكم، أريد حجز عرض الترم الثاني (100 جنيه - لفترة محدودة - تانية بكالوريا). هذا إيصال التحويل:" style="margin-top:auto">نسخ رسالة حجز العرض (100ج)</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="mr1-pay-box">' +
+            '<img class="mr1-pay-img" src="' + base + 'assets/img/illus-wallets-pay.jpg" alt="طرق الدفع فودافون كاش وأورنج كاش">' +
+            '<div>' +
+              '<b style="font-size:15px;color:var(--ink)">طرق الدفع الإلكتروني المباشر (تحويل فوري)</b>' +
+              '<p style="font-size:12.5px;color:var(--ink-2);margin:4px 0 0">حوّل قيمة الباقة على أحد الرقمين، ثم صوّر الإيصال وأرسله على إنستجرام لتستلم كودك فورًا:</p>' +
+              '<div class="mr1-wallets">' +
+                '<div class="mr1-wallet vf">' +
+                  '<div class="mr1-wallet-id">' +
+                    '<img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-vodafone-cash.png" alt="شعار فودافون كاش">' +
+                    '<div><b>فودافون كاش</b><span class="num">' + VF_NUMBER + '</span></div>' +
+                  '</div>' +
+                  '<button class="mr1-copy-btn" type="button" data-copy="' + VF_NUMBER + '">نسخ الرقم</button>' +
+                '</div>' +
+                '<div class="mr1-wallet org">' +
+                  '<div class="mr1-wallet-id">' +
+                    '<img class="mr1-wallet-logo" src="' + base + 'assets/img/logo-orange-cash.png" alt="شعار أورنج كاش">' +
+                    '<div><b>أورنج كاش</b><span class="num">' + ORG_NUMBER + '</span></div>' +
+                  '</div>' +
+                  '<button class="mr1-copy-btn" type="button" data-copy="' + ORG_NUMBER + '">نسخ الرقم</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mr1-ig-cta">' +
+                '<span style="font-size:12px;color:var(--ink-2)"><b>لطلب كود تجربة أو إرسال إيصال الدفع:</b> تواصل مباشرة عبر إنستجرام <b>@iammuhannd</b></span>' +
+                '<a class="btn btn-sun btn-sm" href="' + INSTA_URL + '" target="_blank" rel="noopener noreferrer">تواصل الآن على إنستجرام ↗</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(gate);
+
+    var gMsg = gate.querySelector("#gMsg");
+    function showGMsg(type, txt) {
+      gMsg.className = "mr1-gmsg show " + type;
+      gMsg.textContent = txt;
+    }
+    function closeGate() {
+      document.body.style.overflow = prevOverflow;
+      gate.remove();
+      startSessionWatch();
+    }
+
+    gate.addEventListener("click", function (e) {
+      var cpBtn = e.target.closest("[data-copy]");
+      if (cpBtn) {
+        copyText(cpBtn.getAttribute("data-copy"), cpBtn);
+        return;
+      }
+      var msgBtn = e.target.closest("[data-copymsg]");
+      if (msgBtn) {
+        copyText(msgBtn.getAttribute("data-copymsg"), msgBtn);
+        showGMsg("info", "تم نسخ رسالة الطلب! حوّل المبلغ على فودافون كاش (" + VF_NUMBER + ") أو أورنج كاش (" + ORG_NUMBER + ") ثم أرسلها على إنستجرام @iammuhannd.");
+      }
+    });
+
+    gate.querySelector("#gCodeForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        showGMsg("info", "جارٍ التحقق من كود الدخول…");
+        var sess = await redeemCode({
+          code: gate.querySelector("#gAccessCode").value,
+          fullName: gate.querySelector("#gStName").value,
+          groupName: gate.querySelector("#gStGroup").value
+        });
+        if (sess && sess.profile && sess.profile.role === "teacher") {
+          gate.querySelector("#gCodeForm").style.display = "none";
+          gMsg.className = "mr1-gmsg";
+          gate.querySelector("#gTeacherSuccess").style.display = "block";
+        } else {
+          closeGate();
+        }
+      } catch (err) {
+        showGMsg("err", err.message || "كود الدخول غير صالح");
+      }
+    });
+
+    gate.querySelector("#gContinueSite").addEventListener("click", closeGate);
   }
 
   /* ---------- تتبع تلقائي للفصل والتمارين داخل صفحات الدروس ---------- */
@@ -428,12 +918,10 @@
     var h2 = document.querySelector("main h2");
     var chapterTitle = h2 ? h2.textContent.trim() : document.title;
 
-    // Record chapter visit after short reading window (1.8s)
     setTimeout(function () {
       syncChapterVisit(lessonCode, chapterSlug, chapterTitle);
     }, 1800);
 
-    // Also record immediately if user clicks next chapter
     var nx = document.querySelector(".pager .nx");
     if (nx) {
       nx.addEventListener("click", function () {
@@ -441,7 +929,6 @@
       });
     }
 
-    // Track 07-exercises.html interactive answers automatically
     if (chapterSlug.indexOf("07-exercises") === 0) {
       var recordLessonExercises = function () {
         setTimeout(function () {
@@ -485,186 +972,17 @@
     }
   }
 
-  /* ---------- بوابة الدخول الإجبارية عند أول زيارة ---------- */
-  function initEntryAuthGate() {
-    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
-    if (!/^https?:$/.test(location.protocol)) return;
-    var page = document.body ? document.body.getAttribute("data-page") : "";
-    if (page === "account" || page === "dashboard") return;
-    var s = getSession();
-    if (s && s.access_token && s.user) return;
-    if (document.getElementById("mr1AuthGate")) return;
-
-    var base = getBasePrefix();
-    var prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    var gate = document.createElement("div");
-    gate.className = "mr1-gate";
-    gate.id = "mr1AuthGate";
-    gate.setAttribute("role", "dialog");
-    gate.setAttribute("aria-modal", "true");
-    gate.setAttribute("aria-label", "تسجيل الدخول أو إنشاء حساب");
-    gate.innerHTML =
-      '<div class="mr1-gate-card">' +
-        '<div class="mr1-gate-head">' +
-          '<span class="mr1-gate-logo"><img src="' + base + 'assets/img/mr1-logo.png" alt="MR1"></span>' +
-          '<div>' +
-            '<h2>مرحبًا بك في دروس تطبيقات الويب</h2>' +
-            '<p>سجّل دخولك أو أنشئ حسابك لمتابعة الدروس وحفظ تقدّمك السحابي</p>' +
-          '</div>' +
-        '</div>' +
-        '<div class="mr1-gate-tabs">' +
-          '<button class="mr1-gtab on" type="button" data-gtab="login">تسجيل الدخول</button>' +
-          '<button class="mr1-gtab" type="button" data-gtab="signup">إنشاء حساب</button>' +
-          '<button class="mr1-gtab teacher" type="button" data-gtab="teacher">معلم / مشرف</button>' +
-        '</div>' +
-        '<div class="mr1-gmsg" id="gMsg"></div>' +
-
-        '<form id="gLoginForm">' +
-          '<div class="mr1-gf"><label for="gLogEmail">البريد الإلكتروني</label><input id="gLogEmail" type="email" required placeholder="name@example.com"></div>' +
-          '<div class="mr1-gf"><label for="gLogPass">كلمة المرور</label><input id="gLogPass" type="password" required minlength="6" placeholder="••••••••"></div>' +
-          '<button class="btn btn-sun" type="submit" style="width:100%">دخول إلى المنصة</button>' +
-        '</form>' +
-
-        '<form id="gSignupForm" style="display:none">' +
-          '<div class="mr1-gf"><label for="gRegName">الاسم الكامل</label><input id="gRegName" type="text" required placeholder="مثال: أحمد محمد علي"></div>' +
-          '<div class="mr1-gf2">' +
-            '<div class="mr1-gf"><label for="gRegGroup">الصف / المجموعة</label><input id="gRegGroup" type="text" required value="الصف الأول" placeholder="فصل 1/أ"></div>' +
-            '<div class="mr1-gf"><label for="gRegCode">كود الطالب (اختياري)</label><input id="gRegCode" type="text" placeholder="مثال: ST-104"></div>' +
-          '</div>' +
-          '<div class="mr1-gf"><label for="gRegEmail">البريد الإلكتروني</label><input id="gRegEmail" type="email" required placeholder="student@example.com"></div>' +
-          '<div class="mr1-gf"><label for="gRegPass">كلمة المرور (6 أحرف فأكثر)</label><input id="gRegPass" type="password" required minlength="6" placeholder="••••••••"></div>' +
-          '<button class="btn btn-sun" type="submit" style="width:100%">إنشاء الحساب والدخول</button>' +
-        '</form>' +
-
-        '<form id="gTeacherForm" style="display:none">' +
-          '<div class="mr1-gf2">' +
-            '<div class="mr1-gf"><label for="gTMode">نوع العملية</label><select id="gTMode"><option value="login">لدي حساب حالي</option><option value="signup">إنشاء حساب معلم جديد</option></select></div>' +
-            '<div class="mr1-gf" id="gTNameWrap" style="display:none"><label for="gTName">اسم المعلم / المشرف</label><input id="gTName" type="text" placeholder="أ. مهند"></div>' +
-          '</div>' +
-          '<div class="mr1-gf"><label for="gTEmail">البريد الإلكتروني للمعلم / المشرف</label><input id="gTEmail" type="email" required placeholder="royalmohand44@gmail.com"></div>' +
-          '<div class="mr1-gf"><label for="gTPass">كلمة المرور</label><input id="gTPass" type="password" required minlength="6" placeholder="••••••••"></div>' +
-          '<div class="mr1-gf"><label for="gTCode">كود تفعيل المعلم (اختياري لبريد المالك)</label><input id="gTCode" type="password" placeholder="يُترك فارغًا لبريد المالك أو أدخل الكود"></div>' +
-          '<button class="btn btn-sun" type="submit" style="width:100%">دخول كمعلم / مشرف</button>' +
-          '<div class="mr1-gate-note">حساب مطوّر المنصة الرسمي (<b>royalmohand44@gmail.com</b>) يحصل على صلاحية المعلم والمشرف تلقائيًا فور تسجيل الدخول أو إنشاء الحساب.</div>' +
-        '</form>' +
-
-        '<div id="gTeacherSuccess" style="display:none;text-align:center;padding:8px 0">' +
-          '<p style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px">تم تفعيل صلاحية المعلم والمشرف بنجاح!</p>' +
-          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
-            '<a class="btn btn-sun" href="' + base + 'dashboard.html" style="flex:1">فتح لوحة متابعة المعلم</a>' +
-            '<button class="btn btn-paper" type="button" id="gContinueSite" style="flex:1">تصفح الموقع كمعلم</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-
-    document.body.appendChild(gate);
-
-    var gMsg = gate.querySelector("#gMsg");
-    function showGMsg(type, txt) {
-      gMsg.className = "mr1-gmsg show " + type;
-      gMsg.textContent = txt;
-    }
-    function closeGate() {
-      document.body.style.overflow = prevOverflow;
-      gate.remove();
-    }
-
-    var tabs = gate.querySelectorAll("[data-gtab]");
-    var forms = {
-      login: gate.querySelector("#gLoginForm"),
-      signup: gate.querySelector("#gSignupForm"),
-      teacher: gate.querySelector("#gTeacherForm")
-    };
-    tabs.forEach(function (t) {
-      t.addEventListener("click", function () {
-        var target = t.getAttribute("data-gtab");
-        tabs.forEach(function (x) { x.classList.toggle("on", x === t); });
-        Object.keys(forms).forEach(function (k) { forms[k].style.display = k === target ? "block" : "none"; });
-        gMsg.className = "mr1-gmsg";
-      });
-    });
-
-    var tMode = gate.querySelector("#gTMode");
-    var tNameWrap = gate.querySelector("#gTNameWrap");
-    tMode.addEventListener("change", function () {
-      tNameWrap.style.display = tMode.value === "signup" ? "flex" : "none";
-    });
-
-    forms.login.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      try {
-        showGMsg("info", "جارٍ التحقق وتسجيل الدخول…");
-        var sess = await signIn({
-          email: gate.querySelector("#gLogEmail").value,
-          password: gate.querySelector("#gLogPass").value
-        });
-        if (sess && sess.profile && sess.profile.role === "teacher") {
-          forms.login.style.display = "none";
-          gate.querySelector(".mr1-gate-tabs").style.display = "none";
-          gMsg.className = "mr1-gmsg";
-          gate.querySelector("#gTeacherSuccess").style.display = "block";
-        } else {
-          closeGate();
-        }
-      } catch (err) {
-        showGMsg("err", err.message || "بيانات الدخول غير صحيحة");
-      }
-    });
-
-    forms.signup.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      try {
-        showGMsg("info", "جارٍ إنشاء الحساب السحابي…");
-        await signUp({
-          fullName: gate.querySelector("#gRegName").value,
-          groupName: gate.querySelector("#gRegGroup").value,
-          studentCode: gate.querySelector("#gRegCode").value,
-          email: gate.querySelector("#gRegEmail").value,
-          password: gate.querySelector("#gRegPass").value
-        });
-        closeGate();
-      } catch (err) {
-        showGMsg("err", err.message || "تعذر إنشاء الحساب، تأكد من البريد الإلكتروني وكلمة المرور");
-      }
-    });
-
-    forms.teacher.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      try {
-        showGMsg("info", "جارٍ التحقق وتفعيل صلاحية المعلم / المشرف…");
-        var email = gate.querySelector("#gTEmail").value;
-        var pass = gate.querySelector("#gTPass").value;
-        var mode = tMode.value;
-        if (mode === "signup") {
-          await signUp({
-            fullName: gate.querySelector("#gTName").value || "أ. مهند (المشرف)",
-            groupName: "هيئة التدريس",
-            email: email,
-            password: pass
-          });
-        } else {
-          await signIn({ email: email, password: pass });
-        }
-        var res = await claimTeacher(gate.querySelector("#gTCode").value || "");
-        if (res && res.ok) {
-          forms.teacher.style.display = "none";
-          gate.querySelector(".mr1-gate-tabs").style.display = "none";
-          gMsg.className = "mr1-gmsg";
-          gate.querySelector("#gTeacherSuccess").style.display = "block";
-        }
-      } catch (err) {
-        showGMsg("err", err.message || "تعذر تفعيل صلاحية المعلم — تأكد من البريد أو كود المعلم");
-      }
-    });
-
-    gate.querySelector("#gContinueSite").addEventListener("click", closeGate);
-  }
-
   window.MR1Cloud = {
     LESSONS_META: LESSONS_META,
+    PLAN_LABELS: PLAN_LABELS,
+    INSTA_URL: INSTA_URL,
+    VF_NUMBER: VF_NUMBER,
+    ORG_NUMBER: ORG_NUMBER,
     getSession: getSession,
+    isTrialSession: isTrialSession,
+    enforcePdfProtection: enforcePdfProtection,
+    redeemCode: redeemCode,
+    upgradeCode: upgradeCode,
     signUp: signUp,
     signIn: signIn,
     signOut: signOut,
@@ -683,13 +1001,15 @@
 
   updateAccountNavUI();
   setupLessonAutoTracking();
+  enforcePdfProtection();
   initEntryAuthGate();
+  startSessionWatch();
 
-  // Pull fresh cloud state silently on page load when logged in
   if (getSession() && getSession().access_token && /^https?:$/.test(location.protocol)) {
     setTimeout(function () {
       refreshProfile().then(function () {
         pullCloudState();
+        enforcePdfProtection();
       }).catch(function () {});
     }, 350);
   }
