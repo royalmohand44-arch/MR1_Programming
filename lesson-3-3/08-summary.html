@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>الخلاصة والمعجم — الدرس 3-3 | MR1</title>
+<meta name="description" content="الدرس كله في صفحة + إجابة السؤال الرئيسي">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson33.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html" class="on">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="../lesson-3-2/index.html" style="flex:none">الدرس السابق</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-3</a><span class="sep">/</span>
+      <b>الفصل 8 · الخلاصة والمعجم</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-three-roles.html" aria-label="الأدوار الثلاثة">1</a>
+      <a href="02-semantic-html.html" aria-label="HTML الدلالية">2</a>
+      <a href="03-accessibility-seo.html" aria-label="إمكانية الوصول و SEO">3</a>
+      <a href="04-responsive.html" aria-label="التصميم المتجاوب">4</a>
+      <a href="05-frameworks.html" aria-label="المكتبات وأطر العمل">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" class="on" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s8">
+      <div class="sec-h"><span class="sec-n">8</span><h2>الخلاصة والمعجم</h2></div>
+      <p class="sec-sub">الدرس كله في صفحة واحدة + إجابة السؤال الرئيسي + المصطلحات</p>
+
+      <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+        <h4 class="h4" style="margin-top:0;color:var(--sun)">⭐ الفكرة الرئيسة</h4>
+        <p style="font-size:16.5px;line-height:1.85;color:#E4E0F2;margin:0">
+          صفحة الويب الحديثة <b style="color:#fff">ليست تركيبة تقنية واحدة</b>: HTML يبني بنيتها، و CSS تنسّق مظهرها، و JavaScript يجعلها تفاعلية — بينما <b style="color:#fff">HTML الدلالية</b> و<b style="color:#fff">التصميم المتجاوب</b> و<b style="color:#fff">أطر العمل</b> تجعل بناءها ذا معنى وقابلًا للتكيّف وفعّالًا.
+        </p>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> الطبقات في جدول واحد</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:100px">الطبقة</th><th>بتعمل إيه</th><th style="width:200px">لو شلتها</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono">HTML</span></td><td>البنية: عنوان، فقرة، صورة، رابط، قائمة.</td><td>مفيش صفحة أصلاً.</td></tr>
+            <tr><td><span class="mono">CSS</span></td><td>المظهر: ألوان، خطوط، أحجام، تخطيط.</td><td>الصفحة شغّالة لكن شكلها وحش.</td></tr>
+            <tr><td><span class="mono">JS</span></td><td>السلوك: استجابة، تحديث جزء من الشاشة.</td><td>الشكل حلو لكن الوظائف ميّتة.</td></tr>
+            <tr><td><b>HTML دلالية</b></td><td>معنى الهيكل: <span class="mono">header</span> / <span class="mono">nav</span> / <span class="mono">main</span> / <span class="mono">footer</span>.</td><td>قارئ الشاشة ومحرك البحث بيتوهوا.</td></tr>
+            <tr><td><b>تصميم متجاوب</b></td><td>تخطيط بيتغيّر تلقائيًا مع حجم الشاشة.</td><td>الصفحة مكسورة على الموبايل.</td></tr>
+            <tr><td><b>أطر العمل</b></td><td>مكونات ووظائف جاهزة → تطوير أكفأ.</td><td>بتبدأ كل حاجة من الصفر.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> إجابة السؤال الرئيسي</h3>
+      <div class="card" style="border-color:#F2D27A;background:var(--tint-static)">
+        <p class="p" style="margin-top:0"><b>كيف تتكامل تقنيات الواجهة الأمامية؟</b> تستخدم كثير من صفحات الويب <b>HTML</b> لبناء الهيكل، ويمكن أن تضيف <b>CSS</b> للمظهر و<b>JavaScript</b> للتفاعل بحسب الحاجة.</p>
+        <p class="p">ويُستخدم <b>HTML الدلالي</b> لتوضيح وظيفة أجزاء الصفحة، ما يساعد <b>التقنيات المساعدة</b> و<b>محركات البحث</b> على فهم بنيتها. ويجعل <b>التصميم المتجاوب</b> الصفحة تتكيّف مع أحجام الشاشات المختلفة.</p>
+        <p class="p" style="margin-bottom:0">كما تساعد <b>المكتبات والأطر</b> على بناء الواجهة من مكونات قابلة لإعادة الاستخدام وتقليل بعض العمل المتكرر؛ فـ <b>React</b> مكتبة لبناء واجهات المستخدم، و<b>Next.js</b> إطار مبني عليها لبناء تطبيقات ويب.</p>
+      </div>
+
+      <h3 class="h3"><span class="k">3</span> معجم المصطلحات</h3>
+      <div class="gloss">
+        <div class="gl"><b><i>01</i> HTML</b><p>لغة توصيف تحدد <b>بنية</b> صفحة الويب: العناوين، الفقرات، الصور، الروابط.</p></div>
+        <div class="gl"><b><i>02</i> CSS</b><p>لغة تحدد <b>مظهر</b> الصفحة: الخطوط، الحجم، التخطيط، الألوان.</p></div>
+        <div class="gl"><b><i>03</i> JavaScript</b><p>لغة تضيف <b>السلوك والتفاعلية</b>: استجابات الأزرار وتحديث جزء من الشاشة.</p></div>
+        <div class="gl"><b><i>04</i> HTML الدلالية</b><p>Semantic HTML — استخدام عناصر توضّح <b>وظيفة</b> أجزاء الصفحة، زي <span class="mono">nav</span> و<span class="mono">main</span>.</p></div>
+        <div class="gl"><b><i>05</i> إمكانية الوصول</b><p>Accessibility — تصميم المحتوى والواجهة بحيث يمكن استخدامها لأصحاب القدرات والاحتياجات المختلفة، ومن فيهم ذوو الإعاقة.</p></div>
+        <div class="gl"><b><i>06</i> تحسين محركات البحث</b><p>SEO — ممارسات تجعل الصفحة أيسر في الفهرسة والظهور في نتائج البحث.</p></div>
+        <div class="gl"><b><i>07</i> التصميم المتجاوب</b><p>مفهوم تصميمي يتكيّف فيه التخطيط مع حجم الشاشة تلقائيًا.</p></div>
+        <div class="gl"><b><i>08</i> الأولوية للجوال</b><p>Mobile-first — البدء بتصميم الشاشة الصغيرة ثم التوسّع للشاشات الأكبر.</p></div>
+        <div class="gl"><b><i>09</i> إطار العمل</b><p>بنية توفّر وظائف ومكونات جاهزة، لتطوير أكثر كفاءة من غير البدء من الصفر.</p></div>
+        <div class="gl"><b><i>10</i> المكوّن</b><p>Component — قطعة واجهة مستقلة قابلة لإعادة الاستخدام، زي كارت كتاب أو زر.</p></div>
+      </div>
+
+      <h3 class="h3"><span class="k">4</span> طبّق ما تعلمته</h3>
+      <div class="card">
+        <p class="p" style="margin-top:0">موقع إخباري عايز يشتغل جيدًا على الهاتف، ومحرك البحث يفهم بنية صفحاته. <b>اذكر اختيارًا في التصميم المتجاوب، واختيارًا في HTML الدلالي، واشرح الفائدة المتوقعة من كل منهما.</b></p>
+        <details style="margin:12px 0 0">
+          <summary style="cursor:pointer;font-weight:700;font-size:13.5px;background:var(--tint-static);padding:7px 13px;border-radius:999px;border:1.5px solid #F2D27A;display:inline-block">اعرض إجابة نموذجية</summary>
+          <div class="ans" style="margin-top:10px">
+            <b>1) التصميم المتجاوب:</b> بناء التخطيط من الشاشة الصغيرة أولاً (الأولوية للجوال) بحيث تتحوّل شبكة الأخبار من 3 أعمدة على اللابتوب لعمود واحد على الهاتف، والقائمة لزرار. <b>الفائدة:</b> الصفحة تبقى قابلة للاستخدام والقراءة على كل الأجهزة — ومعظم الزوّار بيقروا من الموبايل.<br>
+            <b>2) HTML الدلالية:</b> استخدام <span class="mono">&lt;header&gt;</span> للرأس، و<span class="mono">&lt;nav&gt;</span> لأقسام الأخبار، و<span class="mono">&lt;main&gt;</span> للخبر الرئيسي، و<span class="mono">&lt;footer&gt;</span> للتذييل. <b>الفائدة:</b> قارئ الشاشة يفهم الأقسام ويتنقّل بينها، ومحرك البحث يحدّد المحتوى الرئيسي بسهولة أكبر — <b>من غير ضمان</b> ترتيب أعلى.
+          </div>
+        </details>
+      </div>
+
+      <h3 class="h3"><span class="k">5</span> تحقّق من نفسك</h3>
+      <div class="qa">
+        <div class="qa-it"><span>أقدر أشرح الفرق بين HTML و CSS و JavaScript في جملة واحدة لكل واحد؟</span><details><summary>الإجابة</summary><b>بنية · مظهر · سلوك</b></details></div>
+        <div class="qa-it"><span>أعرف ليه <span class="mono">&lt;nav&gt;</span> أفضل من <span class="mono">&lt;div class="menu"&gt;</span>؟</span><details><summary>الإجابة</summary><b>لأن &lt;nav&gt; بتعلن الوظيفة لكل البرامج، مش بتعتمد على اسم اخترته أنت.</b></details></div>
+        <div class="qa-it"><span>أقدر أقول فائدتين لـ HTML الدلالية، وأوضّح حدود كل واحدة؟</span><details><summary>الإجابة</summary><b>إمكانية الوصول (محتاجة ممارسات تانية) و SEO (مش بيضمن ترتيب أعلى).</b></details></div>
+        <div class="qa-it"><span>أعرف ليه التصميم المتجاوب مش «تصغير»؟</span><details><summary>الإجابة</summary><b>لأنه بيعيد ترتيب التخطيط، مش بيصغّر كل حاجة.</b></details></div>
+        <div class="qa-it"><span>أفرّق بين مكتبة وإطار عمل، وأعرف React و Vue و Next.js؟</span><details><summary>الإجابة</summary><b>React مكتبة، Vue إطار بسيط وتدريجي، Next.js إطار مبني على React.</b></details></div>
+      </div>
+
+      <div class="road" style="margin-top:22px">
+        <a href="../lesson-3-2/index.html">
+          <span class="rn">3-2</span>
+          <span><b>راجع الدرس السابق</b><span>طرق اتصال تطبيقات الويب — العميل والخادم و HTTP و API.</span></span>
+        </a>
+        <a href="index.html">
+          <span class="rn">↺</span>
+          <span><b>ارجع لنظرة عامة 3-3</b><span>خريطة الدرس وأهدافه من الأول.</span></span>
+        </a>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="07-exercises.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">تمارين</span>
+      </a>
+      <a class="nx" href="../lesson-3-2/index.html">
+        <span class="lb">الدرس السابق ←</span>
+        <span class="tt">الدرس 3-2 · طرق الاتصال</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-three-roles.html">الأدوار الثلاثة</a></li>
+      <li><a href="02-semantic-html.html">HTML الدلالية</a></li>
+      <li><a href="03-accessibility-seo.html">إمكانية الوصول و SEO</a></li>
+      <li><a href="04-responsive.html">التصميم المتجاوب</a></li>
+      <li><a href="05-frameworks.html">المكتبات وأطر العمل</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html" class="on">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-3</b> · أساسيات تقنية الواجهة الأمامية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson33.js"></script>
+</body>
+</html>

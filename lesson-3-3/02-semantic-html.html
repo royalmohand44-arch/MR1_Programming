@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>HTML الدلالية — الدرس 3-3 | MR1</title>
+<meta name="description" content="عناصر تقول وظيفتها: header و nav و main و footer">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson33.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html" class="on">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="03-accessibility-seo.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-3</a><span class="sep">/</span>
+      <b>الفصل 2 · HTML الدلالية</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-three-roles.html" aria-label="الأدوار الثلاثة">1</a>
+      <a href="02-semantic-html.html" class="on" aria-label="HTML الدلالية">2</a>
+      <a href="03-accessibility-seo.html" aria-label="إمكانية الوصول و SEO">3</a>
+      <a href="04-responsive.html" aria-label="التصميم المتجاوب">4</a>
+      <a href="05-frameworks.html" aria-label="المكتبات وأطر العمل">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s2">
+      <div class="sec-h"><span class="sec-n">2</span><h2>HTML الدلالية: عناصر بتقول وظيفتها</h2></div>
+      <p class="sec-sub">Semantic HTML — لما اسم العنصر نفسه يشرح دوره في الصفحة</p>
+
+      <p class="p">تخيّل إنك بتبص على صفحة ويب من غير ألوان ولا تنسيق. هل تقدر تقول «ده الهيدر، ده القائمة، ده المحتوى، ده الفوتر»؟ لو الهيكل مكتوب بعناصر دلالية، <b>أيوه</b> — لأن أسماء العناصر نفسها بتقول وظيفتها. لو مكتوب بصناديق عامة، <b>لأ</b> — كل حاجة هتبان صندوق زي التاني.</p>
+
+      <p class="p"><span class="term">HTML الدلالية</span> (Semantic HTML) هي استخدام عناصر توضّح <b>وظيفة</b> أجزاء الصفحة، بدل ما تحط كل حاجة جوّه صناديق عامة. الملف بيسمّي أربعة عناصر أساسية:</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:130px">العنصر</th><th>وظيفته</th><th style="width:170px">مكانه في الصفحة</th></tr></thead>
+          <tbody>
+            <tr><td><code>&lt;header&gt;</code></td><td>رأس الصفحة: العنوان والشعار وأول حاجة العين بتقع عليها.</td><td>أعلى الصفحة</td></tr>
+            <tr><td><code>&lt;nav&gt;</code></td><td>روابط التنقل بين أقسام الموقع أو الصفحة.</td><td>عادة جوّه الهيدر أو تحته</td></tr>
+            <tr><td><code>&lt;main&gt;</code></td><td>المحتوى الرئيسي — الجزء اللي الصفحة اتعملت عشانه.</td><td>وسط الصفحة</td></tr>
+            <tr><td><code>&lt;footer&gt;</code></td><td>تذييل الصفحة: حقوق النشر، روابط ثانوية، بيانات تواصل.</td><td>أسفل الصفحة</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> المشكلة مع <span class="mono">&lt;div&gt;</span></h3>
+      <p class="p"><span class="mono">&lt;div&gt;</span> عنصر محايد: بيعمل صندوق وخلاص، من غير ما يقول إيه جوّاه. تقدر تبني صفحة كاملة بـ divs بس، وهتبان <b>بالظبط</b> زي الصفحة المبنية بعناصر دلالية — للمستخدم العادي. الفرق مش في الشكل، الفرق في <b>المعنى</b>:</p>
+      <div class="grid g2" style="margin-top:10px">
+        <div class="card" style="border-color:#F5B7C0;background:#FFF7F8">
+          <h4 class="h4" style="margin-top:0;color:#A81227">بدون دلالة</h4>
+          <div class="code" style="margin:8px 0 0"><span class="ln"><span class="ky">&lt;div</span> class=<span class="st">"top"</span><span class="ky">&gt;</span></span><span class="ln">  <span class="ky">&lt;div</span> class=<span class="st">"menu"</span><span class="ky">&gt;</span>…<span class="ky">&lt;/div&gt;</span></span><span class="ln"><span class="ky">&lt;/div&gt;</span></span><span class="ln"><span class="ky">&lt;div</span> class=<span class="st">"content"</span><span class="ky">&gt;</span>…<span class="ky">&lt;/div&gt;</span></span><span class="ln"><span class="ky">&lt;div</span> class=<span class="st">"bottom"</span><span class="ky">&gt;</span>…<span class="ky">&lt;/div&gt;</span></span></div>
+          <p class="p" style="font-size:13.5px;margin-bottom:0">«top» و«menu» و«content» كلمات <b>إنت</b> اخترتها. مفيش أي قاعدة بتقول إنها كده، ومفيش برنامج تاني بيفهمها.</p>
+        </div>
+        <div class="card" style="border-color:#8FD9B6;background:#F4FCF8">
+          <h4 class="h4" style="margin-top:0;color:#0E6B48">بدلالة</h4>
+          <div class="code" style="margin:8px 0 0"><span class="ln"><span class="ky">&lt;header&gt;</span></span><span class="ln">  <span class="ky">&lt;nav&gt;</span>…<span class="ky">&lt;/nav&gt;</span></span><span class="ln"><span class="ky">&lt;/header&gt;</span></span><span class="ln"><span class="ky">&lt;main&gt;</span>…<span class="ky">&lt;/main&gt;</span></span><span class="ln"><span class="ky">&lt;footer&gt;</span>…<span class="ky">&lt;/footer&gt;</span></span></div>
+          <p class="p" style="font-size:13.5px;margin-bottom:0">أسماء <b>متّفق عليها</b> في كل الويب. المتصفح وقارئ الشاشة ومحرك البحث كلهم بيفهموها.</p>
+        </div>
+      </div>
+
+      <div class="note blue" style="margin-top:14px">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div><b>اختبار سريع يفرّق معاك:</b> اقفل الـ CSS في دماغك واسأل: «لو شلت كل الألوان، هل لسه أعرف إن ده تنقّل وإن ده محتوى رئيسي؟» لو الإجابة لأ، يبقى الهيكل محتاج عناصر دلالية.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> جرّب بنفسك: اضغط على أي جزء من الصفحة</h3>
+      <p class="p">الصفحة اللي تحت مبنيّة بعناصر دلالية. اضغط على أي منطقة عشان تشوف العنصر اللي بيعبّر عنها، وإيه اللي كان هيضيع لو كانت <span class="mono">&lt;div&gt;</span> عادية.</p>
+
+      <div class="insp" id="insp">
+        <div class="insp-page" id="inspPage" role="group" aria-label="أجزاء صفحة نموذجية">
+          <button class="insp-z" data-tag="header">
+            <span>رأس الصفحة: اسم النادي + الشعار</span><span class="tg">&lt;header&gt;</span>
+          </button>
+          <button class="insp-z" data-tag="nav">
+            <span>شريط التنقل: الفعاليات · الأعضاء · تواصل</span><span class="tg">&lt;nav&gt;</span>
+          </button>
+          <div class="insp-mid">
+            <button class="insp-z" data-tag="main">
+              <span>المحتوى الرئيسي: قائمة الفعاليات</span><span class="tg">&lt;main&gt;</span>
+            </button>
+            <button class="insp-z" data-tag="div">
+              <span>صندوق جانبي: إعلان صغير</span><span class="tg">&lt;div&gt;</span>
+            </button>
+          </div>
+          <button class="insp-z" data-tag="footer">
+            <span>تذييل الصفحة: © 2025 · روابط</span><span class="tg">&lt;footer&gt;</span>
+          </button>
+        </div>
+        <div class="insp-out" id="inspOut" aria-live="polite">
+          <span class="o-tag">&lt;?&gt;</span>
+          <h5>اختار جزء من الصفحة</h5>
+          <p>اضغط على أي منطقة على الشمال، وهتشوف العنصر الدلالي المناسب ليها، وليه هو أفضل من صندوق عام.</p>
+        </div>
+      </div>
+
+      <h3 class="h3"><span class="k">3</span> إزاي تكتبها؟ (نفس الصفحة اللي فوق)</h3>
+      <div class="code"><span class="ln"><span class="ky">&lt;header&gt;</span></span><span class="ln">  <span class="ky">&lt;h1&gt;</span>نادي البرمجة<span class="ky">&lt;/h1&gt;</span></span><span class="ln">  <span class="ky">&lt;nav&gt;</span></span><span class="ln">    <span class="ky">&lt;a</span> href=<span class="st">"#events"</span><span class="ky">&gt;</span>الفعاليات<span class="ky">&lt;/a&gt;</span></span><span class="ln">    <span class="ky">&lt;a</span> href=<span class="st">"#members"</span><span class="ky">&gt;</span>الأعضاء<span class="ky">&lt;/a&gt;</span></span><span class="ln">  <span class="ky">&lt;/nav&gt;</span></span><span class="ln"><span class="ky">&lt;/header&gt;</span></span><span class="ln"> </span><span class="ln"><span class="ky">&lt;main&gt;</span></span><span class="ln">  <span class="ky">&lt;h2&gt;</span>الفعاليات القادمة<span class="ky">&lt;/h2&gt;</span></span><span class="ln">  <span class="ky">&lt;ul&gt;</span> … <span class="ky">&lt;/ul&gt;</span></span><span class="ln"><span class="ky">&lt;/main&gt;</span></span><span class="ln"> </span><span class="ln"><span class="ky">&lt;footer&gt;</span>© 2025 نادي البرمجة<span class="ky">&lt;/footer&gt;</span></span></div>
+      <p class="p">لاحظ إن العناصر دي <b>مش بتغيّر الشكل</b> لوحدها — لسه محتاج CSS. اللي بتعمله إنها تعطي <b>معنى</b> للهيكل، وده اللي هنشوف فايدته في الفصل الجاي.</p>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>لو HTML الدلالية مش بتغيّر شكل الصفحة، وبتاخد وقت أطول في الكتابة — ليه الشركات الكبيرة بتصمّم على استخدامها؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">لأن اللي بيقرأ الصفحة مش بس المستخدم بعينه. فيه <b>ثلاثة أطراف</b> تانية بتقرأ الهيكل: <b>قارئ الشاشة</b> (بيتنقّل بين الأقسام زي ما بتتنقّل أنت بين فصول كتاب)، و<b>محرك البحث</b> (بيستخدم البنية ليفهم إيه المحتوى الرئيسي وإيه الملحق)، و<b>المطوّر اللي جاي بعدك</b> (أو أنت بعد 6 شهور). العناصر الدلالية بتخلي الثلاثة دول يفهموا الصفحة من غير تخمين. وده بالظبط اللي الفصل الجاي هيفصّله.</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li><b>HTML الدلالية</b> = عناصر توضّح وظيفة أجزاء الصفحة، مش شكلها.</li>
+          <li>الأربعة الأساسية: <b>&lt;header&gt;</b> أعلى الصفحة، <b>&lt;nav&gt;</b> للتنقل، <b>&lt;main&gt;</b> للمحتوى الرئيسي، <b>&lt;footer&gt;</b> أسفل الصفحة.</li>
+          <li><span class="mono">&lt;div&gt;</span> مش غلط — لكنه <b>محايد</b>: مبيقولش إيه جوّاه.</li>
+          <li>المعيار: هل الهيكل مفهوم <b>بدون</b> التنسيق؟</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="01-three-roles.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">الأدوار الثلاثة</span>
+      </a>
+      <a class="nx" href="03-accessibility-seo.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">إمكانية الوصول و SEO</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-three-roles.html">الأدوار الثلاثة</a></li>
+      <li><a href="02-semantic-html.html" class="on">HTML الدلالية</a></li>
+      <li><a href="03-accessibility-seo.html">إمكانية الوصول و SEO</a></li>
+      <li><a href="04-responsive.html">التصميم المتجاوب</a></li>
+      <li><a href="05-frameworks.html">المكتبات وأطر العمل</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-3</b> · أساسيات تقنية الواجهة الأمامية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson33.js"></script>
+</body>
+</html>

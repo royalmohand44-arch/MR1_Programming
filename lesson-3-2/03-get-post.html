@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>GET و POST — الدرس 3-2 | MR1</title>
+<meta name="description" content="إيه نوع العملية اللي بتطلبها؟ طرق الطلب واستخدامات كل واحدة">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html" class="on">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="04-status-codes.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-2</a><span class="sep">/</span>
+      <b>الفصل 3 · GET و POST</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-client-server.html" aria-label="العميل والخادم">1</a>
+      <a href="02-http-https.html" aria-label="HTTP و HTTPS">2</a>
+      <a href="03-get-post.html" class="on" aria-label="GET و POST">3</a>
+      <a href="04-status-codes.html" aria-label="رموز الحالة">4</a>
+      <a href="05-api-json.html" aria-label="API و JSON">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s3">
+      <div class="sec-h"><span class="sec-n">3</span><h2>GET و POST: إيه نوع العملية اللي بتطلبها؟</h2></div>
+      <p class="sec-sub">طريقة طلب HTTP واستخدامات كل واحدة</p>
+
+      <p class="p">كل طلب HTTP فيه <span class="term">طريقة الطلب</span> (HTTP Method) بتقول للخادم <b>نوع العملية المطلوبة</b>. أشهر طريقتين — واللي بيسأل عنهم الدرس — هما <b>GET</b> و<b>POST</b>. الفرق بينهم مش شكلي: هو اللي بيحدد إذا كان الطلب ده «قراءة» ولا «إرسال».</p>
+
+      <div class="grid g2">
+        <div class="card" style="border-color:#8FD9B6">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+            <span class="tag t-get" style="font-size:13px;padding:4px 12px">GET</span>
+            <b style="font-size:15.5px">اطلب حاجة واقرأها</b>
+          </div>
+          <p class="p" style="margin-top:6px">بيُستخدم عادةً <b>لطلب مورد أو بيانات من الخادم</b>، من غير ما تغيّر أي حاجة عنده.</p>
+          <ul class="ul" style="font-size:14.5px">
+            <li>عرض صفحة ويب</li>
+            <li>استرجاع نتائج بحث</li>
+            <li>جلب صورة أو ملف</li>
+            <li>قراءة بيانات من API</li>
+          </ul>
+          <div class="code" style="font-size:12px;margin-bottom:0"><span class="ln"><span class="ky">GET</span> /browse?type=static&amp;page=2 HTTP/1.1</span><span class="ln"><span class="cm">Host:</span> school.edu</span></div>
+          <p class="p" style="font-size:13.5px;margin-bottom:0">لو فيه بيانات إضافية، بتتحط في <b>الرابط نفسه</b> بعد علامة <span class="mono">?</span> (اسمها Query String).</p>
+        </div>
+
+        <div class="card" style="border-color:#F5A9C6">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+            <span class="tag t-post" style="font-size:13px;padding:4px 12px">POST</span>
+            <b style="font-size:15.5px">ابعت بيانات ليعالجها</b>
+          </div>
+          <p class="p" style="margin-top:6px">بيُستخدم عادةً <b>لإرسال بيانات ليعالجها الخادم</b>، وغالبًا بيغيّر حاجة عنده (ينشئ سجل، يحدّث، يحفظ).</p>
+          <ul class="ul" style="font-size:14.5px">
+            <li>إرسال معلومات تسجيل الدخول</li>
+            <li>إرسال محتويات نموذج تواصل</li>
+            <li>إنشاء حساب أو نشر تعليق</li>
+            <li>رفع ملف</li>
+          </ul>
+          <div class="code" style="font-size:12px;margin-bottom:0"><span class="ln"><span class="ky">POST</span> /login HTTP/1.1</span><span class="ln"><span class="cm">Content-Type:</span> application/json</span><span class="ln"></span><span class="ln">{<span class="st">"user"</span>:<span class="st">"ali"</span>,<span class="st">"pass"</span>:<span class="st">"••••"</span>}</span></div>
+          <p class="p" style="font-size:13.5px;margin-bottom:0">البيانات بتتحط في <b>جسم الطلب</b> (Body)، مش في الرابط.</p>
+        </div>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> المقارنة الكاملة</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>المقارنة</th><th>GET</th><th>POST</th></tr></thead>
+          <tbody>
+            <tr><td>الغرض</td><td>طلب/قراءة بيانات</td><td>إرسال بيانات لمعالجتها</td></tr>
+            <tr><td>مكان البيانات</td><td>في الرابط (Query String)</td><td>في جسم الطلب (Body)</td></tr>
+            <tr><td>بيغيّر حاجة عند الخادم؟</td><td>لأ، قراءة فقط</td><td>غالبًا أيوه</td></tr>
+            <tr><td>ظهور البيانات</td><td>مكشوفة في الرابط والهيستوري واللوجات</td><td>مخفيّة عن الرابط</td></tr>
+            <tr><td>حجم البيانات</td><td>محدود (طول الرابط)</td><td>كبير نسبيًا</td></tr>
+            <tr><td>إعادة الإرسال (Refresh)</td><td>آمن — بيقرأ تاني</td><td>ممكن يكرر العملية (تحذير المتصفح)</td></tr>
+            <tr><td>الكاش (Cache)</td><td>ممكن يتخزن</td><td>مايتخزنش عادةً</td></tr>
+            <tr><td>مناسب لـ</td><td>بحث، تصفح، جلب بيانات</td><td>دخول، نماذج، إنشاء/تعديل</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note red">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17v.01"/></svg>
+        <div><b>خطأ شائع وخطير:</b> حد يبعت تسجيل الدخول كده: <span class="mono">GET /login?user=ali&amp;pass=123456</span>. المشكلة إن كلمة المرور بتتسجل في <b>تاريخ المتصفح</b>، وفي <b>لوجات الخادم</b>، وبتتبعت في هيدر <b>Referer</b> لأي موقع تاني. الصح: <b>POST</b> + <b>HTTPS</b>.</div>
+      </div>
+
+      <!-- ===== اختيار الأسلوب ===== -->
+      <div class="sim" id="picker">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b" style="background:var(--pink)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11 5 15l4 4"/><path d="M5 15h9a5 5 0 0 0 0-10H9"/></svg></span> جرّب: GET ولا POST؟</div>
+          <button class="btn btn-sm btn-ghost" id="pickReset">إعادة</button>
+        </div>
+        <div class="pick" id="pickList">
+          <div class="pick-it" data-a="get">
+            <span class="q">1 · عرض صفحة ويب</span>
+            <span class="pick-btns"><button class="pick-b" data-v="get">GET</button><button class="pick-b" data-v="post">POST</button></span>
+            <span class="pick-fb"><b>GET</b> — إحنا بنقرأ صفحة موجودة، مش بنبعت حاجة جديدة. البيانات كلها في الرابط.</span>
+          </div>
+          <div class="pick-it" data-a="post">
+            <span class="q">2 · إدخال اسم مستخدم وكلمة مرور وإرسالهم</span>
+            <span class="pick-btns"><button class="pick-b" data-v="get">GET</button><button class="pick-b" data-v="post">POST</button></span>
+            <span class="pick-fb"><b>POST</b> — بيانات حسّاسة ومحتاجة تتحفظ في جسم الطلب مش في الرابط، وعبر HTTPS كمان.</span>
+          </div>
+          <div class="pick-it" data-a="get">
+            <span class="q">3 · عرض نتائج البحث</span>
+            <span class="pick-btns"><button class="pick-b" data-v="get">GET</button><button class="pick-b" data-v="post">POST</button></span>
+            <span class="pick-fb"><b>GET</b> — البحث قراءة فقط، وكمان كده تقدر تشارك لينك النتائج مع حد تاني.</span>
+          </div>
+          <div class="pick-it" data-a="post">
+            <span class="q">4 · إرسال محتويات نموذج التواصل</span>
+            <span class="pick-btns"><button class="pick-b" data-v="get">GET</button><button class="pick-b" data-v="post">POST</button></span>
+            <span class="pick-fb"><b>POST</b> — فيه بيانات جديدة (اسم، رسالة) لازم توصل للخادم ليعالجها ويحفظها.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>لو استخدمت GET لإنشاء حساب جديد، إيه أسوأ حاجة ممكن تحصل؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">لأن GET «آمن التكرار»، المتصفح أو أي نظام كاش ممكن يعيد نفس الطلب من غير ما تقصد. فتخيّل: المستخدم يدوس Refresh بعد التسجيل، فيتفتح <b>حسابين</b> بنفس البيانات. وكمان بياناته هتبان في الرابط. القاعدة: <b>أي طلب بيغيّر حالة = POST</b> (أو PUT/DELETE في سياقات متقدمة).</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li><b>طريقة الطلب</b> بتحدد نوع العملية، وأشهرها GET و POST.</li>
+          <li><b>GET</b> للقراءة: البيانات في الرابط، آمن التكرار، بيتخزن في الكاش.</li>
+          <li><b>POST</b> للإرسال: البيانات في الجسم، بيغيّر حالة، مش بيتخزن.</li>
+          <li>أي بيانات حسّاسة = <b>POST + HTTPS</b>، وممنوع في الرابط.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="02-http-https.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">HTTP و HTTPS</span>
+      </a>
+      <a class="nx" href="04-status-codes.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">رموز الحالة</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-client-server.html">العميل والخادم</a></li>
+      <li><a href="02-http-https.html">HTTP و HTTPS</a></li>
+      <li><a href="03-get-post.html" class="on">GET و POST</a></li>
+      <li><a href="04-status-codes.html">رموز الحالة</a></li>
+      <li><a href="05-api-json.html">API و JSON</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-2</b> · طرق اتصال تطبيقات الويب<br>8 فصول · 4 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>إمكانية الوصول و SEO — الدرس 3-3 | MR1</title>
+<meta name="description" content="ليه العنصر الصح بيفرق لقارئ الشاشة ولمحرك البحث">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson33.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html" class="on">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="04-responsive.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-3</a><span class="sep">/</span>
+      <b>الفصل 3 · إمكانية الوصول و SEO</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-three-roles.html" aria-label="الأدوار الثلاثة">1</a>
+      <a href="02-semantic-html.html" aria-label="HTML الدلالية">2</a>
+      <a href="03-accessibility-seo.html" class="on" aria-label="إمكانية الوصول و SEO">3</a>
+      <a href="04-responsive.html" aria-label="التصميم المتجاوب">4</a>
+      <a href="05-frameworks.html" aria-label="المكتبات وأطر العمل">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s3">
+      <div class="sec-h"><span class="sec-n">3</span><h2>مين بيستفيد من البنية الصح؟</h2></div>
+      <p class="sec-sub">إمكانية الوصول (Accessibility) وتحسين محركات البحث (SEO)</p>
+
+      <p class="p">في الفصل اللي فات عرفنا إن HTML الدلالية بتضيف <b>معنى</b> للهيكل. طيب المعنى ده بيروح لمين؟ الملف بيحدد فائدتين أساسيتين، وكل واحدة منهم بتخص طرف مختلف تمامًا.</p>
+
+      <div class="grid g2" style="margin-top:12px">
+        <div class="card peel">
+          <div class="idea" style="margin-bottom:8px">
+            <span class="idea-ic" style="--c:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 15v6M6 9l6 3 6-3"/></svg></span>
+            <div><b>1 · إمكانية الوصول</b><p>Accessibility</p></div>
+          </div>
+          <p class="p" style="margin-bottom:0">HTML الدلالي <b>يساعد قارئ الشاشة</b> على فهم بنية الصفحة والتنقل فيها — مع الحاجة إلى <b>ممارسات وصول أخرى</b> كمان.</p>
+        </div>
+        <div class="card peel">
+          <div class="idea" style="margin-bottom:8px">
+            <span class="idea-ic" style="--c:#DDF7EA"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></span>
+            <div><b>2 · فهم محركات البحث</b><p>SEO</p></div>
+          </div>
+          <p class="p" style="margin-bottom:0">بيساعد محركات البحث على فهم <b>بنية المحتوى</b> بصورة أفضل. لكنه <b>لا يضمن</b> ترتيبًا أعلى في النتائج.</p>
+        </div>
+      </div>
+
+      <div class="note red" style="margin-top:14px">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+        <div><b>أكتر جملة بتتلغبط في الامتحان:</b> «HTML الدلالية بتحسّن ترتيب الموقع في جوجل». <b>غلط.</b> الصح إنها بتساعد محرك البحث <b>يفهم</b> المحتوى — لكن الترتيب بيعتمد على عوامل كتير تانية. الفرق بين «بيساعد على الفهم» و«بيضمن الترتيب» هو الفرق بين الإجابة الصح والغلط.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> قارئ الشاشة بيشتغل إزاي؟</h3>
+      <p class="p">قارئ الشاشة برنامج بيقرأ الصفحة بصوت عالي للمستخدمين اللي مش بيقروا الشاشة. وهو <b>مش بيبص على الألوان ولا التخطيط</b> — هو بيقرأ <b>شجرة العناصر</b>. لو الشجرة دي كلها صناديق عامة، هيلاقي نفسه بيقرأ محتوى من غير أي علامات تدل على الأقسام، فالمستخدم يسمع كلام متلاحق من غير ما يعرف هو فين ولا يقدر ينطّ لقسم معيّن.</p>
+      <p class="p">أما لو الهيكل دلالي، قارئ الشاشة بيعلن: «رأس الصفحة»، «تنقّل»، «محتوى رئيسي»، «تذييل» — والمستخدم يقدر يتنقّل بين الأقسام بزرار واحد، زي ما بتتنقّل أنت بين فصول كتاب.</p>
+
+      <div class="srbox" id="srbox">
+        <div class="sr-top">
+          <div class="seg" id="srSeg" role="group" aria-label="نوع الهيكل">
+            <button data-m="div" class="on">صفحة عادية (div)</button>
+            <button data-m="sem">صفحة دلالية</button>
+          </div>
+          <button class="btn btn-sm btn-sun" id="srRun">
+            <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M7 5.5v13l11-6.5z"/></svg>
+            شغّل قارئ الشاشة
+          </button>
+        </div>
+        <div class="sr-grid">
+          <div class="sr-out" id="srOut"><div class="dim">// اختار نوع الهيكل، وبعدين اضغط «شغّل قارئ الشاشة»…</div></div>
+          <div>
+            <div class="meter">
+              <div class="m-h"><span>فهم قارئ الشاشة</span><span id="mSr">—</span></div>
+              <div class="m-bar"><i id="mSrBar"></i></div>
+              <div class="m-cap" id="mSrCap">لسه ما شغّلناش.</div>
+            </div>
+            <div class="meter">
+              <div class="m-h"><span>فهم محرك البحث</span><span id="mSeo">—</span></div>
+              <div class="m-bar"><i id="mSeoBar"></i></div>
+              <div class="m-cap" id="mSeoCap">لسه ما شغّلناش.</div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-note" id="srNote"><b>ملاحظة:</b> النسب اللي فوق للتوضيح بس — مش مقياس حقيقي. اللي يهمنا إنك تشوف <b>الفرق</b> بين الحالتين.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> ليه «لا يضمن ترتيبًا أعلى»؟</h3>
+      <p class="p">لأن محرك البحث بيوزن مئات العوامل: المحتوى نفسه، سرعة الصفحة، الروابط اللي بتشير ليك، ملاءمة الصفحة للبحث، وغيرها. HTML الدلالية بتديله <b>إشارات أوضح</b> عن إيه المهم وإيه الملحق — فبتقلّل احتمال إنه يفهم المحتوى غلط. لكن صفحة دلالية 100% بمحتوى ضعيف مش هتتفوّق على صفحة محتواها أقوى.</p>
+
+      <div class="note green" style="margin-top:12px">
+        <svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+        <div><b>الخلاصة العملية:</b> الدلالية <b>شرط لازم مش كافي</b>. لازم معاها: نص بديل للصور، تباين ألوان كافي، إمكانية استخدام الصفحة بالكيبورد، وعناوين مرتّبة (h1 ثم h2…). وده اللي الملف بيقصده بـ«مع الحاجة إلى ممارسات وصول أخرى».</div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>لو الصفحة فيها <span class="mono">&lt;header&gt;</span> و<span class="mono">&lt;nav&gt;</span> و<span class="mono">&lt;main&gt;</span> و<span class="mono">&lt;footer&gt;</span>، هل كده ضمنا إنها «متاحة» لكل المستخدمين؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">لأ — ده <b>أساس</b> مش نهاية الطريق. الهيكل الدلالي بيوصّل <b>المعنى</b>، لكن فيه حاجات تانية مالهاش علاقة بالهيكل: صورة من غير نص بديل (<span class="mono">alt</span>) هتفضل صامتة لقارئ الشاشة، ونص لونه فاتح على خلفية فاتحة هيفضل غير مقروء، وزر مينفعش توصله بالكيبورد هيفضل محبوس. عشان كده الملف بيقول «<b>مع الحاجة إلى ممارسات وصول أخرى</b>» — الدلالية بتفتح الباب، لكن المتاحة الحقيقية شغل مركّب.</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li><b>إمكانية الوصول:</b> الهيكل الدلالي بيساعد قارئ الشاشة يفهم الأقسام ويتنقّل بينها.</li>
+          <li><b>SEO:</b> بيساعد محرك البحث يفهم بنية المحتوى — <b>من غير ما يضمن</b> ترتيبًا أعلى.</li>
+          <li>الدلالية <b>شرط لازم مش كافي</b>: محتاجة ممارسات وصول تانية (alt، تباين، كيبورد).</li>
+          <li>قارئ الشاشة بيقرأ <b>شجرة العناصر</b>، مش الشكل.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="02-semantic-html.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">HTML الدلالية</span>
+      </a>
+      <a class="nx" href="04-responsive.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">التصميم المتجاوب</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-three-roles.html">الأدوار الثلاثة</a></li>
+      <li><a href="02-semantic-html.html">HTML الدلالية</a></li>
+      <li><a href="03-accessibility-seo.html" class="on">إمكانية الوصول و SEO</a></li>
+      <li><a href="04-responsive.html">التصميم المتجاوب</a></li>
+      <li><a href="05-frameworks.html">المكتبات وأطر العمل</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-3</b> · أساسيات تقنية الواجهة الأمامية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson33.js"></script>
+</body>
+</html>

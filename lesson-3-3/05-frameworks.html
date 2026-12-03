@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>المكتبات وأطر العمل — الدرس 3-3 | MR1</title>
+<meta name="description" content="React و Vue و Next.js — تبني إيه وإمتى؟">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson33.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html" class="on">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="06-full-example.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-3</a><span class="sep">/</span>
+      <b>الفصل 5 · المكتبات وأطر العمل</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-three-roles.html" aria-label="الأدوار الثلاثة">1</a>
+      <a href="02-semantic-html.html" aria-label="HTML الدلالية">2</a>
+      <a href="03-accessibility-seo.html" aria-label="إمكانية الوصول و SEO">3</a>
+      <a href="04-responsive.html" aria-label="التصميم المتجاوب">4</a>
+      <a href="05-frameworks.html" class="on" aria-label="المكتبات وأطر العمل">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s5">
+      <div class="sec-h"><span class="sec-n">5</span><h2>المكتبات وأطر العمل: مش بتبدأ من الصفر</h2></div>
+      <p class="sec-sub">React و Vue و Next.js — إيه الفرق، وإمتى تختار إيه</p>
+
+      <p class="p">لو كل مطوّر بيكتب كل حاجة من الأول، كان كل موقع هيكون فيه نفس الحاجات مكتوبة من جديد: قائمة تنقّل، نموذج تسجيل، بطاقة منتج، تنبيه… <span class="term">إطار العمل</span> (Framework) والمكتبات بيوفروا الحاجات دي <b>جاهزة</b>، فالمطوّر يبدأ من نص الطريق بدل الصفر.</p>
+
+      <div class="card" style="background:var(--tint-static);border-color:#F2D27A;margin-top:14px">
+        <h4 class="h4" style="margin-top:0">📦 التعريف من الملف</h4>
+        <p class="p" style="margin-bottom:0"><b>إطار العمل</b> بيوفّر مسبقًا <b>وظائف ومكونات شائعة الاستخدام</b>، وذلك لجعل عملية تطوير تطبيقات الويب <b>أكثر كفاءة</b>. وعند استخدامه، <b>لا يحتاج المطورون إلى كتابة كامل الكود البرمجي من الصفر</b>.</p>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> المكتبة ولا الإطار؟ فرق صغير في الاسم، كبير في المعنى</h3>
+      <div class="grid g2" style="margin-top:10px">
+        <div class="card">
+          <div class="idea" style="margin-bottom:6px"><span class="idea-ic" style="--c:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 12h7v7h-7z"/></svg></span><div><b>مكتبة (Library)</b><p>بتستخدمها إنت — بتناديها وقت ما تحتاجها</p></div></div>
+          <p class="p" style="margin-bottom:0;font-size:14px">زي صندوق عدّة: بتفتحه وتاخد الأداة اللي محتاجها. القرار قرارك، والكود بيتبع هيكلك.</p>
+        </div>
+        <div class="card">
+          <div class="idea" style="margin-bottom:6px"><span class="idea-ic" style="--c:var(--sun)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><div><b>إطار عمل (Framework)</b><p>هو اللي بينادي كودك — وبيحدد الهيكل</p></div></div>
+          <p class="p" style="margin-bottom:0;font-size:14px">زي مبنى جاهز بهيكل ومواسير: بتحط محتواك في الأماكن المحددة، والإطار بيدير الباقي.</p>
+        </div>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> الثلاثة اللي في الملف</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:110px">الاسم</th><th style="width:90px">النوع</th><th>الخصائص</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>React</b></td>
+              <td><span class="tag t-blue">مكتبة</span></td>
+              <td>مكتبة JavaScript لبناء واجهات المستخدم من <b>مكونات قابلة لإعادة الاستخدام</b>، وتحديثها عند تغيّر البيانات.</td>
+            </tr>
+            <tr>
+              <td><b>Vue</b></td>
+              <td><span class="tag t-sun">إطار</span></td>
+              <td>بنية بسيطة، ويتيح بناء تطبيقات الويب <b>تدريجيًا</b> بدءًا من ميزات صغيرة.</td>
+            </tr>
+            <tr>
+              <td><b>Next.js</b></td>
+              <td><span class="tag t-ok">إطار</span></td>
+              <td>إطار <b>مبني على React</b> لبناء تطبيقات ويب، ويوفّر <b>التوجيه</b> وطرقًا مختلفة لعرض الصفحات والعمل على <b>الخادم والعميل</b>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note" style="margin-top:14px">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+        <div><b>خد بالك من التفصيلة دي:</b> React <b>مش</b> إطار — هي مكتبة. و Next.js إطار مبني <b>فوق</b> React. يعني لو اخترت Next.js، فأنت بتستخدم React جوّاه. ده الفرق اللي بيسألوا عليه كتير.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">3</span> الفكرة اللي بتتكرر: المكوّنات</h3>
+      <p class="p">أهم كلمة في الفصل ده هي <span class="term">المكوّن</span> (Component): قطعة واجهة <b>مستقلة وقابلة لإعادة الاستخدام</b> — زي كارت منتج. بتكتبه مرة، وتستخدمه 50 مرة ببيانات مختلفة. لو غيّرت تصميمه، بيتغيّر في كل مكان. وده اللي الملف بيقوله: المكتبات وأطر العمل بتساعد على بناء الصفحات <b>من مكونات قابلة لإعادة الاستخدام</b>.</p>
+
+      <div class="pick" id="fwPick" style="margin-top:14px">
+        <div class="pick-it" data-a="vue">
+          <span class="q"><b>1 ·</b> فريق صغير عايز يضيف زر «إعجاب» لصفحة موجودة، وبعدها يوسّع شوية شوية. إيه الأنسب؟</span>
+          <span class="pick-btns">
+            <button class="pick-b" data-v="react">React</button>
+            <button class="pick-b" data-v="vue">Vue</button>
+            <button class="pick-b" data-v="next">Next.js</button>
+          </span>
+          <span class="pick-fb"><b>Vue</b> هو الأنسب: بنيته البسيطة بتسمح بالبناء <b>تدريجيًا</b> بدءًا من ميزات صغيرة، من غير ما تعيد بناء الصفحة كلها. React ينفع كمان، لكن Next.js هنا زيادة عن الحاجة (مشروع كامل + توجيه + سيرفر لميزة واحدة).</span>
+        </div>
+        <div class="pick-it" data-a="next">
+          <span class="q"><b>2 ·</b> موقع أخبار محتاجه يظهر في نتائج البحث بسرعة، وفيه صفحات كتير بتتولّد من قاعدة بيانات. إيه الأنسب؟</span>
+          <span class="pick-btns">
+            <button class="pick-b" data-v="react">React</button>
+            <button class="pick-b" data-v="vue">Vue</button>
+            <button class="pick-b" data-v="next">Next.js</button>
+          </span>
+          <span class="pick-fb"><b>Next.js</b>: بيوفّر <b>التوجيه</b> بين الصفحات، وطرق عرض الصفحات على <b>الخادم</b> — وده اللي بيخلي المحتوى جاهز لمحركات البحث من أول تحميل. React لوحدها بتعرض في المتصفح، فالمحتوى بيوصل متأخر.</span>
+        </div>
+        <div class="pick-it" data-a="react">
+          <span class="q"><b>3 ·</b> لوحة تحكم فيها أجزاء كتير بتتحدّث لحظيًا (عدّادات، جداول، إشعارات) من غير إعادة تحميل. إيه الأنسب؟</span>
+          <span class="pick-btns">
+            <button class="pick-b" data-v="react">React</button>
+            <button class="pick-b" data-v="vue">Vue</button>
+            <button class="pick-b" data-v="next">Next.js</button>
+          </span>
+          <span class="pick-fb"><b>React</b>: مبنيّة على مكونات قابلة لإعادة الاستخدام وبتحدّث الواجهة <b>عند تغيّر البيانات</b> — وده بالظبط اللي لوحة تحكم محتاجاه. Vue ينفع كمان، لكن React هي الأوضح في وصف الملف للحالة دي.</span>
+        </div>
+        <button class="btn btn-sm btn-paper" id="fwReset" style="align-self:flex-start;margin-top:4px">أعد المحاولة</button>
+      </div>
+
+      <div class="note blue" style="margin-top:14px">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div><b>ملاحظة مهمة:</b> الاختيارات فوق <b>مش «الأفضل والأسوأ»</b> — كل واحد فيهم شغّال في كل الحالات. اللي بنتعلمه هو <b>مطابقة الأداة لطبيعة المشكلة</b>، وده اللي الملف بيقوله: «اختر الخيار الذي يصف الشكل الأنسب».</div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>لو أطر العمل بتسرّع التطوير لهذه الدرجة، ليه كل مشروع ما يستخدمهاش؟ إيه التكلفة الخفية؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">التكلفة الحقيقية مش فلوس — هي <b>التعلّم والارتباط</b>. أول حاجة: منحنى تعلّم، فريقك محتاج وقت يفهم الإطار. تاني حاجة: <b>الارتباط</b> — لما تبني مشروع كامل على إطار، تغييره بعد سنة بيبقى مؤلم. تالت حاجة: <b>الحجم والتعقيد</b> — إطار لمشروع صفحة واحدة بيبقى حمل زيادة، وأحيانًا HTML و CSS و JavaScript وحدهم أسرع وأخف. ورابع حاجة: الإطار بيتغيّر باستمرار، فلازم تتابع تحديثاته. عشان كده القاعدة: <b>استخدم أقل أدوات تحل مشكلتك</b> — لا أقل ولا أكتر.</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li><b>إطار العمل</b> بيوفّر وظائف ومكونات جاهزة → تطوير أكفأ ومن غير بداية من الصفر.</li>
+          <li><b>React</b>: مكتبة لبناء واجهات من مكونات قابلة لإعادة الاستخدام.</li>
+          <li><b>Vue</b>: بنية بسيطة وبناء تدريجي من ميزات صغيرة.</li>
+          <li><b>Next.js</b>: إطار مبني على React، بيوفّر التوجيه والعمل على الخادم والعميل.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="04-responsive.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">التصميم المتجاوب</span>
+      </a>
+      <a class="nx" href="06-full-example.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">مثال متكامل</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-three-roles.html">الأدوار الثلاثة</a></li>
+      <li><a href="02-semantic-html.html">HTML الدلالية</a></li>
+      <li><a href="03-accessibility-seo.html">إمكانية الوصول و SEO</a></li>
+      <li><a href="04-responsive.html">التصميم المتجاوب</a></li>
+      <li><a href="05-frameworks.html" class="on">المكتبات وأطر العمل</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-3</b> · أساسيات تقنية الواجهة الأمامية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson33.js"></script>
+</body>
+</html>

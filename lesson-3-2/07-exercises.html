@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>تمارين — الدرس 3-2 | MR1</title>
+<meta name="description" content="اختبر فهمك: أسئلة من ملف الدرس بتصحيح فوري وشرح لسبب الإجابة">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html" class="on">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="08-summary.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-2</a><span class="sep">/</span>
+      <b>الفصل 7 · تمارين</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-client-server.html" aria-label="العميل والخادم">1</a>
+      <a href="02-http-https.html" aria-label="HTTP و HTTPS">2</a>
+      <a href="03-get-post.html" aria-label="GET و POST">3</a>
+      <a href="04-status-codes.html" aria-label="رموز الحالة">4</a>
+      <a href="05-api-json.html" aria-label="API و JSON">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" class="on" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s7">
+      <div class="sec-h"><span class="sec-n">7</span><h2>تمارين: اختبر فهمك</h2></div>
+      <p class="sec-sub">أسئلة من ملف الدرس بتصحيح فوري وشرح لسبب الإجابة</p>
+
+      <div class="note blue">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div>جاوب الأول بنفسك قبل ما تدوس، وبعد كل إجابة هيظهرلك <b>ليه</b> دي صح أو غلط — مش مجرد «صح/غلط».</div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">صفر · أسئلة قصيرة (اكتب المصطلح)</h4>
+        <div class="qa">
+          <div class="qa-it"><span>1 · الجانب الذي يطلب البيانات أو المعالجة من الخادم (مثل متصفح الويب)؟</span><details><summary>الإجابة</summary><b>العميل (Client)</b></details></div>
+          <div class="qa-it"><span>2 · الجانب الذي يستقبل الطلبات من العملاء ويعالجها ويعيد الاستجابات؟</span><details><summary>الإجابة</summary><b>الخادم (Server)</b></details></div>
+          <div class="qa-it"><span>3 · البروتوكول المستخدم للوصول إلى الويب عبر اتصال TLS آمن؟</span><details><summary>الإجابة</summary><b>HTTPS</b></details></div>
+          <div class="qa-it"><span>4 · طريقة طلب HTTP لاسترجاع البيانات من الخادم؟</span><details><summary>الإجابة</summary><b>GET</b></details></div>
+          <div class="qa-it"><span>5 · نظام تبادل البيانات بين برمجيات مختلفة؟</span><details><summary>الإجابة</summary><b>API</b></details></div>
+        </div>
+      </div>
+
+      <!-- صح / خطأ -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">أ · صح أم خطأ؟</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> العميل هو الجانب الذي يطلب البيانات أو المعالجة من الخادم، والخادم هو الجانب الذي يعيد الاستجابة.</p>
+          <div class="opts">
+            <button class="opt" data-ok="1" data-why="ده التعريف الحرفي للدورين: العميل يبدأ الطلب، والخادم يعالج ويرد."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="0" data-why="راجع تعريف العميل والخادم: العميل هو من يطلب، والخادم هو من يعالج ويرد."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">2</span> HTTPS هو استخدام HTTP عبر اتصال محمي بـ TLS.</p>
+          <div class="opts">
+            <button class="opt" data-ok="1" data-why="HTTPS مش بروتوكول جديد، هو نفس HTTP لكن جوّه نفق TLS مشفّر."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="0" data-why="HTTPS = HTTP + TLS. نفس القواعد، بس على اتصال آمن."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">3</span> أسلوب GET مخصص لإرسال البيانات إلى الخادم.</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="العبارة معكوسة: GET لطلب مورد أو بيانات، و POST هو المخصص لإرسال بيانات ليعالجها الخادم."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="1" data-why="GET للقراءة فقط، و POST للإرسال. العبارة عكست الاستخدام المعتاد، فالإجابة «خطأ»."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">4</span> رمز حالة HTTP 404 يشير إلى أن المورد المطلوب غير موجود.</p>
+          <div class="opts">
+            <button class="opt" data-ok="1" data-why="404 = المورد غير موجود بهذا العنوان، والمشكلة في الطلب/الرابط مش في الخادم."><span class="m">○</span> صحيحة</button>
+            <button class="opt" data-ok="0" data-why="404 معناه المورد غير موجود — زي صفحة اتشالت أو لينك مكتوب غلط."><span class="m">×</span> خاطئة</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+
+      <!-- مطابقة -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ب · طابِق كل وصف بالمصطلح المناسب</h4>
+        <div class="match-row">
+          <span class="txt">1 · بروتوكول اتصال لتبادل البيانات بين متصفحات الويب والخوادم</span>
+          <select data-ok="http"><option value="">اختر…</option><option value="http">HTTP</option><option value="api">API</option><option value="https">HTTPS</option></select>
+        </div>
+        <div class="match-row">
+          <span class="txt">2 · واجهة أو مجموعة قواعد محددة تتيح لبرنامج طلب بيانات أو وظائف من برنامج أو خدمة أخرى</span>
+          <select data-ok="api"><option value="">اختر…</option><option value="http">HTTP</option><option value="api">API</option><option value="https">HTTPS</option></select>
+        </div>
+        <div class="match-row">
+          <span class="txt">3 · بروتوكول اتصال يضيف تشفيرًا إلى HTTP</span>
+          <select data-ok="https"><option value="">اختر…</option><option value="http">HTTP</option><option value="api">API</option><option value="https">HTTPS</option></select>
+        </div>
+        <div class="qscore" id="matchScore">الإجابات الصحيحة: <span class="pill" dir="ltr">0 / 3</span></div>
+      </div>
+
+      <!-- اختيار من متعدد -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ج · اختر الإجابة الصحيحة</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> أي تركيبة بين رمز حالة HTTP ومعناه غير مناسبة؟</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="200 = تمت معالجة الطلب بنجاح. تركيبة صحيحة."><span class="m">أ</span> 200 — تمت معالجة الطلب بنجاح</button>
+            <button class="opt" data-ok="0" data-why="404 = المورد المطلوب غير موجود. تركيبة صحيحة."><span class="m">ب</span> 404 — المورد المطلوب غير موجود</button>
+            <button class="opt" data-ok="1" data-why="دي التركيبة الغلط: 500 معناه خطأ داخلي في الخادم، مش نجاح. النجاح رمزه 200."><span class="m">جـ</span> 500 — تمت معالجة الطلب بنجاح</button>
+            <button class="opt" data-ok="0" data-why="500 = مشكلة في جانب الخادم. تركيبة صحيحة."><span class="m">د</span> 500 — حدثت مشكلة في جانب الخادم</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">2</span> أي خيار يصف واجهة برمجة التطبيقات (API) بأنسب شكل؟</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="تعديل المظهر ده CSS، مش API."><span class="m">أ</span> تقنية لتعديل مظهر صفحات الويب</button>
+            <button class="opt" data-ok="1" data-why="الـ API هي قواعد/عقد لتبادل البيانات بين برمجيات مختلفة — وده التعريف الأدق."><span class="m">ب</span> نظام لتبادل البيانات بين برمجيات مختلفة</button>
+            <button class="opt" data-ok="0" data-why="التشفير ده TLS/HTTPS، مش API."><span class="m">جـ</span> تقنية لتشفير البيانات وإرسالها بأمان</button>
+            <button class="opt" data-ok="0" data-why="ده تعريف GET، مش API."><span class="m">د</span> طريقة طلب HTTP لاسترجاع البيانات من الخادم</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">3</span> أي خيار يصف HTTPS بأنسب شكل؟</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="ده GET مش HTTPS."><span class="m">أ</span> أسلوب لاسترجاع البيانات من الخادم</button>
+            <button class="opt" data-ok="0" data-why="ده API مش HTTPS."><span class="m">ب</span> نظام لتبادل البيانات بين برمجيات مختلفة</button>
+            <button class="opt" data-ok="1" data-why="HTTPS = HTTP عبر اتصال محمي بـ TLS. ده التعريف الدقيق."><span class="m">جـ</span> بروتوكول يستخدم HTTP عبر اتصال محمي بـ TLS</button>
+            <button class="opt" data-ok="0" data-why="ده 500 مش HTTPS."><span class="m">د</span> رمز حالة يشير إلى حدوث مشكلة في جانب الخادم</button>
+          </div>
+          <div class="fb"></div>
+        </div>
+      </div>
+
+      <!-- أكمل الفراغ -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">د · أكمل الفراغات</h4>
+        <p class="p" style="font-size:14.5px">«يعتمد كثير من تطبيقات الويب على الاتصال بين (1) ______ الذي يرسل طلبًا، و(2) ______ الذي يستقبل الطلب ويعالجه ويعيد استجابة. ويستخدم الويب بروتوكولًا يسمى (3) ______ لتبادل الرسائل. ويسمى استخدام (3) عبر اتصال TLS آمن (4) ______.»</p>
+        <div class="fill">
+          <div class="fill-row"><span>1</span><input type="text" placeholder="الفراغ الأول" data-ans="العميل|client|العميل (client)"></div>
+          <div class="fill-row"><span>2</span><input type="text" placeholder="الفراغ الثاني" data-ans="الخادم|server|الخادم (server)"></div>
+          <div class="fill-row"><span>3</span><input type="text" placeholder="الفراغ الثالث" data-ans="http|HTTP"></div>
+          <div class="fill-row"><span>4</span><input type="text" placeholder="الفراغ الرابع" data-ans="https|HTTPS"></div>
+          <button class="btn btn-sm btn-ink" id="fillCheck">تحقق</button>
+        </div>
+        <div class="fb" id="fillFb"></div>
+      </div>
+
+      <!-- سؤال مقالي -->
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">هـ · سؤال على نمط الامتحان (6 درجات)</h4>
+        <p class="p">اشرح خطوة بخطوة ما يحدث عندما يطلب المتصفح صفحة ويب ويستجيب الخادم.</p>
+        <details class="think" style="margin-top:8px;border-style:solid">
+          <summary>اعرض نموذج الإجابة</summary>
+          <p style="font-size:13.5px;color:var(--ink-3);margin-top:8px">اكتب إجابتك على ورقة الأول (7 خطوات تقريبًا)، وبعدين افتح النموذج وقارن.</p>
+          <div class="ans">
+            <b>1)</b> المستخدم يكتب العنوان؛ المتصفح يحوّل اسم النطاق إلى عنوان IP عبر DNS.<br>
+            <b>2)</b> المتصفح يفتح اتصالًا مع الخادم (وإذا كان الموقع HTTPS يتم اتفاق TLS أولًا).<br>
+            <b>3)</b> يبني <b>طلب HTTP</b>: طريقة الطلب (GET عادةً)، المسار، النسخة، والهيدرز.<br>
+            <b>4)</b> الطلب ينتقل عبر الشبكة إلى الخادم.<br>
+            <b>5)</b> الخادم يعالج الطلب ويجهّز المورد المطلوب.<br>
+            <b>6)</b> يعيد <b>استجابة HTTP</b> فيها رمز حالة (200 إن نجح، أو 404 إن لم يوجد المورد، أو 500 إن حدث خطأ داخلي) مع الهيدرز والجسم.<br>
+            <b>7)</b> المتصفح يقرأ رمز الحالة، يحلّل المحتوى، ويعرض الصفحة — ويطلب أي موارد إضافية (صور/ستايلات) بطلبات منفصلة.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="06-full-example.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">مثال متكامل</span>
+      </a>
+      <a class="nx" href="08-summary.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">الخلاصة والمعجم</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-client-server.html">العميل والخادم</a></li>
+      <li><a href="02-http-https.html">HTTP و HTTPS</a></li>
+      <li><a href="03-get-post.html">GET و POST</a></li>
+      <li><a href="04-status-codes.html">رموز الحالة</a></li>
+      <li><a href="05-api-json.html">API و JSON</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html" class="on">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-2</b> · طرق اتصال تطبيقات الويب<br>8 فصول · 4 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

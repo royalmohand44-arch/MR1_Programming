@@ -1,0 +1,21 @@
+<svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg">
+  <!-- صفحة الويب الناتجة -->
+  <rect x="186" y="22" width="146" height="104" rx="14" fill="#fff" stroke="#24124F" stroke-width="4"/>
+  <rect x="186" y="22" width="146" height="22" rx="11" fill="#E4E0F2"/>
+  <circle cx="202" cy="33" r="3.2" fill="#FF4F9A"/><circle cx="212" cy="33" r="3.2" fill="#FFC72C"/><circle cx="222" cy="33" r="3.2" fill="#1FBF75"/>
+  <rect x="200" y="54" width="88" height="9" rx="4.5" fill="#24124F"/>
+  <rect x="200" y="71" width="116" height="7" rx="3.5" fill="#E4E0F2"/>
+  <rect x="200" y="85" width="78" height="7" rx="3.5" fill="#E4E0F2"/>
+  <rect x="200" y="99" width="52" height="13" rx="6.5" fill="#FFC72C" stroke="#24124F" stroke-width="2.5"/>
+  <text x="259" y="150" text-anchor="middle" font-family="Readex Pro, sans-serif" font-size="13" font-weight="700" fill="#fff">صفحة الويب</text>
+
+  <!-- الطبقات الثلاث -->
+  <rect x="8" y="174" width="152" height="44" rx="12" fill="#24124F" stroke="#fff" stroke-width="3"/>
+  <text x="84" y="203" text-anchor="middle" font-family="ui-monospace, monospace" font-size="17" font-weight="700" fill="#fff">HTML</text>
+
+  <rect x="18" y="118" width="152" height="44" rx="12" fill="#2F7BFF" stroke="#fff" stroke-width="3"/>
+  <text x="94" y="147" text-anchor="middle" font-family="ui-monospace, monospace" font-size="17" font-weight="700" fill="#fff">CSS</text>
+
+  <rect x="28" y="62" width="152" height="44" rx="12" fill="#FFC72C" stroke="#fff" stroke-width="3"/>
+  <text x="104" y="91" text-anchor="middle" font-family="ui-monospace, monospace" font-size="17" font-weight="700" fill="#24124F">JS</text>
+</svg>

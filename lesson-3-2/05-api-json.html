@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>API و JSON — الدرس 3-2 | MR1</title>
+<meta name="description" content="العقد وصيغة الكلام: دور واجهة برمجة التطبيقات وصيغة تبادل البيانات">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html" class="on">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="06-full-example.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-2</a><span class="sep">/</span>
+      <b>الفصل 5 · API و JSON</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-client-server.html" aria-label="العميل والخادم">1</a>
+      <a href="02-http-https.html" aria-label="HTTP و HTTPS">2</a>
+      <a href="03-get-post.html" aria-label="GET و POST">3</a>
+      <a href="04-status-codes.html" aria-label="رموز الحالة">4</a>
+      <a href="05-api-json.html" class="on" aria-label="API و JSON">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s5">
+      <div class="sec-h"><span class="sec-n">5</span><h2>API و JSON: العقد وصيغة الكلام</h2></div>
+      <p class="sec-sub">دور واجهة برمجة التطبيقات وصيغة تبادل البيانات</p>
+
+      <h3 class="h3"><span class="k">1</span> إيه هي الـ API؟</h3>
+      <p class="p"><span class="term">API</span> اختصار <b>Application Programming Interface</b> — واجهة برمجة التطبيقات. تعريفها ببساطة: <b>مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر</b>.</p>
+      <div class="grid g2" style="margin-top:12px">
+        <div class="card" style="background:var(--tint-static);border-color:#F2D27A">
+          <b style="font-size:15.5px">📋 تشبيه المنيو</b>
+          <p class="p" style="font-size:14.5px;margin-bottom:0">المنيو مش المطبخ، لكنه بيقولك <b>إيه المتاح</b> و<b>إزاي تطلبه</b> وإيه اللي هيرجعلك. الـ API بالظبط كده: مش الخادم نفسه، لكنه العقد اللي بيحدد الطلبات المسموحة وشكل الرد.</p>
+        </div>
+        <div class="card" style="background:var(--tint-sound);border-color:#BBD4FF">
+          <b style="font-size:15.5px">🛎️ تشبيه موظف الاستقبال</b>
+          <p class="p" style="font-size:14.5px;margin-bottom:0">أنت مش هتدخل المخزن تاخد الملف بنفسك. بتقول للموظف: «عايز سجل الطالب رقم 5» — وهو يعرف يجيبه منين ويرجعلك. الـ API هو الموظف اللي بينظّم الوصول.</p>
+        </div>
+      </div>
+
+      <h4 class="h4">إزاي بيشوفها المستخدم؟ مش بيشوفها</h4>
+      <p class="p">المستخدم بيشوف واجهة (زرار، جدول، صفحة). الواجهة الأمامية هي اللي بتكلّم الـ API وتستقبل منها البيانات وترسمها. يعني في التطبيق الواحد فيه حوارين:</p>
+      <div class="code"><span class="ln"><span class="cm">// 1) الواجهة الأمامية تطلب من الـ API</span></span><span class="ln"><span class="ky">GET</span> https://api.weather.com/v1/today?city=Cairo</span><span class="ln"></span><span class="ln"><span class="cm">// 2) الـ API ترد ببيانات مهيكلة</span></span><span class="ln"><span class="st">200 OK</span></span><span class="ln">{ <span class="ky">"city"</span>: <span class="st">"Cairo"</span>, <span class="ky">"temperature"</span>: <span class="nu">31</span> }</span></div>
+      <p class="p">خد بالك: الـ API هنا اشتغلت بنفس قواعد HTTP اللي عرفناها — نفس طريقة الطلب (GET)، ونفس رمز الحالة (200)، ونفس فكرة الطلب والاستجابة. اللي اتغير هو <b>شكل البيانات</b> الراجعة: مش صفحة HTML، لكن بيانات خام.</p>
+
+      <h3 class="h3"><span class="k">2</span> JSON: صيغة البيانات</h3>
+      <p class="p"><span class="term">JSON</span> اختصار <b>JavaScript Object Notation</b> — صيغة <b>نصية</b> شائعة لتمثيل وتبادل البيانات المهيكلة، باستخدام <b>كائنات</b> و<b>مصفوفات</b> و<b>قيم بسيطة</b>، وبتدعمها لغات وأدوات برمجية كثيرة جدًا.</p>
+      <div class="grid g2" style="margin-top:10px">
+        <div class="card tight"><b>🧱 القواعد الأربعة</b>
+          <ul class="ul" style="font-size:14px;margin-bottom:0">
+            <li><b>الكائن</b> <span class="mono">{ }</span>: مجموعة مفاتيح وقيم.</li>
+            <li><b>المصفوفة</b> <span class="mono">[ ]</span>: قائمة مرتّبة من القيم.</li>
+            <li><b>المفتاح</b> دايمًا <b>نص</b> بين علامتي تنصيص <span class="mono">" "</span>.</li>
+            <li><b>القيمة</b> ممكن تكون: نص، رقم، <span class="mono">true/false</span>، <span class="mono">null</span>، كائن، أو مصفوفة.</li>
+          </ul>
+        </div>
+        <div class="card tight"><b>✅ ليه JSON بالذات؟</b>
+          <ul class="ul" style="font-size:14px;margin-bottom:0">
+            <li><b>مقروء</b> للإنسان والآلة في نفس الوقت.</li>
+            <li><b>خفيف</b>: نص عادي، مش ملف معقّد.</li>
+            <li><b>مدعوم</b> في كل اللغات تقريبًا بدون مكتبات خاصة.</li>
+            <li><b>منظّم</b>: بيحافظ على العلاقات بين البيانات (مين تابع لمين).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ===== JSON explorer ===== -->
+      <div class="sim" id="json">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b" style="background:var(--gold)"><svg class="ic" viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg></span> جرّب: اضغط على أي مفتاح</div>
+          <span style="font-size:12px;color:var(--ink-3)">4 مفاتيح · 4 أنواع قيم</span>
+        </div>
+        <div class="json" id="jsonBox"><span class="row"><span class="p">{</span></span><span class="row">  <span class="k" data-k="city" data-v="&quot;Cairo&quot;" data-t="نص (String)" data-d="المفتاح city قيمته Cairo بين علامتي تنصيص — أي نص في JSON لازم يكون بين تنصيص.">"city"</span><span class="p">:</span> <span class="v">"Cairo"</span><span class="p">,</span></span><span class="row">  <span class="k" data-k="temperature" data-v="31" data-t="رقم (Number)" data-d="المفتاح temperature قيمته 31 بدون تنصيص — الأرقام في JSON بتتكتب كده، ولو حطيت تنصيص تبقى نص مش رقم.">"temperature"</span><span class="p">:</span> <span class="v">31</span><span class="p">,</span></span><span class="row">  <span class="k" data-k="isRaining" data-v="false" data-t="منطقي (Boolean)" data-d="المفتاح isRaining قيمته false — قيمة منطقية بتاخد true أو false بس. مفيدة للأسئلة اللي جوابها نعم/لأ.">"isRaining"</span><span class="p">:</span> <span class="v">false</span><span class="p">,</span></span><span class="row">  <span class="k" data-k="days" data-v="[&quot;الأحد&quot;, &quot;الاثنين&quot;, &quot;الثلاثاء&quot;]" data-t="مصفوفة (Array)" data-d="المفتاح days قيمته قائمة من 3 عناصر بين [ ] — المصفوفة بتخزن عدة قيم مرتّبة تحت مفتاح واحد.">"days"</span><span class="p">:</span> <span class="v">["الأحد", "الاثنين", "الثلاثاء"]</span></span><span class="row"><span class="p">}</span></span></div>
+        <div class="json-out" id="jsonOut">اضغط على أي مفتاح في الكود فوق، وهتشوف هنا: المفتاح، القيمة المقابلة له، نوعها، وليه مكتوبة بالشكل ده.</div>
+      </div>
+
+      <div class="note blue">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div><b>مثال الملف نفسه:</b> البيانات <span class="mono">{ "city": "Cairo", "temperature": 31 }</span> فيها مفتاحان. المفتاح الأول <b>city</b> وقيمته <b>"Cairo"</b>، والمفتاح الثاني <b>temperature</b> وقيمته <b>31</b>. المفتاح هو «اسم الحقل»، والقيمة هي «المحتوى».</div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>لو الـ API رجّعت لك <span class="mono">"temperature": "31"</span> بين تنصيص بدل <span class="mono">31</span>، إيه اللي ممكن يحصل في تطبيق الطقس؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">القيمة بقت <b>نص</b> مش رقم. التطبيق لو حاول يعمل عمليات حسابية (تحويل من مئوي لفهرنهايت مثلاً) ممكن يفشل أو يطلع نتيجة غلط، أو يرتّب المدن ترتيب أبجدي بدل رقمي. الدرس العملي: <b>نوع القيمة جزء من الاتفاق</b> — الـ API مش بس لازم تبعت الحقل الصح، لازم كمان بالنوع الصح.</div>
+        </details>
+      </div>
+
+      <div class="card" style="margin-top:18px;background:var(--tint-sound);border-color:#BBD4FF">
+        <h4 class="h4" style="margin-top:0">🌍 طبّق ما تعلّمته: خدمة الطقس</h4>
+        <p class="p" style="font-size:14.5px">خدمة طقس بتقدّم <b>API</b> بترجّع توقعات اليوم لما العميل يبعت طلب. جاوب التلاتة دول بنفسك الأول، وبعدين افتح الإجابة:</p>
+        <details class="think" style="margin:0;background:#fff">
+          <summary>اعرض الإجابة النموذجية</summary>
+          <div class="ans">
+            <b>1) طريقة الطلب: GET</b> — لأننا بنسترجع بيانات موجودة (توقعات) من غير ما نغيّر أي حاجة عند الخدمة.<br>
+            <b>2) ليه HTTPS:</b> لأن الطلب والاستجابة بيمشوا على الشبكة، والتشفير بيمنع أي متجسس يقرأهم أو يعدّلهم، وكمان الشهادة بتثبت إنك بتكلّم خدمة الطقس الحقيقية.<br>
+            <b>3) ميزة JSON:</b> صيغة نصية مقروءة ومدعومة في كل اللغات، وبتحفظ العلاقة بين المفاتيح والقيم (مدينة ← درجة حرارة) فالتطبيق يقدر يحلّلها ويعرضها بسهولة.
+          </div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li><b>API</b> = قواعد/عقد بيسمح لبرنامج يطلب بيانات أو وظائف من برنامج تاني.</li>
+          <li>الواجهة الأمامية بتكلّم الـ API بنفس قواعد HTTP (طريقة + رمز حالة).</li>
+          <li><b>JSON</b> = صيغة نصية للبيانات: كائنات <span class="mono">{ }</span> ومصفوفات <span class="mono">[ ]</span> وقيم بسيطة.</li>
+          <li>كل حقل = <b>مفتاح</b> (نص بين تنصيص) + <b>قيمة</b> (أي نوع).</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="04-status-codes.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">رموز الحالة</span>
+      </a>
+      <a class="nx" href="06-full-example.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">مثال متكامل</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-client-server.html">العميل والخادم</a></li>
+      <li><a href="02-http-https.html">HTTP و HTTPS</a></li>
+      <li><a href="03-get-post.html">GET و POST</a></li>
+      <li><a href="04-status-codes.html">رموز الحالة</a></li>
+      <li><a href="05-api-json.html" class="on">API و JSON</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-2</b> · طرق اتصال تطبيقات الويب<br>8 فصول · 4 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

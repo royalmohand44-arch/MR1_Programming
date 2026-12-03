@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>طرق اتصال تطبيقات الويب — الدرس 3-2 | MR1</title>
+<meta name="description" content="شرح تفاعلي كامل للدرس 3-2: نموذج العميل والخادم، دورة الطلب والاستجابة، HTTP و HTTPS، GET و POST، رموز الحالة، API و JSON.">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html" class="on">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="01-client-server.html" style="flex:none">ابدأ</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="../lessons.html">المنهج</a><span class="sep">/</span>
+      <b>الدرس 3-2</b>
+    </nav>
+
+    <section class="hero" style="margin-top:14px">
+      <div class="hero-in">
+        <div>
+          <span class="eyebrow">الوحدة 3 · الدرس 2</span>
+          <h1>طرق اتصال<br>تطبيقات الويب</h1>
+          <p class="lead">من أول ما تدوس على لينك، لحد ما الصفحة تظهر قدامك — إيه اللي بيحصل بالظبط؟ الدرس ده بيفكّك الرحلة كلها: العميل والخادم، HTTP و HTTPS، GET و POST، رموز الحالة، و API و JSON.</p>
+          <div class="hero-cta">
+            <a class="btn btn-sun btn-lg" href="01-client-server.html">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              ابدأ الفصل الأول
+            </a>
+            <a class="btn btn-paper btn-lg" href="07-exercises.html">جرّب التمارين</a>
+          </div>
+          <ul class="hero-meta">
+            <li><b>8</b> فصول</li>
+            <li><b>4</b> أدوات تفاعلية</li>
+            <li><b>13</b> سؤال تدريبي</li>
+            <li>شرح من الجذور</li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true"><img src="../assets/img/hero.svg" alt=""></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s0">
+      <div class="sec-h"><span class="sec-n">★</span><h2>قبل ما نبدأ: إيه اللي هنعرفه؟</h2></div>
+      <p class="sec-sub">أهداف الدرس والسؤال الكبير اللي بيجاوب عليه</p>
+
+      <div class="grid g2">
+        <div class="card peel">
+          <h4 class="h4" style="margin-top:0">🎯 أهداف التعلّم</h4>
+          <ul class="ul" style="margin-bottom:0">
+            <li>تشرح نموذج العميل والخادم ودورة الطلب والاستجابة.</li>
+            <li>تميّز بين <b>HTTP</b> و<b>HTTPS</b>، وتستخدم <b>GET</b> و<b>POST</b> في السياق المناسب.</li>
+            <li>تفسّر رموز حالة HTTP الشائعة، وتشرح دور <b>API</b> و<b>JSON</b> في تبادل البيانات.</li>
+            <li>تصمّم طريقة اتصال مناسبة لمهمة في تطبيق ويب، وتبرّر اختيارك.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+          <h4 class="h4" style="margin-top:0;color:var(--sun)">❓ السؤال الرئيسي</h4>
+          <p style="font-size:16px;line-height:1.8;color:#E4E0F2">كيف يتواصل العميل والخادم لتشغيل تطبيق الويب، وما القواعد والرسائل التي يستخدمانها؟</p>
+          <p style="font-size:13.5px;color:#C9C1E4;margin-top:12px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px">
+            في الدرس السابق عرفت إن الواجهة الأمامية والخلفية بيتعاونوا. هنا هتعرف <b style="color:#fff">إزاي</b> الكلام بيتم بينهم بالظبط.
+          </p>
+        </div>
+      </div>
+
+      <div class="note blue" style="margin-top:16px">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div><b>إزاي تذاكر الدرس ده؟</b> الأقسام متسلسلة وكل قسم بيبني على اللي قبله. اقرأ الشرح، جرّب الأداة التفاعلية، وبعدها جاوب على «فكّر واستنتج» قبل ما تفتح الإجابة. آخر الموقع فيه تمارين من الملف نفسه بتصحيح فوري.</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">◆</span><h2>فصول الدرس</h2></div>
+      <p class="sec-sub">ثمانية فصول متسلسلة — كل فصل صفحة مستقلة فيها شرح وأداة تفاعلية</p>
+      <div class="chs">
+        <a class="ch" href="01-client-server.html">
+          <span class="ch-ic" style="background:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 1</span>
+            <b>العميل والخادم</b>
+            <span class="ch-s">مين بيسأل ومين بيرد؟ نموذج العميل والخادم ودورة الطلب والاستجابة</span>
+          </span>
+        </a>
+        <a class="ch" href="02-http-https.html">
+          <span class="ch-ic" style="background:#DDF7EA"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 2</span>
+            <b>HTTP و HTTPS</b>
+            <span class="ch-s">لغة الاتفاق ونفق التشفير: البروتوكول، شكل الرسالة، ودور TLS</span>
+          </span>
+        </a>
+        <a class="ch" href="03-get-post.html">
+          <span class="ch-ic" style="background:#FFE2EF"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11 5 15l4 4"/><path d="M5 15h9a5 5 0 0 0 0-10H9"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 3</span>
+            <b>GET و POST</b>
+            <span class="ch-s">إيه نوع العملية اللي بتطلبها؟ طرق الطلب واستخدامات كل واحدة</span>
+          </span>
+        </a>
+        <a class="ch" href="04-status-codes.html">
+          <span class="ch-ic" style="background:#FFF4D1"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 4</span>
+            <b>رموز الحالة</b>
+            <span class="ch-s">الخادم بيقولك إيه؟ 200 و 404 و 500 ومين المسؤول في كل حالة</span>
+          </span>
+        </a>
+        <a class="ch" href="05-api-json.html">
+          <span class="ch-ic" style="background:#E9E5F5"><svg class="ic" viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 5</span>
+            <b>API و JSON</b>
+            <span class="ch-s">العقد وصيغة الكلام: دور واجهة برمجة التطبيقات وصيغة تبادل البيانات</span>
+          </span>
+        </a>
+        <a class="ch" href="06-full-example.html">
+          <span class="ch-ic" style="background:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 6</span>
+            <b>مثال متكامل</b>
+            <span class="ch-s">كل حاجة مع بعض: رحلة تسجيل الدخول من أول ضغطة لآخر ملف</span>
+          </span>
+        </a>
+        <a class="ch" href="07-exercises.html">
+          <span class="ch-ic" style="background:#DDF7EA"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 7</span>
+            <b>تمارين</b>
+            <span class="ch-s">اختبر فهمك: أسئلة من ملف الدرس بتصحيح فوري وشرح لسبب الإجابة</span>
+          </span>
+        </a>
+        <a class="ch" href="08-summary.html">
+          <span class="ch-ic" style="background:#FFF4D1"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 8</span>
+            <b>الخلاصة والمعجم</b>
+            <span class="ch-s">كل الدرس في صفحة واحدة + معجم المصطلحات الأساسية</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="note green" style="margin-top:18px">
+        <svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+        <div><b>نصيحة:</b> تقدر تتنقل بين الفصول بأسهم الكيبورد (← التالي، → السابق)، أو من الفهرس الجانبي على الشاشات الكبيرة، أو من شريط الأرقام أعلى كل فصل.</div>
+      </div>
+
+      <div class="note blue" style="margin-top:14px">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <div><b>الدرس التالي:</b> بعد ما تخلّص الفصول دي، كمّل مع <a href="../lesson-3-3/index.html" style="font-weight:700">الدرس 3-3 — أساسيات تقنية الواجهة الأمامية</a>، اللي بيشرح إيه اللي الصفحة نفسها اتبنت بيه: HTML و CSS و JavaScript، والدلالية والتجاوب وأطر العمل.</div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html" class="on">نظرة عامة</a></li>
+      <li><a href="01-client-server.html">العميل والخادم</a></li>
+      <li><a href="02-http-https.html">HTTP و HTTPS</a></li>
+      <li><a href="03-get-post.html">GET و POST</a></li>
+      <li><a href="04-status-codes.html">رموز الحالة</a></li>
+      <li><a href="05-api-json.html">API و JSON</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-2</b> · طرق اتصال تطبيقات الويب<br>8 فصول · 4 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

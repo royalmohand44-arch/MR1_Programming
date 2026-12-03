@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>رموز الحالة — الدرس 3-2 | MR1</title>
+<meta name="description" content="الخادم بيقولك إيه؟ 200 و 404 و 500 ومين المسؤول في كل حالة">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html" class="on">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="05-api-json.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-2</a><span class="sep">/</span>
+      <b>الفصل 4 · رموز الحالة</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-client-server.html" aria-label="العميل والخادم">1</a>
+      <a href="02-http-https.html" aria-label="HTTP و HTTPS">2</a>
+      <a href="03-get-post.html" aria-label="GET و POST">3</a>
+      <a href="04-status-codes.html" class="on" aria-label="رموز الحالة">4</a>
+      <a href="05-api-json.html" aria-label="API و JSON">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s4">
+      <div class="sec-h"><span class="sec-n">4</span><h2>رموز حالة HTTP: الخادم بيقولك إيه؟</h2></div>
+      <p class="sec-sub">معنى 200 و404 و500 ومين المسؤول في كل حالة</p>
+
+      <p class="p">بعد ما الخادم يعالج الطلب، بيمشي في الاستجابة <span class="term">رمز حالة</span> — رقم من 3 أرقام بيقول نتيجة المعالجة في لمحة. المتصفح بيقرأ الرقم ده <b>قبل</b> أي محتوى، وعلى أساسه بيقرر يعرض الصفحة، يحوّل لمكان تاني، أو يظهر خطأ.</p>
+
+      <div class="card" style="margin-top:12px">
+        <h4 class="h4" style="margin-top:0">الرقم الأول بيحدد العائلة</h4>
+        <div class="grid g4" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:8px">
+          <div style="background:#DDF7EA;border-radius:14px;padding:12px"><b style="font:400 22px/1 var(--display);color:#0E6B48">2xx</b><p style="font-size:12.5px;margin-top:5px;color:#0E6B48">نجاح — تم اللي طلبته</p></div>
+          <div style="background:var(--tint-sound);border-radius:14px;padding:12px"><b style="font:400 22px/1 var(--display);color:#1257C4">3xx</b><p style="font-size:12.5px;margin-top:5px;color:#1257C4">تحويل — المورد اتنقل</p></div>
+          <div style="background:var(--tint-static);border-radius:14px;padding:12px"><b style="font:400 22px/1 var(--display);color:#8A6A00">4xx</b><p style="font-size:12.5px;margin-top:5px;color:#8A6A00">خطأ من ناحية الطلب</p></div>
+          <div style="background:#FFE3E7;border-radius:14px;padding:12px"><b style="font:400 22px/1 var(--display);color:#A81227">5xx</b><p style="font-size:12.5px;margin-top:5px;color:#A81227">خطأ من ناحية الخادم</p></div>
+        </div>
+        <p class="p" style="margin-bottom:0;font-size:14px">الدرس بيركّز على 3 رموز: <b>200</b> و<b>404</b> و<b>500</b>. اضغط على كل كارت تحت عشان يتفتح ويشرح نفسه.</p>
+      </div>
+
+      <div class="codes">
+        <div class="code-c" style="--c:#1FBF75;--tint:#F1FBF6" tabindex="0" role="button">
+          <div class="num">200</div>
+          <div class="nm">نجاح</div>
+          <div class="who">المسؤولية: مفيش مشكلة</div>
+          <div class="body"><p><b>تمت معالجة الطلب بنجاح.</b> الخادم لقى اللي أنت طالبه وجهّزه، والمحتوى اللي جاي في جسم الاستجابة هو المطلوب. لاحظ: النجاح معناه إن العملية تمت — مش بالضرورة إن النتيجة «اللي أنت عايزها». ممكن تيجي 200 وجسم فاضي أو قائمة صفرية (مثلاً بحث مالقاش نتائج لكن الطلب نفسه نجح).</p></div>
+        </div>
+        <div class="code-c" style="--c:#E9A800;--tint:#FFF9E6" tabindex="0" role="button">
+          <div class="num">404</div>
+          <div class="nm">المورد غير موجود</div>
+          <div class="who">المسؤولية: العنوان/الطلب</div>
+          <div class="body"><p><b>المورد المطلوب غير موجود بهذا العنوان.</b> الخادم شغّال ومستقبل الطلب، لكن المسار اللي طلبته مش موجود عنده (صفحة اتشالت، أو الرابط مكتوب غلط). المشكلة هنا في <b>الطلب</b> مش في الخادم. الحل: تصحيح الرابط أو الرجوع للصفحة الرئيسية.</p></div>
+        </div>
+        <div class="code-c" style="--c:#E5384F;--tint:#FFF5F6" tabindex="0" role="button">
+          <div class="num">500</div>
+          <div class="nm">خطأ داخلي في الخادم</div>
+          <div class="who">المسؤولية: الخادم</div>
+          <div class="body"><p><b>خطأ داخلي منع الخادم من إكمال الطلب.</b> الطلب وصل سليم، لكن الخادم وقع في مشكلة وهو بينفّذه (كود بايظ، قاعدة بيانات واقعة، صلاحيات). مهم: <b>الرمز لوحده لا يحدد السبب التفصيلي</b> — لازم ترجع للوج (Logs) بتاعة الخادم. المستخدم ملهوش ذنب، والحل عند فريق الخادم.</p></div>
+        </div>
+      </div>
+
+      <div class="tw" style="margin-top:16px">
+        <table>
+          <thead><tr><th>الرمز</th><th>المعنى</th><th>مين المسؤول؟</th><th>المستخدم بيشوف إيه؟</th><th>تعمل إيه؟</th></tr></thead>
+          <tbody>
+            <tr><td><b>200</b></td><td>نجاح</td><td>—</td><td>الصفحة/البيانات</td><td>كمّل عادي</td></tr>
+            <tr><td><b>404</b></td><td>المورد غير موجود</td><td>الطلب (الرابط)</td><td>«الصفحة غير موجودة»</td><td>صحّح الرابط أو دوّر من الرئيسية</td></tr>
+            <tr><td><b>500</b></td><td>خطأ داخلي بالخادم</td><td>الخادم</td><td>«حدث خطأ في الخادم»</td><td>جرّب تاني بعد شوية، وبلّغ الدعم</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>صفحة مش بتفتح خالص. إزاي تفرّق بين 404 و500؟ وإيه اللي تقوله للمستخدم في كل حالة؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans"><b>404:</b> الخادم موجود ورد عليك — بس العنوان غلط. تقول للمستخدم: «الرابط ده مش موجود، ممكن تكون الصفحة اتشالت أو مكتوبة غلط». <b>500:</b> الخادم استلم طلبك صح لكن فشل جواه. تقول: «فيه مشكلة عندنا دلوقتي، جرّب بعد شوية» — وممنوع تقول للمستخدم تفاصيل الخطأ الداخلي (ممكن تكشف معلومات أمنية). الفرقة العملية: 404 = صلّح الرابط، 500 = استنى/بلّغ.</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li>رمز الحالة بيوصل في <b>الاستجابة</b> ويحدد نتيجة المعالجة.</li>
+          <li><b>200</b> نجاح · <b>404</b> المورد مش موجود · <b>500</b> خطأ داخلي بالخادم.</li>
+          <li>4xx = المشكلة في الطلب، 5xx = المشكلة في الخادم.</li>
+          <li><b>500</b> لوحده مايحددش السبب — محتاج لوج.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="03-get-post.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">GET و POST</span>
+      </a>
+      <a class="nx" href="05-api-json.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">API و JSON</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-client-server.html">العميل والخادم</a></li>
+      <li><a href="02-http-https.html">HTTP و HTTPS</a></li>
+      <li><a href="03-get-post.html">GET و POST</a></li>
+      <li><a href="04-status-codes.html" class="on">رموز الحالة</a></li>
+      <li><a href="05-api-json.html">API و JSON</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-2</b> · طرق اتصال تطبيقات الويب<br>8 فصول · 4 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

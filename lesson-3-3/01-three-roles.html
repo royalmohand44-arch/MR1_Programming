@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>الأدوار الثلاثة — الدرس 3-3 | MR1</title>
+<meta name="description" content="HTML يبني الهيكل، CSS ينسّق المظهر، JavaScript تضيف السلوك">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson33.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html" class="on">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="02-semantic-html.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-3</a><span class="sep">/</span>
+      <b>الفصل 1 · الأدوار الثلاثة</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-three-roles.html" class="on" aria-label="الأدوار الثلاثة">1</a>
+      <a href="02-semantic-html.html" aria-label="HTML الدلالية">2</a>
+      <a href="03-accessibility-seo.html" aria-label="إمكانية الوصول و SEO">3</a>
+      <a href="04-responsive.html" aria-label="التصميم المتجاوب">4</a>
+      <a href="05-frameworks.html" aria-label="المكتبات وأطر العمل">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s1">
+      <div class="sec-h"><span class="sec-n">1</span><h2>الأدوار الثلاثة: مين بيعمل إيه؟</h2></div>
+      <p class="sec-sub">البنية والمظهر والسلوك — ثلاث طبقات في صفحة واحدة</p>
+
+      <p class="p">عند فتح أي صفحة ويب، أنت مش شايف تقنية واحدة — أنت شايف <b>ثلاث تقنيات</b> شغّالة مع بعض في نفس اللحظة. <span class="term">HTML</span> بيتولّى بناء الهيكل — يعني العناوين والفقرات والروابط، تمامًا مثل هيكل المبنى. و<span class="term">CSS</span> بيضيف المظهر — الألوان والتخطيط والخطوط، زي التصميم الداخلي للمبنى. أما <span class="term">JavaScript</span> فبيضيف السلوك التفاعلي — الأزرار اللي بتستجيب، ومربعات البحث، والشاشات اللي بتتحدّث بياناتها.</p>
+
+      <h3 class="h3"><span class="k">1</span> كل تقنية ووظيفتها بالظبط</h3>
+      <div class="roles3">
+        <div class="role">
+          <div class="r-top"><span class="r-code">HTML</span><span class="r-num">01</span></div>
+          <h4>البنية</h4>
+          <div class="r-k">Structure · الهيكل</div>
+          <p>يحدد <b>بنية (هيكل)</b> صفحة الويب، ويصف عناصرها: العناوين، الفقرات، الصور، الروابط. من غيره مفيش صفحة أصلاً.</p>
+          <div class="r-sim">🏗️ <b>التشبيه:</b> هيكل المبنى — الأعمدة والحوائط والأدوار.</div>
+        </div>
+        <div class="role">
+          <div class="r-top"><span class="r-code">CSS</span><span class="r-num">02</span></div>
+          <h4>المظهر</h4>
+          <div class="r-k">Style · التنسيق</div>
+          <p>يحدد <b>مظهر</b> الصفحة: الخطوط، الحجم، التخطيط، الألوان. نفس الهيكل، لكن بشكل مقروء ومرتّب.</p>
+          <div class="r-sim">🎨 <b>التشبيه:</b> الديكور الداخلي والخارجي — دهان وأثاث وإضاءة.</div>
+        </div>
+        <div class="role">
+          <div class="r-top"><span class="r-code">JS</span><span class="r-num">03</span></div>
+          <h4>السلوك</h4>
+          <div class="r-k">Behavior · التفاعل</div>
+          <p>يضيف <b>السلوك والتفاعلية</b>: استجابة عند الضغط على الأزرار، وتحديث <b>جزء</b> من الشاشة فقط بدون إعادة تحميل الصفحة.</p>
+          <div class="r-sim">⚡ <b>التشبيه:</b> الكهرباء والسباكة — اللي بيخلّي المبنى شغّال فعلاً.</div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6z"/></svg>
+        <div><b>مش شرط الثلاثة مع بعض:</b> ممكن الصفحة تستخدم <b>HTML وحده</b>، أو <b>HTML مع CSS</b> — بحسب الوظائف اللي محتاجها. لكن ما ينفعش تستخدم CSS أو JavaScript من غير HTML، لأنهم بيشتغلوا <b>على عناصر</b> موجودة في الهيكل.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> ليه التقسيم ده مهم؟ (مش تنظيم شكلي)</h3>
+      <p class="p">لو حطيت كل حاجة في ملف واحد — الشكل والبنية والسلوك — أي تعديل صغير هيكسر حاجة تانية. التقسيم بيديك ثلاث مكاسب حقيقية:</p>
+      <div class="grid g3" style="margin-top:10px">
+        <div class="card tight"><div class="idea"><div class="idea-ic" style="--c:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><div><b>تعديل من غير خوف</b><p>تغيّر اللون في CSS من غير ما تلمس المحتوى، أو تضيف زر في HTML من غير ما تلمس التنسيق.</p></div></div></div>
+        <div class="card tight"><div class="idea"><div class="idea-ic" style="--c:#DDF7EA"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h6l2-4 3 8 2-4h3"/></svg></div><div><b>إعادة استخدام</b><p>ملف CSS واحد يخدم كل صفحات الموقع. تغيّر سطر واحد، وكل الصفحات تتغير.</p></div></div></div>
+        <div class="card tight"><div class="idea"><div class="idea-ic" style="--c:var(--sun)"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/></svg></div><div><b>شغل جماعي</b><p>واحد يشتغل على المحتوى، وواحد على التصميم، وواحد على التفاعل — من غير تعارض.</p></div></div></div>
+      </div>
+
+      <h3 class="h3"><span class="k">3</span> إزاي الطبقات الثلاثة بتتقابل في ملف واحد؟</h3>
+      <p class="p">ملف HTML هو نقطة البداية. جوّاه سطرين بيربطوا الطبقتين التانيتين: واحد بيجيب ملف التنسيق، والتاني بيجيب ملف السلوك.</p>
+      <div class="code"><span class="ln"><span class="cm">&lt;!-- الهيكل: ده اللي المتصفح بيقرأه الأول --&gt;</span></span><span class="ln"><span class="ky">&lt;h1&gt;</span>فعاليات النادي<span class="ky">&lt;/h1&gt;</span></span><span class="ln"><span class="ky">&lt;p&gt;</span>ورش أسبوعية ومسابقات برمجية.<span class="ky">&lt;/p&gt;</span></span><span class="ln"> </span><span class="ln"><span class="cm">&lt;!-- المظهر --&gt;</span></span><span class="ln"><span class="ky">&lt;link</span> rel=<span class="st">"stylesheet"</span> href=<span class="st">"style.css"</span><span class="ky">&gt;</span></span><span class="ln"> </span><span class="ln"><span class="cm">&lt;!-- السلوك --&gt;</span></span><span class="ln"><span class="ky">&lt;script</span> src=<span class="st">"app.js"</span><span class="ky">&gt;&lt;/script&gt;</span></span></div>
+      <p class="p">لاحظ الترتيب: <b>HTML الأول</b> (لأنه الهيكل)، بعده <b>CSS</b> (عشان الصفحة تظهر بشكلها الصح من أول لحظة)، وفي الآخر <b>JavaScript</b> (عشان يلاقي العناصر موجودة بالفعل ويتحكم فيها).</p>
+
+      <div class="xray" id="xray">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span> أشعة إكس: شيل طبقة وشوف إيه اللي بيحصل</div>
+          <div class="sim-acts">
+            <button class="btn btn-sm btn-paper" id="xrayAll">رجّع كل حاجة</button>
+          </div>
+        </div>
+        <div class="xray-body">
+          <div class="xray-ctrl">
+            <div class="sw on" data-sw="html" role="switch" aria-checked="true" tabindex="0">
+              <span class="sw-t"><b>HTML — البنية</b><span>عنوان، فقرة، قائمة فعاليات، زر</span></span>
+              <span class="track"></span>
+            </div>
+            <div class="sw on" data-sw="css" role="switch" aria-checked="true" tabindex="0">
+              <span class="sw-t"><b>CSS — المظهر</b><span>ألوان، خطوط، تخطيط، مسافات</span></span>
+              <span class="track"></span>
+            </div>
+            <div class="sw on" data-sw="js" role="switch" aria-checked="true" tabindex="0">
+              <span class="sw-t"><b>JavaScript — السلوك</b><span>الزر بيزوّد عدّاد المسجلين</span></span>
+              <span class="track"></span>
+            </div>
+          </div>
+          <div>
+            <div class="stage-mini" id="xrayStage">
+              <div class="mini" id="mini">
+                <div class="mini-top">
+                  <b>نادي البرمجة</b>
+                  <span class="mini-nav"><i>الفعاليات</i> <i>الأعضاء</i> <i>تواصل</i></span>
+                </div>
+                <div class="mini-hero">
+                  <h5>أهلاً بيك في النادي</h5>
+                  <p>بنعمل ورش أسبوعية ومسابقات برمجية لكل المستويات.</p>
+                  <button class="mini-btn" id="miniBtn">سجّل الآن</button>
+                </div>
+                <ul class="mini-list">
+                  <li><b>ورشة HTML</b> <span>الثلاثاء</span></li>
+                  <li><b>مسابقة الخوارزميات</b> <span>الخميس</span></li>
+                  <li><b>لقاء المشاريع</b> <span>السبت</span></li>
+                </ul>
+                <div class="mini-foot">عدد المسجلين: <b id="miniCount">0</b></div>
+              </div>
+              <div class="mini-empty">
+                <div class="ie">
+                  <b>مفيش هيكل… مفيش صفحة</b>
+                  <p>من غير HTML مفيش عناصر أصلاً. المتصفح مش هيلاقي عنوان ولا فقرة ولا زر يعرضهم — مهما كان عندك CSS أو JavaScript.</p>
+                </div>
+              </div>
+            </div>
+            <div class="xray-note" id="xrayNote"><b>الطبقات التلاتة شغّالة.</b> الصفحة كاملة: هيكل مرتّب، مظهر واضح، وزر بيستجيب. جرّب تقفل واحدة واحدة وشوف الفرق.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>لو قفلت CSS بس، الصفحة «بتشتغل» لكن شكلها وحش. ولو قفلت JavaScript بس، الشكل تمام لكن الزر ميّت. إيه الفرق الجوهري بين الحالتين؟ ومين فيهم المستخدم بيحسّه «عطل»؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">قفل CSS بيخلّي الصفحة <b>قابلة للقراءة لكن غير مرتّبة</b> — المحتوى كله موجود، والمستخدم يقدر يقرأ ويضغط، بس التجربة سيئة. أما قفل JavaScript فبيخلّي الشكل سليم 100% لكن <b>الوظيفة نفسها مش موجودة</b> — والفرق إن المستخدم هنا بيحس إن «الموقع بايظ» أو «الزر مش شغّال»، لأن توقّعه كان إنه يضغط فيحصل حاجة. الخلاصة: <b>المظهر بيأثر على الراحة، والسلوك بيأثر على الوظيفة</b>. وده سبب إن الصفحات المهمة (زي نماذج الدفع) بتتعامل مع JavaScript بحرص أكبر بكتير من التعامل مع CSS.</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li><b>HTML</b> = البنية (عنوان، فقرة، صورة، رابط) — من غيره مفيش صفحة.</li>
+          <li><b>CSS</b> = المظهر (خطوط، أحجام، تخطيط، ألوان).</li>
+          <li><b>JavaScript</b> = السلوك (استجابة للأزرار، تحديث جزء من الشاشة).</li>
+          <li>ممكن تستغنى عن CSS أو JS، لكن <b>مش ممكن تستغنى عن HTML</b>.</li>
+          <li>التقسيم مش شكلي: بيخلي التعديل آمن، وإعادة الاستخدام سهلة، والشغل الجماعي ممكن.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="index.html">
+        <span class="lb">→ رجوع</span>
+        <span class="tt">نظرة عامة على الدرس</span>
+      </a>
+      <a class="nx" href="02-semantic-html.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">HTML الدلالية</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-three-roles.html" class="on">الأدوار الثلاثة</a></li>
+      <li><a href="02-semantic-html.html">HTML الدلالية</a></li>
+      <li><a href="03-accessibility-seo.html">إمكانية الوصول و SEO</a></li>
+      <li><a href="04-responsive.html">التصميم المتجاوب</a></li>
+      <li><a href="05-frameworks.html">المكتبات وأطر العمل</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-3</b> · أساسيات تقنية الواجهة الأمامية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson33.js"></script>
+</body>
+</html>

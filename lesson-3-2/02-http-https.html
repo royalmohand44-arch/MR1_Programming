@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>HTTP و HTTPS — الدرس 3-2 | MR1</title>
+<meta name="description" content="لغة الاتفاق ونفق التشفير: البروتوكول، شكل الرسالة، ودور TLS">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html" class="on">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="03-get-post.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-2</a><span class="sep">/</span>
+      <b>الفصل 2 · HTTP و HTTPS</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-client-server.html" aria-label="العميل والخادم">1</a>
+      <a href="02-http-https.html" class="on" aria-label="HTTP و HTTPS">2</a>
+      <a href="03-get-post.html" aria-label="GET و POST">3</a>
+      <a href="04-status-codes.html" aria-label="رموز الحالة">4</a>
+      <a href="05-api-json.html" aria-label="API و JSON">5</a>
+      <a href="06-full-example.html" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s2">
+      <div class="sec-h"><span class="sec-n">2</span><h2>HTTP و HTTPS: لغة الاتفاق ونفق التشفير</h2></div>
+      <p class="sec-sub">البروتوكول، شكل الرسالة، ودور TLS في الحماية</p>
+
+      <h3 class="h3"><span class="k">1</span> إيه هو HTTP أصلاً؟</h3>
+      <p class="p"><span class="term">HTTP</span> اختصار <b>HyperText Transfer Protocol</b> — «بروتوكول نقل النص التشعبي». والبروتوكول يعني <b>مجموعة قواعد متفق عليها</b> لشكل الرسائل وترتيبها. من غير اتفاق، الخادم هيشوف بايتات مش مفهومة.</p>
+      <div class="card" style="background:var(--tint-sound);border-color:#BBD4FF;margin-top:12px">
+        <p class="p" style="margin:0"><b>تشبيه:</b> لو بعت خطاب بدون فورمة محددة، محدش هيعرف يقراه. HTTP هو «الفورمة» اللي كل متصفح وكل خادم في العالم متفقين عليها: سطر أول + معلومات + (محتوى). عشان كده أي متصفح يقدر يكلم أي خادم.</p>
+      </div>
+
+      <h4 class="h4">شكل الرسالة في الاتجاهين</h4>
+      <div class="code-cap"><span class="d"></span> الطلب (من العميل للخادم)</div>
+      <div class="code"><span class="ln"><span class="ky">GET</span> /schedule HTTP/1.1</span><span class="ln"><span class="cm">Host:</span> school.edu</span><span class="ln"><span class="cm">Accept:</span> text/html</span></div>
+      <div class="code-cap"><span class="d"></span> الاستجابة (من الخادم للعميل)</div>
+      <div class="code"><span class="ln">HTTP/1.1 <span class="st">200 OK</span></span><span class="ln"><span class="cm">Content-Type:</span> text/html</span><span class="ln"></span><span class="ln"><span class="cm">&lt;!doctype html&gt; … محتوى الصفحة …</span></span></div>
+      <p class="p">لاحظ التقسيم: <b>سطر البداية</b> (فيه الطريقة والمسار، أو الرمز)، ثم <b>Headers</b> (معلومات عن الرسالة)، ثم <b>الجسم</b> (المحتوى الفعلي). الفكرة دي هتتردد معانا في كل قسم جاي.</p>
+
+      <h3 class="h3"><span class="k">2</span> المشكلة: HTTP بيتكلم بصوت عالي</h3>
+      <p class="p">HTTP نفسه <b>مش بيشفّر</b> أي حاجة. الرسالة بتمشي على الشبكة كنص مفهوم. أي حد في نفس الشبكة — واي فاي مقهى، مزوّد الخدمة، جهاز مخترق — يقدر:</p>
+      <ul class="ul">
+        <li><b>يقرأ</b> كل حاجة: كلمات المرور، الرسائل، بياناتك.</li>
+        <li><b>يعدّل</b> المحتوى في السكة (يحوّل تحويل بنكي مثلاً) من غير ما حد يحس.</li>
+        <li><b>ينتحل</b> شخصية الموقع ويرجع لك صفحة مزيفة.</li>
+      </ul>
+
+      <h3 class="h3"><span class="k">3</span> الحل: HTTPS = HTTP + TLS</h3>
+      <p class="p"><span class="term">HTTPS</span> مش بروتوكول جديد من الصفر — هو <b>نفس HTTP</b> لكن جوّه <b>نفق مشفّر</b> اسمه <span class="term">TLS</span> (Transport Layer Security). المواقع اللي عنوانها بيبدأ بـ <span class="mono">https://</span> هي اللي بتستخدمه.</p>
+      <p class="p">TLS بيقدّم <b>ثلاث ضمانات</b>، وكل واحدة بتحل مشكلة من اللي فوق:</p>
+      <div class="guarantee">
+        <div class="gu"><div class="n">1</div><b>السرية</b><p>المحتوى متشفّر. المتجسس يشوف رموز، مش كلام. (يحل مشكلة «يقرأ»)</p></div>
+        <div class="gu"><div class="n">2</div><b>السلامة</b><p>لو أي بايت اتغيّر في السكة، الطرف التاني بيكتشف فورًا ويرفض الرسالة. (يحل مشكلة «يعدّل»)</p></div>
+        <div class="gu"><div class="n">3</div><b>المصادقة</b><p>شهادة الخادم تثبت إنك بتتكلم مع الموقع الحقيقي مش نسخة مزيّفة. (يحل مشكلة «ينتحل»)</p></div>
+      </div>
+
+      <h4 class="h4">إزاي TLS بيعمل كده؟ (بدون تعقيد)</h4>
+      <p class="p">قبل أي بيانات، بيحصل «مصافحة» سريعة جدًا (أجزاء من الثانية):</p>
+      <ol class="msteps" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <li>العميل يقول: أنا عايز اتصال آمن، ودي النسخ اللي بفهمها.</li>
+        <li>الخادم يرد بـ<b>شهادته</b> — وثيقة موقّعة من جهة موثوقة، فيها اسم الموقع ومفتاحه العام.</li>
+        <li>المتصفح يتأكد إن الشهادة سليمة ومطابقة للاسم وغير منتهية.</li>
+        <li>الطرفان يتفقوا على <b>مفتاح جلسة</b> مؤقت، وبعدها كل الرسائل متشفرة بيه.</li>
+      </ol>
+      <div class="note green">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <div><b>القفل في شريط العنوان</b> معناه: الاتصال مشفّر والشهادة سليمة. لكنه <b>مش معناه</b> إن الموقع كويس أو صادق — ممكن موقع نصّاب يستخدم HTTPS برضه. القفل بيأمّن «السكة»، مش «البضاعة».</div>
+      </div>
+
+      <!-- ===== عرض HTTP/HTTPS ===== -->
+      <div class="sim" id="secure">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b" style="background:var(--mat)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span> جرّب: إيه اللي المتجسس بيشوفه؟</div>
+          <div class="seg" id="protoSeg">
+            <button data-p="http" class="on">HTTP</button>
+            <button data-p="https">HTTPS</button>
+          </div>
+        </div>
+        <p class="p" style="margin-top:0;font-size:14.5px">ده نفس نموذج تسجيل الدخول وهو بيتبعت. بدّل بين HTTP و HTTPS وشوف الفرق في عين اللي بيتجسس على الشبكة.</p>
+        <div class="secure">
+          <div>
+            <div class="wire-cap">اللي بيمشي على السكة</div>
+            <div class="wire" id="wire"><span class="plain" id="wireTxt">POST /login HTTP/1.1
+Host: school.edu
+
+username=ali
+password=123456</span></div>
+          </div>
+          <div class="spy bad" id="spy">
+            <div class="spy-ic" id="spyIc"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
+            <b id="spyT">المتجسس شايف كل حاجة</b>
+            <p id="spyP">قرأ اسم المستخدم وكلمة المرور كما هي. حتى إنه يقدر يعدّلهم قبل ما يوصلوا للخادم.</p>
+          </div>
+        </div>
+        <div class="note" style="margin-bottom:0" id="protoNote">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+          <div id="protoNoteT"><b>HTTP:</b> الرسالة نص مكشوف. أي جهاز في نفس الشبكة يقدر يقرأها بـ«سنيفر» بسيط. عشان كده ممنوع تمامًا تبعت كلمة مرور على HTTP.</div>
+        </div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>ليه صفحة تسجيل الدخول تحديدًا لازم تكون HTTPS، وأكتر من صفحة عرض عادية؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">لأن صفحة العرض العادية بتتبعت فيها بيانات عامة (نص الصفحة)، لكن صفحة الدخول <b>بيتبعت فيها سر</b>: اسم المستخدم وكلمة المرور. لو اتنقلوا على HTTP، أي متجسس يقرأهم ويستخدمهم، والمستخدم مش هيعرف. كمان HTTPS بيمنع <b>انتحال الصفحة</b> — لو الموقع اتزوّر، الشهادة هتكشفه. وعمليًا: المتصفحات الحديثة بتعلّم أي صفحة فيها حقول كلمات مرور على HTTP بأنها «غير آمنة».</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li><b>HTTP</b> = قواعد ثابتة لشكل الرسائل بين العميل والخادم، و<b>مش مشفّر</b>.</li>
+          <li><b>HTTPS</b> = نفس HTTP جوّه نفق <b>TLS</b> آمن.</li>
+          <li>TLS بيضمن: <b>السرية</b> + <b>السلامة</b> + <b>المصادقة</b>.</li>
+          <li>القفل معناه «السكة آمنة»، مش «الموقع صادق».</li>
+          <li>أي بيانات حسّاسة (كلمة مرور، بيانات شخصية) لازم تمر على HTTPS.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="01-client-server.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">العميل والخادم</span>
+      </a>
+      <a class="nx" href="03-get-post.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">GET و POST</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-client-server.html">العميل والخادم</a></li>
+      <li><a href="02-http-https.html" class="on">HTTP و HTTPS</a></li>
+      <li><a href="03-get-post.html">GET و POST</a></li>
+      <li><a href="04-status-codes.html">رموز الحالة</a></li>
+      <li><a href="05-api-json.html">API و JSON</a></li>
+      <li><a href="06-full-example.html">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-2</b> · طرق اتصال تطبيقات الويب<br>8 فصول · 4 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

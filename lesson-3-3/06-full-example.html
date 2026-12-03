@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>مثال متكامل — الدرس 3-3 | MR1</title>
+<meta name="description" content="صفحة مكتبة: قائمة كتب وبحث فوري — طبقة طبقة">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson33.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html" class="on">الدرس 3-3</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="btn btn-sun btn-sm" href="07-exercises.html" style="flex:none">التالي</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="index.html">الدرس 3-3</a><span class="sep">/</span>
+      <b>الفصل 6 · مثال متكامل</b>
+    </nav>
+
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-three-roles.html" aria-label="الأدوار الثلاثة">1</a>
+      <a href="02-semantic-html.html" aria-label="HTML الدلالية">2</a>
+      <a href="03-accessibility-seo.html" aria-label="إمكانية الوصول و SEO">3</a>
+      <a href="04-responsive.html" aria-label="التصميم المتجاوب">4</a>
+      <a href="05-frameworks.html" aria-label="المكتبات وأطر العمل">5</a>
+      <a href="06-full-example.html" class="on" aria-label="مثال متكامل">6</a>
+      <a href="07-exercises.html" aria-label="تمارين">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec" id="s6">
+      <div class="sec-h"><span class="sec-n">6</span><h2>مثال متكامل: صفحة مكتبة</h2></div>
+      <p class="sec-sub">قائمة كتب + تنسيق + بحث فوري — الطبقات التلاتة في مشروع واحد</p>
+
+      <p class="p">المطلوب في الملف (سؤال بنمط الامتحان، 6 درجات): <b>اشرح كيف تساهم كل من HTML و CSS و JavaScript في صفحة مكتبة تعرض قائمة كتب، وتكون منسّقة، وتصفّي النتائج أثناء كتابة المستخدم</b>. السؤال ده هو خلاصة الدرس كله، فخلّينا نحلّه بالكامل — طبقة طبقة.</p>
+
+      <div class="note" style="margin-top:12px">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6z"/></svg>
+        <div><b>إزاي توزّع الستة درجات؟</b> درجتان لكل طبقة: <b>البنية</b> (HTML) + <b>المظهر</b> (CSS) + <b>السلوك</b> (JavaScript). اللي بيكتب «HTML بيعمل الشكل» بيخسر درجتين على طول — لأن ده دور CSS.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> الحل خطوة بخطوة</h3>
+      <div class="tl" style="margin-top:12px">
+        <div class="tl-it">
+          <span class="tl-n">1</span>
+          <div class="tl-b">
+            <b>HTML: البنية — إيه اللي موجود في الصفحة؟</b>
+            <p>عنوان الصفحة، مربع بحث، عدّاد للنتائج، وقائمة غير مرتّبة (<span class="mono">&lt;ul&gt;</span>) كل كتاب فيها عنصر <span class="mono">&lt;li&gt;</span>. لاحظ: مفيش أي لون ولا مقاس هنا — بنية فقط.</p>
+          </div>
+        </div>
+        <div class="tl-it">
+          <span class="tl-n">2</span>
+          <div class="tl-b">
+            <b>CSS: المظهر — إزاي تبان؟</b>
+            <p>مسافات وحواف مدوّرة لكل كتاب، خلفية فاتحة، عدّاد بلون مميّز، ومربع بحث واضح. نفس الهيكل بالظبط، بس بقى مقروء ومريح.</p>
+          </div>
+        </div>
+        <div class="tl-it">
+          <span class="tl-n">3</span>
+          <div class="tl-b">
+            <b>JavaScript: السلوك — إيه اللي بيحصل؟</b>
+            <p>كل ما المستخدم يكتب حرف، السكربت بيقرأ النص، يخبّي الكتب اللي مش مطابقة، ويحدّث العدّاد. الصفحة <b>مش بتتعاد تحميل</b> — جزء من الشاشة بس هو اللي بيتحدّث.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab" id="lab">
+        <div class="sim-h">
+          <div class="sim-t"><span class="b" style="background:var(--mat)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg></span> مختبر الطبقات: شوف الكود، وجرّب الصفحة</div>
+          <div class="sim-acts">
+            <button class="btn btn-sm btn-paper" id="labCss">اقفل CSS</button>
+            <button class="btn btn-sm btn-paper" id="labJs">اقفل JavaScript</button>
+          </div>
+        </div>
+
+        <div class="lab-tabs" id="labTabs" role="tablist">
+          <button class="on" data-l="html" role="tab">HTML — البنية</button>
+          <button data-l="css" role="tab">CSS — المظهر</button>
+          <button data-l="js" role="tab">JavaScript — السلوك</button>
+        </div>
+
+        <div class="lab-body">
+          <div class="lab-code" id="labCode">
+            <div class="lay on" data-l="html"><span class="ln"><span class="cm">&lt;!-- 1) البنية --&gt;</span></span><span class="ln"><span class="ky">&lt;h2&gt;</span>مكتبة النادي<span class="ky">&lt;/h2&gt;</span></span><span class="ln"> </span><span class="ln"><span class="ky">&lt;input</span> id=<span class="st">"search"</span> placeholder=<span class="st">"ابحث عن كتاب…"</span><span class="ky">&gt;</span></span><span class="ln"><span class="ky">&lt;span</span> id=<span class="st">"count"</span><span class="ky">&gt;</span>6 كتب<span class="ky">&lt;/span&gt;</span></span><span class="ln"> </span><span class="ln"><span class="ky">&lt;ul</span> id=<span class="st">"books"</span><span class="ky">&gt;</span></span><span class="ln">  <span class="ky">&lt;li&gt;</span>مقدمة في HTML — أحمد<span class="ky">&lt;/li&gt;</span></span><span class="ln">  <span class="ky">&lt;li&gt;</span>أساسيات CSS — منى<span class="ky">&lt;/li&gt;</span></span><span class="ln">  <span class="ky">&lt;li&gt;</span>JavaScript للمبتدئين — كريم<span class="ky">&lt;/li&gt;</span></span><span class="ln">  <span class="cm">&lt;!-- … 3 كتب كمان --&gt;</span></span><span class="ln"><span class="ky">&lt;/ul&gt;</span></span></div>
+            <div class="lay" data-l="css"><span class="ln"><span class="cm">/* 2) المظهر — مفيش أي محتوى هنا */</span></span><span class="ln"><span class="fn">#books li</span> {</span><span class="ln">  background: <span class="st">#F3F1FA</span>;</span><span class="ln">  padding: <span class="nu">8px 12px</span>;</span><span class="ln">  border-radius: <span class="nu">10px</span>;</span><span class="ln">}</span><span class="ln"><span class="fn">#books li + li</span> { margin-top: <span class="nu">6px</span>; }</span><span class="ln"> </span><span class="ln"><span class="fn">#count</span> {</span><span class="ln">  background: <span class="st">#FFC72C</span>;</span><span class="ln">  border-radius: <span class="nu">8px</span>;</span><span class="ln">  padding: <span class="nu">2px 8px</span>;</span><span class="ln">}</span><span class="ln"> </span><span class="ln"><span class="cm">/* الخط والمقاسات بتتغيّر هنا لوحدها */</span></span><span class="ln"><span class="fn">body</span> { font-family: <span class="st">"Readex Pro"</span>, sans-serif; }</span></div>
+            <div class="lay" data-l="js"><span class="ln"><span class="cm">// 3) السلوك — بيشتغل مع كل حرف</span></span><span class="ln"><span class="ky">const</span> input = document.<span class="fn">getElementById</span>(<span class="st">'search'</span>);</span><span class="ln"><span class="ky">const</span> items = document.<span class="fn">querySelectorAll</span>(<span class="st">'#books li'</span>);</span><span class="ln"> </span><span class="ln">input.<span class="fn">addEventListener</span>(<span class="st">'input'</span>, () =&gt; {</span><span class="ln">  <span class="ky">let</span> shown = <span class="nu">0</span>;</span><span class="ln">  items.<span class="fn">forEach</span>(li =&gt; {</span><span class="ln">    <span class="ky">const</span> ok = li.textContent.<span class="fn">includes</span>(input.value.<span class="fn">trim</span>());</span><span class="ln">    li.style.display = ok ? <span class="st">''</span> : <span class="st">'none'</span>;</span><span class="ln">    <span class="ky">if</span> (ok) shown++;</span><span class="ln">  });</span><span class="ln">  document.<span class="fn">getElementById</span>(<span class="st">'count'</span>).textContent = shown + <span class="st">' كتب'</span>;</span><span class="ln">});</span></div>
+          </div>
+
+          <div class="lab-pv">
+            <div class="lib" id="lib">
+              <div class="lib-h"><b>مكتبة النادي</b> <span class="lib-count" id="libCount">6</span></div>
+              <div class="lib-search">
+                <input id="libSearch" type="search" placeholder="اكتب اسم كتاب أو مؤلف…" aria-label="ابحث في الكتب">
+              </div>
+              <ul class="lib-list" id="libList">
+                <li data-k="مقدمة في html أحمد سمير"><b>مقدمة في HTML</b> <i>أحمد سمير</i></li>
+                <li data-k="أساسيات css منى فؤاد"><b>أساسيات CSS</b> <i>منى فؤاد</i></li>
+                <li data-k="javascript للمبتدئين كريم عادل"><b>JavaScript للمبتدئين</b> <i>كريم عادل</i></li>
+                <li data-k="html الدلالية سارة منير"><b>HTML الدلالية</b> <i>سارة منير</i></li>
+                <li data-k="التصميم المتجاوب يوسف حسن"><b>التصميم المتجاوب</b> <i>يوسف حسن</i></li>
+                <li data-k="مقدمة في react ليلى رمزي"><b>مقدمة في React</b> <i>ليلى رمزي</i></li>
+              </ul>
+              <div class="lib-empty" id="libEmpty">مفيش نتائج مطابقة — جرّب كلمة تانية.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-note" id="labNote"><b>جرّب:</b> اكتب «HTML» في مربع البحث وشوف القائمة بتتصفّى والعدّاد بيقل. بعد كده اقفل <b>JavaScript</b> وحاول تكتب — مش هيحصل حاجة. واقفل <b>CSS</b> وشوف الشكل بيرجع لإيه.</div>
+      </div>
+
+      <h3 class="h3"><span class="k">2</span> إزاي تكتب الإجابة في الامتحان؟</h3>
+      <div class="grid g2">
+        <div class="card">
+          <h4 class="h4" style="margin-top:0">البنية (HTML)</h4>
+          <p class="p" style="margin-bottom:0;font-size:14px">عنوان، مربع إدخال للبحث، عنصر لعرض العدد، وقائمة <span class="mono">&lt;ul&gt;</span> فيها <span class="mono">&lt;li&gt;</span> لكل كتاب. ممكن كمان <span class="mono">&lt;main&gt;</span> و<span class="mono">&lt;header&gt;</span> عشان الهيكل يبقى دلالي.</p>
+        </div>
+        <div class="card">
+          <h4 class="h4" style="margin-top:0">المظهر (CSS)</h4>
+          <p class="p" style="margin-bottom:0;font-size:14px">تنسيق القائمة والمسافات والحواف والألوان وحجم الخط. وبتخلي الصفحة <b>متجاوبة</b> لو ضبطنا التخطيط على أحجام الشاشات.</p>
+        </div>
+        <div class="card">
+          <h4 class="h4" style="margin-top:0">السلوك (JavaScript)</h4>
+          <p class="p" style="margin-bottom:0;font-size:14px">الاستماع لحدث الكتابة، مقارنة النص بكل كتاب، إخفاء غير المطابق، وتحديث العدّاد — <b>بدون إعادة تحميل الصفحة</b>.</p>
+        </div>
+        <div class="card" style="background:var(--tint-static);border-color:#F2D27A">
+          <h4 class="h4" style="margin-top:0">الجملة اللي تكسب بيها الدرجة</h4>
+          <p class="p" style="margin-bottom:0;font-size:14px">«كل تقنية ليها دور مستقل: HTML للبنية، CSS للمظهر، JavaScript للسلوك — والثلاثة بيتكاملوا في نفس الصفحة.»</p>
+        </div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">💡</span> فكّر واستنتج</div>
+        <p>لو خبّينا الكتب بـ CSS بدل JavaScript (مثلاً صنف بيخفي عنصر)، هل الفلترة هتشتغل؟ وإيه المشكلة؟</p>
+        <details><summary>اعرض الإجابة</summary>
+          <div class="ans">مش هتشتغل أصلاً — لأن CSS <b>مش بيعرف يقرأ</b> اللي المستخدم بيكتبه في مربع البحث. CSS بيوصف شكل عناصر معروفة مقدّمًا، لكنه مالوش قدرة على <b>قرار</b> مبني على نص متغيّر. اللي بيقرأ النص ويقارن ويقرّر هو JavaScript. وحتى لو استخدمنا حيلة زي <span class="mono">:has()</span>، هتفضل محدودة جدًا ومش هتقدر تحدّث العدّاد. القاعدة: <b>CSS بيوصف، JavaScript بيقرّر</b>.</div>
+        </details>
+      </div>
+
+      <div class="sum">
+        <div class="sum-h">⭐ ملخص القسم</div>
+        <ul>
+          <li>نفس الصفحة، تلات طبقات: <b>بنية</b> ← <b>مظهر</b> ← <b>سلوك</b>.</li>
+          <li>البحث الفوري بيحتاج <b>JavaScript</b>: يقرأ النص، يخبّي غير المطابق، يحدّث العدّاد.</li>
+          <li>من غير CSS الصفحة شغّالة لكن شكلها وحش؛ من غير JS الشكل حلو لكن الوظيفة مش موجودة.</li>
+          <li>الإجابة المثالية بتفصل الطبقات وتوضّح <b>تعاونها</b>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="05-frameworks.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">المكتبات وأطر العمل</span>
+      </a>
+      <a class="nx" href="07-exercises.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">تمارين</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-three-roles.html">الأدوار الثلاثة</a></li>
+      <li><a href="02-semantic-html.html">HTML الدلالية</a></li>
+      <li><a href="03-accessibility-seo.html">إمكانية الوصول و SEO</a></li>
+      <li><a href="04-responsive.html">التصميم المتجاوب</a></li>
+      <li><a href="05-frameworks.html">المكتبات وأطر العمل</a></li>
+      <li><a href="06-full-example.html" class="on">مثال متكامل</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-3</b> · أساسيات تقنية الواجهة الأمامية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/lesson33.js"></script>
+</body>
+</html>
