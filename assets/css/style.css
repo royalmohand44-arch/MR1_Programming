@@ -842,4 +842,60 @@ main > .sec:first-of-type{margin-top:20px}
 .mr1-trial-pill.urgent{background:#FEE2E2;border-color:#EF4444;color:#991B1B;animation:mr1Pulse 1s infinite alternate}
 @keyframes mr1Pulse{from{transform:scale(1)}to{transform:scale(1.04)}}
 
+/* أيقونة حسابي السفلية الثابتة */
+.mr1-bottom-acc{
+  position:fixed;inset-inline-start:18px;bottom:18px;z-index:60;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:9px 15px 9px 12px;border-radius:999px;
+  background:#fff;color:var(--ink);text-decoration:none;
+  border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink);
+  font:700 13.5px/1.1 var(--font);
+  transition:transform .14s ease,box-shadow .14s ease,background .15s ease
+}
+.mr1-bottom-acc:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink);background:var(--sun)}
+.mr1-bottom-acc:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.mr1-bottom-acc .ba-ico{
+  width:28px;height:28px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);
+  display:grid;place-items:center;flex:none
+}
+.mr1-bottom-acc.logged .ba-ico{background:#ECFDF5;color:#065F46}
+.mr1-bottom-acc .ba-txt{display:flex;flex-direction:column;gap:2px}
+.mr1-bottom-acc .ba-title{font-size:13px;font-weight:700;color:var(--ink)}
+.mr1-bottom-acc .ba-meta{font-size:11px;font-weight:700;color:var(--ink-2)}
+.mr1-bottom-acc.trial .ba-meta{color:#92400E;font-family:var(--mono)}
+.mr1-bottom-acc.urgent .ba-meta{color:#991B1B}
+.mr1-bottom-acc.paid .ba-meta{color:#065F46}
+@media(max-width:600px){
+  .mr1-bottom-acc{inset-inline-start:12px;bottom:12px;padding:7px 12px 7px 9px;gap:7px}
+  .mr1-bottom-acc .ba-ico{width:25px;height:25px}
+  .mr1-bottom-acc .ba-title{font-size:12px}
+  .mr1-bottom-acc .ba-meta{font-size:10px}
+}
+@media print{.mr1-bottom-acc{display:none !important}}
+
+/* بطاقة تفاصيل الاشتراك والوقت المتبقي في account.html */
+.mr1-sub-banner{
+  background:linear-gradient(135deg,#FFFDF4,#FEF3C7);
+  border:2.5px solid var(--ink);border-radius:22px;padding:18px 20px;
+  box-shadow:0 5px 0 var(--ink);margin-bottom:20px;
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center
+}
+.mr1-sub-banner.paid{background:linear-gradient(135deg,#ECFDF5,#D1FAE5)}
+.mr1-sub-banner.admin{background:linear-gradient(135deg,#EFF6FF,#DBEAFE)}
+@media(max-width:700px){.mr1-sub-banner{grid-template-columns:1fr}}
+.mr1-sub-timer{
+  background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 18px;text-align:center;min-width:170px
+}
+.mr1-sub-timer small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-bottom:4px}
+.mr1-sub-timer b{font:700 1.65rem/1.1 var(--mono);color:var(--ink);display:block}
+.mr1-sub-timer.urgent b{color:#B91C1C}
+.mr1-sub-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mr1-sub-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:#fff;border:1.5px solid var(--line);font-size:12px;font-weight:700;color:var(--ink)
+}
+.mr1-sub-pill.ok{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.mr1-sub-pill.lock{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+
+
 

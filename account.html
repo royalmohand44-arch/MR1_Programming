@@ -139,6 +139,22 @@
 
   <!-- حالة تسجيل الدخول -->
   <div id="studentBoard" style="display:none">
+    <div class="mr1-sub-banner" id="stSubBanner">
+      <div>
+        <small style="font-size:12px;font-weight:700;color:var(--ink-3);display:block;margin-bottom:3px">حالة الاشتراك الحالية — البرمجة والذكاء الاصطناعي (تانية بكالوريا)</small>
+        <h2 id="stBannerPlan" style="font-size:1.4rem;margin:0;color:var(--ink)">—</h2>
+        <div class="mr1-sub-pills">
+          <span class="mr1-sub-pill" id="stBannerCode">الكود: —</span>
+          <span class="mr1-sub-pill" id="stBannerPdf">ملفات PDF: —</span>
+          <span class="mr1-sub-pill" id="stBannerGroup">الصف: —</span>
+        </div>
+      </div>
+      <div class="mr1-sub-timer" id="stBannerTimerBox">
+        <small id="stBannerTimerLbl">الوقت المتبقي</small>
+        <b id="stBannerTimer">—</b>
+      </div>
+    </div>
+
     <div class="kpi-grid">
       <div class="kpi accent">
         <small>الباقة والكود الحالي</small>
@@ -222,7 +238,7 @@
       <a href="lessons.html">خريطة المنهج</a>
       <a href="review.html">بنك الأسئلة</a>
       <a href="account.html">حسابي</a>
-      <a href="dashboard.html">لوحة المعلم</a>
+      <a href="dashboard.html">لوحة المشرف</a>
       <a href="about.html">عن الموقع</a>
     </div>
   </div>
@@ -239,6 +255,7 @@
   var $ = function(s){ return document.querySelector(s) };
   var Cloud = window.MR1Cloud;
   if(!Cloud) return;
+  var accTimer = null;
 
   function showMsg(el, type, txt){
     if(!el) return;
@@ -256,6 +273,40 @@
     setTimeout(function(){ btn.textContent = old; }, 1400);
   });
 
+  function updateBannerTimer(){
+    var s = Cloud.getSession();
+    if(!s || !s.user) return;
+    var prof = s.profile || {};
+    var isSup = prof.role === "teacher";
+    var timerBox = $("#stBannerTimerBox");
+    var timerEl = $("#stBannerTimer");
+    var timerLbl = $("#stBannerTimerLbl");
+    if(!timerEl || !timerBox) return;
+
+    if(isSup){
+      timerLbl.textContent = "الصلاحية";
+      timerEl.textContent = "المشرف";
+      timerBox.classList.remove("urgent");
+      return;
+    }
+
+    var expStr = prof.access_expires_at || (s.code_info && s.code_info.expires_at);
+    if(expStr){
+      var remSec = Math.max(0, Math.floor((new Date(expStr).getTime() - Date.now()) / 1000));
+      var mm = String(Math.floor(remSec / 60)).padStart(2, "0");
+      var ss = String(remSec % 60).padStart(2, "0");
+      timerLbl.textContent = "الوقت المتبقي من التجربة";
+      timerEl.textContent = remSec > 0 ? (mm + ":" + ss) : "منتهي";
+      timerBox.classList.toggle("urgent", remSec <= 180);
+      var remMin = Math.max(0, Math.ceil(remSec / 60));
+      $("#stCodeSub").textContent = "الكود: " + (prof.access_code || "تجربة") + " · متبقي " + remMin + " دقيقة";
+    } else {
+      timerLbl.textContent = "مدة الاشتراك";
+      timerEl.textContent = "مفتوح ✓";
+      timerBox.classList.remove("urgent");
+    }
+  }
+
   function renderBoard(){
     var s = Cloud.getSession();
     var logged = Boolean(s && s.user);
@@ -264,6 +315,7 @@
     $("#accHeroActs").style.display = logged ? "flex" : "none";
 
     if(!logged){
+      if(accTimer){ clearInterval(accTimer); accTimer = null; }
       $("#accTitle").textContent = "بوابة حساب الطالب";
       $("#accSub").textContent = "أدخل كود التفعيل الخاص بك لفتح المنصة وحفظ تقدّمك عبر جميع الدروس وبنك الأسئلة.";
       return;
@@ -273,22 +325,44 @@
     var meta = s.user.user_metadata || {};
     var name = prof.full_name || meta.full_name || "طالب MR1";
     var grp = prof.group_name || meta.group_name || "تانية بكالوريا";
-    var code = prof.access_code || prof.student_code || meta.student_code || "حساب بريد";
+    var isSup = prof.role === "teacher";
+    var code = isSup ? "صلاحية المشرف" : (prof.access_code || prof.student_code || meta.student_code || "حساب بريد");
     var plan = prof.plan_type || "none";
-    var isTeacher = prof.role === "teacher";
+    var planTxt = Cloud.PLAN_LABELS[plan] || (isSup ? "المشرف الرئيسي للمنصة" : "حساب قياسي");
+    var isTrial = Cloud.isTrialSession();
 
     $("#accTitle").textContent = "مرحبًا، " + name;
-    $("#accSub").textContent = "المجموعة: " + grp + " · الكود: " + code;
-    $("#goTeacherBtn").style.display = isTeacher ? "inline-flex" : "none";
-    $("#upgradeBox").style.display = isTeacher ? "none" : "block";
+    $("#accSub").textContent = "المجموعة: " + grp + (isSup ? " · المشرف الرئيسي" : (" · الكود: " + code));
+    $("#goTeacherBtn").style.display = isSup ? "inline-flex" : "none";
+    $("#upgradeBox").style.display = isSup ? "none" : "block";
 
-    $("#stPlanLbl").textContent = Cloud.PLAN_LABELS[plan] || (isTeacher ? "معلم / مشرف" : "حساب قياسي");
+    var banner = $("#stSubBanner");
+    banner.classList.remove("paid", "admin");
+    if(isSup) banner.classList.add("admin");
+    else if(!isTrial) banner.classList.add("paid");
+
+    $("#stBannerPlan").textContent = planTxt;
+    $("#stBannerCode").textContent = isSup ? "الحساب: المشرف الرئيسي" : ("الكود: " + code);
+    $("#stBannerGroup").textContent = "الصف: " + grp;
+    var pdfPill = $("#stBannerPdf");
+    if(isTrial){
+      pdfPill.className = "mr1-sub-pill lock";
+      pdfPill.textContent = "ملفات PDF: مغلقة في التجربة 🔒";
+    } else {
+      pdfPill.className = "mr1-sub-pill ok";
+      pdfPill.textContent = "ملفات PDF: مفتوحة للتحميل (9 ملفات) ✓";
+    }
+
+    $("#stPlanLbl").textContent = planTxt;
     if(prof.access_expires_at){
       var remMin = Math.max(0, Math.ceil((new Date(prof.access_expires_at).getTime() - Date.now()) / 60000));
       $("#stCodeSub").textContent = "الكود: " + code + " · متبقي " + remMin + " دقيقة";
     } else {
-      $("#stCodeSub").textContent = "الكود: " + code;
+      $("#stCodeSub").textContent = isSup ? "كافة الصلاحيات مفعّلة" : ("الكود: " + code);
     }
+
+    updateBannerTimer();
+    if(!accTimer) accTimer = setInterval(updateBannerTimer, 1000);
 
     $("#edName").value = name;
     $("#edGroup").value = grp;
