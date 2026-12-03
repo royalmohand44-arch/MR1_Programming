@@ -1,0 +1,198 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { JSDOM } = require('/tmp/node_test/node_modules/jsdom');
+
+const ROOT = process.cwd();
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.pdf': 'application/pdf',
+  '.webmanifest': 'application/manifest+json',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain'
+};
+
+function startStaticServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+      let rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
+      let full = path.resolve(ROOT, rel);
+      if (!full.startsWith(ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+        res.statusCode = 404;
+        res.end('Not found');
+        return;
+      }
+      const ext = path.extname(full);
+      res.setHeader('Content-Type', MIME[ext] || 'application/octet-stream');
+      fs.createReadStream(full).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const addr = server.address();
+      resolve({ server, baseUrl: `http://127.0.0.1:${addr.port}` });
+    });
+  });
+}
+
+function collectHtmlPages() {
+  const pages = ['index.html', 'lessons.html', 'review.html', 'about.html'];
+  for (const dir of ['lesson-3-1', 'lesson-3-2', 'lesson-3-3']) {
+    const entries = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).sort();
+    for (const f of entries) pages.push(`${dir}/${f}`);
+  }
+  return pages;
+}
+
+async function runPageDomTests(baseUrl, pageRel) {
+  const res = await fetch(`${baseUrl}/${pageRel}`);
+  assert.equal(res.status, 200, `Expected 200 for ${pageRel}, got ${res.status}`);
+  const html = await res.text();
+
+  const errors = [];
+  const dom = new JSDOM(html, {
+    url: `${baseUrl}/${pageRel}`,
+    runScripts: 'dangerously',
+    resources: 'usable',
+    pretendToBeVisual: true,
+    beforeParse(window) {
+      window.scrollTo = () => {};
+      window.print = () => {};
+      if (!window.Element.prototype.scrollIntoView) {
+        window.Element.prototype.scrollIntoView = () => {};
+      }
+      window.addEventListener('error', (e) => {
+        errors.push(`window.error on ${pageRel}: ${e.message}`);
+      });
+    }
+  });
+
+  // Manually execute local <script src="..."> sequentially so all scripts run deterministically
+  const doc = dom.window.document;
+  const scripts = [...doc.querySelectorAll('script[src]')];
+  for (const sc of scripts) {
+    const src = sc.getAttribute('src');
+    const scriptUrl = new URL(src, `${baseUrl}/${pageRel}`).href;
+    const sRes = await fetch(scriptUrl);
+    assert.equal(sRes.status, 200, `Script ${scriptUrl} failed on ${pageRel}`);
+    const code = await sRes.text();
+    try {
+      dom.window.eval(code);
+    } catch (err) {
+      errors.push(`eval error in ${src} on ${pageRel}: ${err.stack || err.message}`);
+    }
+  }
+
+  // Verify local CSS, images, and PDF links return 200 OK
+  for (const el of doc.querySelectorAll('link[rel="stylesheet"][href], img[src], a[download][href]')) {
+    const attr = el.hasAttribute('href') ? 'href' : 'src';
+    const val = el.getAttribute(attr);
+    if (!val || val.startsWith('http')) continue;
+    const assetUrl = new URL(val, `${baseUrl}/${pageRel}`).href;
+    const aRes = await fetch(assetUrl);
+    assert.equal(aRes.status, 200, `Asset ${assetUrl} failed on ${pageRel}`);
+  }
+
+  // Verify nav ordering 3-1 -> 3-2 -> 3-3 -> بنك الأسئلة
+  const navTexts = [...doc.querySelectorAll('#nav a')].map((a) => a.textContent.trim());
+  const i31 = navTexts.indexOf('الدرس 3-1');
+  const i32 = navTexts.indexOf('الدرس 3-2');
+  const i33 = navTexts.indexOf('الدرس 3-3');
+  const irev = navTexts.indexOf('بنك الأسئلة');
+  assert(i31 !== -1 && i32 !== -1 && i33 !== -1 && irev !== -1, `Missing nav item on ${pageRel}: ${navTexts.join(', ')}`);
+  assert(i31 < i32 && i32 < i33 && i33 < irev, `Wrong nav order on ${pageRel}: ${navTexts.join(' -> ')}`);
+
+  // Page-specific interactive tests
+  if (pageRel === 'lesson-3-1/01-web-app.html') {
+    doc.querySelector('.app-tab[data-app="shop"]').click();
+    assert(doc.querySelector('#appPanel').textContent.includes('متجر'), '3-1 app explorer failed');
+  }
+  if (pageRel === 'lesson-3-1/02-three-layers.html') {
+    doc.querySelector('.arch-node[data-n="be"]').click();
+    assert(doc.querySelector('#archOut').textContent.includes('الخادم'), '3-1 arch inspector failed');
+  }
+  if (pageRel === 'lesson-3-1/03-request-flow.html') {
+    doc.querySelector('#flowNext').click();
+    assert(doc.querySelector('#flowNote').textContent.includes('خطوة 1 من 6'), '3-1 flow sim step 1 failed');
+    doc.querySelector('[data-fsc="post"]').click();
+    assert(doc.querySelector('#flowNote').textContent.includes('الصورة'), '3-1 flow sim post scenario failed');
+  }
+  if (pageRel === 'lesson-3-1/05-engineer-design.html') {
+    doc.querySelector('.fault-b[data-f="db"]').click();
+    assert(doc.querySelector('#faultOut').textContent.includes('قاعدة البيانات'), '3-1 fault lab failed');
+  }
+  if (pageRel === 'lesson-3-1/07-exercises.html') {
+    const inputs = [...doc.querySelectorAll('.fill input')];
+    inputs[0].value = 'الواجهة الأمامية';
+    inputs[1].value = 'الواجهة الخلفية';
+    inputs[2].value = 'قاعدة البيانات';
+    doc.querySelector('#fillCheck31').click();
+    assert(doc.querySelector('#fillFb31').textContent.includes('3 / 3'), '3-1 fillCheck31 failed');
+  }
+  if (pageRel === 'review.html') {
+    assert.equal(doc.querySelectorAll('#mcqList .qb-card').length, 50, 'Expected 50 MCQs rendered');
+    assert.equal(doc.querySelectorAll('#essayList .qb-card').length, 20, 'Expected 20 Essays rendered');
+    // Filter by lesson 3-1
+    doc.querySelector('[data-mf-lesson="3-1"]').click();
+    assert.equal(doc.querySelectorAll('#mcqList .qb-card').length, 16, 'Expected 16 MCQs for 3-1');
+    // Reset filter to all
+    doc.querySelector('[data-mf-lesson="all"]').click();
+    assert.equal(doc.querySelectorAll('#mcqList .qb-card').length, 50, 'Expected 50 MCQs after reset');
+    // Answer MCQ #1 with correct option (index 1)
+    doc.querySelector('#mcq-1 .opt[data-idx="1"]').click();
+    assert.equal(doc.querySelector('#stSolved').textContent, '1 / 50');
+    assert.equal(doc.querySelector('#stPct').textContent, '100%');
+    // Answer MCQ #2 with wrong option (index 0, correct is 1)
+    doc.querySelector('#mcq-2 .opt[data-idx="0"]').click();
+    assert.equal(doc.querySelector('#stSolved').textContent, '2 / 50');
+    assert.equal(doc.querySelector('#stPct').textContent, '50%');
+    assert(doc.querySelector('#weakBox').textContent.includes('3-1'), 'Weak box should recommend 3-1');
+  }
+
+  dom.window.close();
+  assert.equal(errors.length, 0, `JS errors on ${pageRel}:\n${errors.join('\n')}`);
+}
+
+function auditResponsiveCss() {
+  const cssFiles = ['assets/css/style.css', 'assets/css/lesson31.css', 'assets/css/lesson33.css', 'assets/css/review.css'];
+  for (const rel of cssFiles) {
+    const css = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    // Check balanced braces
+    const opens = (css.match(/\{/g) || []).length;
+    const closes = (css.match(/\}/g) || []).length;
+    assert.equal(opens, closes, `Unbalanced CSS braces in ${rel}: ${opens} vs ${closes}`);
+  }
+  const styleCss = fs.readFileSync(path.join(ROOT, 'assets/css/style.css'), 'utf8');
+  assert(styleCss.includes('overflow-x:hidden'), 'style.css must guard body overflow-x');
+  assert(styleCss.includes('@media(max-width:640px)'), 'style.css must define 640px mobile breakpoint');
+  assert(styleCss.includes('min(100%,'), 'style.css grids must use min(100%, ...) to prevent mobile overflow');
+}
+
+async function main() {
+  auditResponsiveCss();
+  const { server, baseUrl } = await startStaticServer();
+  try {
+    const pages = collectHtmlPages();
+    assert.equal(pages.length, 31, `Expected 31 HTML pages, got ${pages.length}`);
+    for (const p of pages) {
+      await runPageDomTests(baseUrl, p);
+    }
+    console.log(`PASS: Verified ${pages.length} HTML pages, all assets, interactive tools, question bank (70 Qs), and responsive CSS rules.`);
+  } finally {
+    server.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
