@@ -485,6 +485,183 @@
     }
   }
 
+  /* ---------- بوابة الدخول الإجبارية عند أول زيارة ---------- */
+  function initEntryAuthGate() {
+    if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    var page = document.body ? document.body.getAttribute("data-page") : "";
+    if (page === "account" || page === "dashboard") return;
+    var s = getSession();
+    if (s && s.access_token && s.user) return;
+    if (document.getElementById("mr1AuthGate")) return;
+
+    var base = getBasePrefix();
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    var gate = document.createElement("div");
+    gate.className = "mr1-gate";
+    gate.id = "mr1AuthGate";
+    gate.setAttribute("role", "dialog");
+    gate.setAttribute("aria-modal", "true");
+    gate.setAttribute("aria-label", "تسجيل الدخول أو إنشاء حساب");
+    gate.innerHTML =
+      '<div class="mr1-gate-card">' +
+        '<div class="mr1-gate-head">' +
+          '<span class="mr1-gate-logo"><img src="' + base + 'assets/img/mr1-logo.png" alt="MR1"></span>' +
+          '<div>' +
+            '<h2>مرحبًا بك في دروس تطبيقات الويب</h2>' +
+            '<p>سجّل دخولك أو أنشئ حسابك لمتابعة الدروس وحفظ تقدّمك السحابي</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mr1-gate-tabs">' +
+          '<button class="mr1-gtab on" type="button" data-gtab="login">تسجيل الدخول</button>' +
+          '<button class="mr1-gtab" type="button" data-gtab="signup">إنشاء حساب</button>' +
+          '<button class="mr1-gtab teacher" type="button" data-gtab="teacher">معلم / مشرف</button>' +
+        '</div>' +
+        '<div class="mr1-gmsg" id="gMsg"></div>' +
+
+        '<form id="gLoginForm">' +
+          '<div class="mr1-gf"><label for="gLogEmail">البريد الإلكتروني</label><input id="gLogEmail" type="email" required placeholder="name@example.com"></div>' +
+          '<div class="mr1-gf"><label for="gLogPass">كلمة المرور</label><input id="gLogPass" type="password" required minlength="6" placeholder="••••••••"></div>' +
+          '<button class="btn btn-sun" type="submit" style="width:100%">دخول إلى المنصة</button>' +
+        '</form>' +
+
+        '<form id="gSignupForm" style="display:none">' +
+          '<div class="mr1-gf"><label for="gRegName">الاسم الكامل</label><input id="gRegName" type="text" required placeholder="مثال: أحمد محمد علي"></div>' +
+          '<div class="mr1-gf2">' +
+            '<div class="mr1-gf"><label for="gRegGroup">الصف / المجموعة</label><input id="gRegGroup" type="text" required value="الصف الأول" placeholder="فصل 1/أ"></div>' +
+            '<div class="mr1-gf"><label for="gRegCode">كود الطالب (اختياري)</label><input id="gRegCode" type="text" placeholder="مثال: ST-104"></div>' +
+          '</div>' +
+          '<div class="mr1-gf"><label for="gRegEmail">البريد الإلكتروني</label><input id="gRegEmail" type="email" required placeholder="student@example.com"></div>' +
+          '<div class="mr1-gf"><label for="gRegPass">كلمة المرور (6 أحرف فأكثر)</label><input id="gRegPass" type="password" required minlength="6" placeholder="••••••••"></div>' +
+          '<button class="btn btn-sun" type="submit" style="width:100%">إنشاء الحساب والدخول</button>' +
+        '</form>' +
+
+        '<form id="gTeacherForm" style="display:none">' +
+          '<div class="mr1-gf2">' +
+            '<div class="mr1-gf"><label for="gTMode">نوع العملية</label><select id="gTMode"><option value="login">لدي حساب حالي</option><option value="signup">إنشاء حساب معلم جديد</option></select></div>' +
+            '<div class="mr1-gf" id="gTNameWrap" style="display:none"><label for="gTName">اسم المعلم / المشرف</label><input id="gTName" type="text" placeholder="أ. مهند"></div>' +
+          '</div>' +
+          '<div class="mr1-gf"><label for="gTEmail">البريد الإلكتروني للمعلم / المشرف</label><input id="gTEmail" type="email" required placeholder="royalmohand44@gmail.com"></div>' +
+          '<div class="mr1-gf"><label for="gTPass">كلمة المرور</label><input id="gTPass" type="password" required minlength="6" placeholder="••••••••"></div>' +
+          '<div class="mr1-gf"><label for="gTCode">كود تفعيل المعلم (اختياري لبريد المالك)</label><input id="gTCode" type="password" placeholder="يُترك فارغًا لبريد المالك أو أدخل الكود"></div>' +
+          '<button class="btn btn-sun" type="submit" style="width:100%">دخول كمعلم / مشرف</button>' +
+          '<div class="mr1-gate-note">حساب مطوّر المنصة الرسمي (<b>royalmohand44@gmail.com</b>) يحصل على صلاحية المعلم والمشرف تلقائيًا فور تسجيل الدخول أو إنشاء الحساب.</div>' +
+        '</form>' +
+
+        '<div id="gTeacherSuccess" style="display:none;text-align:center;padding:8px 0">' +
+          '<p style="font-size:15px;font-weight:700;color:var(--ink);margin-bottom:14px">تم تفعيل صلاحية المعلم والمشرف بنجاح!</p>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+            '<a class="btn btn-sun" href="' + base + 'dashboard.html" style="flex:1">فتح لوحة متابعة المعلم</a>' +
+            '<button class="btn btn-paper" type="button" id="gContinueSite" style="flex:1">تصفح الموقع كمعلم</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(gate);
+
+    var gMsg = gate.querySelector("#gMsg");
+    function showGMsg(type, txt) {
+      gMsg.className = "mr1-gmsg show " + type;
+      gMsg.textContent = txt;
+    }
+    function closeGate() {
+      document.body.style.overflow = prevOverflow;
+      gate.remove();
+    }
+
+    var tabs = gate.querySelectorAll("[data-gtab]");
+    var forms = {
+      login: gate.querySelector("#gLoginForm"),
+      signup: gate.querySelector("#gSignupForm"),
+      teacher: gate.querySelector("#gTeacherForm")
+    };
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var target = t.getAttribute("data-gtab");
+        tabs.forEach(function (x) { x.classList.toggle("on", x === t); });
+        Object.keys(forms).forEach(function (k) { forms[k].style.display = k === target ? "block" : "none"; });
+        gMsg.className = "mr1-gmsg";
+      });
+    });
+
+    var tMode = gate.querySelector("#gTMode");
+    var tNameWrap = gate.querySelector("#gTNameWrap");
+    tMode.addEventListener("change", function () {
+      tNameWrap.style.display = tMode.value === "signup" ? "flex" : "none";
+    });
+
+    forms.login.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        showGMsg("info", "جارٍ التحقق وتسجيل الدخول…");
+        var sess = await signIn({
+          email: gate.querySelector("#gLogEmail").value,
+          password: gate.querySelector("#gLogPass").value
+        });
+        if (sess && sess.profile && sess.profile.role === "teacher") {
+          forms.login.style.display = "none";
+          gate.querySelector(".mr1-gate-tabs").style.display = "none";
+          gMsg.className = "mr1-gmsg";
+          gate.querySelector("#gTeacherSuccess").style.display = "block";
+        } else {
+          closeGate();
+        }
+      } catch (err) {
+        showGMsg("err", err.message || "بيانات الدخول غير صحيحة");
+      }
+    });
+
+    forms.signup.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        showGMsg("info", "جارٍ إنشاء الحساب السحابي…");
+        await signUp({
+          fullName: gate.querySelector("#gRegName").value,
+          groupName: gate.querySelector("#gRegGroup").value,
+          studentCode: gate.querySelector("#gRegCode").value,
+          email: gate.querySelector("#gRegEmail").value,
+          password: gate.querySelector("#gRegPass").value
+        });
+        closeGate();
+      } catch (err) {
+        showGMsg("err", err.message || "تعذر إنشاء الحساب، تأكد من البريد الإلكتروني وكلمة المرور");
+      }
+    });
+
+    forms.teacher.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      try {
+        showGMsg("info", "جارٍ التحقق وتفعيل صلاحية المعلم / المشرف…");
+        var email = gate.querySelector("#gTEmail").value;
+        var pass = gate.querySelector("#gTPass").value;
+        var mode = tMode.value;
+        if (mode === "signup") {
+          await signUp({
+            fullName: gate.querySelector("#gTName").value || "أ. مهند (المشرف)",
+            groupName: "هيئة التدريس",
+            email: email,
+            password: pass
+          });
+        } else {
+          await signIn({ email: email, password: pass });
+        }
+        var res = await claimTeacher(gate.querySelector("#gTCode").value || "");
+        if (res && res.ok) {
+          forms.teacher.style.display = "none";
+          gate.querySelector(".mr1-gate-tabs").style.display = "none";
+          gMsg.className = "mr1-gmsg";
+          gate.querySelector("#gTeacherSuccess").style.display = "block";
+        }
+      } catch (err) {
+        showGMsg("err", err.message || "تعذر تفعيل صلاحية المعلم — تأكد من البريد أو كود المعلم");
+      }
+    });
+
+    gate.querySelector("#gContinueSite").addEventListener("click", closeGate);
+  }
+
   window.MR1Cloud = {
     LESSONS_META: LESSONS_META,
     getSession: getSession,
@@ -506,6 +683,7 @@
 
   updateAccountNavUI();
   setupLessonAutoTracking();
+  initEntryAuthGate();
 
   // Pull fresh cloud state silently on page load when logged in
   if (getSession() && getSession().access_token && /^https?:$/.test(location.protocol)) {
