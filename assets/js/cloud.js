@@ -608,13 +608,19 @@
     var btn = document.getElementById("navAccBtn");
     if (!btn) return;
     var s = getSession();
+    var isSupervisor = Boolean(s && s.profile && s.profile.role === "teacher");
+    if (isSupervisor) {
+      // إخفاء أيقونة حساب المشرف من البار العلوي تمامًا (تظهر في بطاقتها المميزة بالأسفل)
+      btn.style.display = "none";
+      return;
+    }
+    btn.style.display = "";
     if (s && s.user) {
       var name = (s.profile && s.profile.full_name) || (s.user.user_metadata && s.user.user_metadata.full_name) || "حسابي";
       var first = String(name).trim().split(/\s+/)[0] || "حسابي";
-      var isSupervisor = s.profile && s.profile.role === "teacher";
       btn.classList.add("logged");
-      btn.innerHTML = '<span class="acc-dot"></span><span>' + first.replace(/</g, "&lt;") + (isSupervisor ? " (المشرف)" : "") + "</span>";
-      btn.setAttribute("href", getBasePrefix() + (isSupervisor ? "dashboard.html" : "account.html"));
+      btn.innerHTML = '<span class="acc-dot"></span><span>' + first.replace(/</g, "&lt;") + "</span>";
+      btn.setAttribute("href", getBasePrefix() + "account.html");
     } else {
       btn.classList.remove("logged");
       btn.textContent = "حسابي";
@@ -622,17 +628,64 @@
     }
   }
 
-  /* ---------- أيقونة "حسابي" السفلية الثابتة ---------- */
+  /* ---------- أيقونة "حسابي" السفلية + بطاقة المشرف المميزة بعيدًا عن البار العلوي ---------- */
   function formatCountdown(remSec) {
     var mins = String(Math.floor(remSec / 60)).padStart(2, "0");
     var secs = String(remSec % 60).padStart(2, "0");
     return mins + ":" + secs;
   }
 
+  function renderAdminDock(s, base, page) {
+    var oldBtn = document.getElementById("mr1BottomAcc");
+    if (oldBtn) oldBtn.remove();
+
+    var dock = document.getElementById("mr1AdminDock");
+    if (!dock) {
+      dock = document.createElement("div");
+      dock.id = "mr1AdminDock";
+      dock.className = "mr1-admin-dock";
+      dock.setAttribute("aria-label", "حساب المشرف الرئيسي");
+      document.body.appendChild(dock);
+    }
+
+    var rawName = (s.profile && s.profile.full_name) || "المشرف الرئيسي";
+    var first = String(rawName).trim().split(/\s+/)[0] || "المشرف";
+    var safeName = first.replace(/</g, "&lt;");
+    var crownSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v2H3v-2zm0-2l2-9 4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>';
+
+    var primaryHref = page === "dashboard" ? (base + "index.html") : (base + "dashboard.html");
+    var primaryLabel = page === "dashboard" ? "تصفح المنهج" : "لوحة الأكواد";
+    var secHref = page === "account" ? (base + "dashboard.html") : (base + "account.html");
+    var secLabel = page === "account" ? "لوحة المشرف" : "حسابي";
+
+    dock.innerHTML =
+      '<div class="ad-crown">' + crownSvg + '</div>' +
+      '<div class="ad-info">' +
+        '<span class="ad-title">المشرف · ' + safeName + '</span>' +
+        '<span class="ad-sub"><span class="ad-dot"></span><span>الإدارة العليا والأكواد</span></span>' +
+      '</div>' +
+      '<div class="ad-acts">' +
+        '<a class="ad-btn gold" href="' + primaryHref + '">' + primaryLabel + '</a>' +
+        '<a class="ad-btn ghost" href="' + secHref + '">' + secLabel + '</a>' +
+      '</div>';
+  }
+
   function renderBottomAccountBtn() {
     if (typeof document === "undefined" || !document.body) return;
     if (typeof navigator !== "undefined" && /jsdom/i.test(navigator.userAgent || "")) return;
     var page = document.body.getAttribute("data-page") || "";
+    var base = getBasePrefix();
+    var s = getSession();
+    var isSup = Boolean(s && s.profile && s.profile.role === "teacher");
+
+    if (isSup) {
+      renderAdminDock(s, base, page);
+      return;
+    }
+
+    var oldAdmin = document.getElementById("mr1AdminDock");
+    if (oldAdmin) oldAdmin.remove();
+
     var existing = document.getElementById("mr1BottomAcc");
     if (page === "account") {
       if (existing) existing.remove();
@@ -648,13 +701,10 @@
       document.body.appendChild(btn);
     }
 
-    var base = getBasePrefix();
     btn.setAttribute("href", base + "account.html");
 
-    var s = getSession();
     var iconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';
     var expMs = getSessionExpiryMs();
-    var isSup = s && s.profile && s.profile.role === "teacher";
 
     btn.classList.remove("logged", "trial", "urgent", "paid");
     if (!s || !s.user) {
@@ -667,10 +717,7 @@
     var first = String(rawName).trim().split(/\s+/)[0] || "حسابي";
     var safeName = first.replace(/</g, "&lt;");
 
-    if (isSup) {
-      btn.classList.add("paid");
-      btn.innerHTML = '<span class="ba-ico">' + iconSvg + '</span><span class="ba-txt"><span class="ba-title">حسابي · ' + safeName + '</span><span class="ba-meta">المشرف الرئيسي ✓</span></span>';
-    } else if (expMs) {
+    if (expMs) {
       var remSec = Math.max(0, Math.floor((expMs - Date.now()) / 1000));
       btn.classList.add("trial");
       if (remSec <= 180) btn.classList.add("urgent");
