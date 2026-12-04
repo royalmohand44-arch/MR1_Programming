@@ -225,10 +225,11 @@ function auditResponsiveCss() {
     const opens = (css.match(/\{/g) || []).length;
     const closes = (css.match(/\}/g) || []).length;
     assert.equal(opens, closes, `Unbalanced CSS braces in ${rel}: ${opens} vs ${closes}`);
+    assert(!/@media\s*\(\s*max-width/i.test(css), `${rel} must use mobile-first min-width media queries (found max-width)`);
   }
   const styleCss = fs.readFileSync(path.join(ROOT, 'assets/css/style.css'), 'utf8');
   assert(styleCss.includes('overflow-x:hidden'), 'style.css must guard body overflow-x');
-  assert(styleCss.includes('@media(max-width:640px)'), 'style.css must define 640px mobile breakpoint');
+  assert(styleCss.includes('@media(min-width:640px)'), 'style.css must define mobile-first min-width:640px breakpoint');
   assert(styleCss.includes('min(100%,'), 'style.css grids must use min(100%, ...) to prevent mobile overflow');
 }
 

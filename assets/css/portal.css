@@ -1,19 +1,19 @@
 /* =====================================================================
    تنسيق بوابة الطالب ولوحة متابعة المعلم (account.html + dashboard.html)
    ===================================================================== */
-.portal-wrap{max-width:1180px;margin:0 auto;padding:18px 16px 72px}
+.portal-wrap{max-width:1180px;margin:0 auto;padding:14px 12px 84px}
 .portal-hero{
-  margin-top:14px;border-radius:28px;padding:28px 30px;
+  margin-top:12px;border-radius:22px;padding:20px 18px;
   background:linear-gradient(135deg,var(--ink) 0%,#3B2078 100%);
   color:#fff;position:relative;overflow:hidden;border:2.5px solid var(--ink);
   box-shadow:0 20px 44px -26px rgba(36,18,79,.75)
 }
 .portal-hero.teacher{background:linear-gradient(135deg,#0A2233 0%,#123D59 60%,#0F766E 100%)}
-.portal-hero h1{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:10px}
-.portal-hero p{color:#DCE6F4;font-size:15px;margin-top:8px;max-width:44em}
+.portal-hero h1{font-size:clamp(1.75rem,3.6vw,2.7rem);margin-top:10px}
+.portal-hero p{color:#DCE6F4;font-size:14.5px;margin-top:8px;max-width:44em}
 .portal-hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
-.auth-box{max-width:520px;margin:28px auto 0;background:#fff;border:2.5px solid var(--ink);border-radius:26px;padding:24px;box-shadow:0 6px 0 var(--ink)}
+.auth-box{max-width:520px;margin:22px auto 0;background:#fff;border:2.5px solid var(--ink);border-radius:22px;padding:18px;box-shadow:0 6px 0 var(--ink)}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg);padding:6px;border-radius:16px;margin-bottom:18px}
 .auth-tab{border:none;background:transparent;padding:10px;border-radius:12px;font-weight:700;font-size:14px;color:var(--ink-2)}
 .auth-tab.on{background:var(--ink);color:#fff}
@@ -21,11 +21,17 @@
 .f-grp label{font-size:13px;font-weight:700;color:var(--ink)}
 .f-grp input,.f-grp select{
   width:100%;padding:10px 13px;border-radius:13px;border:2px solid var(--line);
-  background:var(--bg);font:500 14.5px/1.4 var(--font);color:var(--ink)
+  background:var(--bg);font:500 14.5px/1.4 var(--font);color:var(--ink);min-height:44px
 }
 .f-grp input:focus,.f-grp select:focus{border-color:var(--ink);background:#fff;outline:none}
-.f-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:560px){.f-row2{grid-template-columns:1fr}}
+.f-row2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:560px){
+  .portal-wrap{padding:18px 16px 76px}
+  .portal-hero{margin-top:14px;border-radius:28px;padding:28px 30px}
+  .portal-hero p{font-size:15px}
+  .auth-box{margin-top:28px;border-radius:26px;padding:24px}
+  .f-row2{grid-template-columns:1fr 1fr}
+}
 
 .msg-box{display:none;padding:10px 13px;border-radius:13px;font-size:13.5px;font-weight:600;margin-bottom:12px}
 .msg-box.show{display:block}
@@ -50,7 +56,8 @@
 .prog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),#0891B2);transition:width .25s}
 .prog-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2);font-weight:600}
 
-.panel-card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px;margin-top:20px}
+.panel-card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin-top:18px}
+@media(min-width:640px){.panel-card{border-radius:22px;padding:20px;margin-top:20px}}
 .panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .panel-head h2{font-size:1.5rem}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -89,10 +96,10 @@
   box-shadow:0 24px 60px -18px rgba(15,10,36,.6)
 }
 .code-gen-box{
-  display:grid;grid-template-columns:1.3fr .7fr 1.2fr auto;gap:10px;align-items:end;
+  display:grid;grid-template-columns:1fr;gap:10px;align-items:end;
   padding:14px;border-radius:16px;background:var(--bg);border:2px solid var(--line);margin-bottom:14px
 }
-@media(max-width:780px){.code-gen-box{grid-template-columns:1fr}}
+@media(min-width:780px){.code-gen-box{grid-template-columns:1.3fr .7fr 1.2fr auto}}
 .code-pill{
   font:700 13px/1.2 var(--mono);background:#F5F2FC;border:1.5px solid var(--ink);
   padding:4px 9px;border-radius:8px;direction:ltr;display:inline-block
