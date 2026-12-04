@@ -131,8 +131,8 @@ body.ch4.l44 .hero{background:linear-gradient(135deg,#0D1E38 0%,#1E3A5F 58%,#9A3
 .ch4-lab{
   background:var(--paper);
   border:2.5px solid var(--ink);
-  border-radius:24px;
-  padding:20px;
+  border-radius:20px;
+  padding:14px;
   margin:18px 0;
   box-shadow:0 5px 0 var(--ink);
 }
@@ -140,7 +140,7 @@ body.ch4.l44 .hero{background:linear-gradient(135deg,#0D1E38 0%,#1E3A5F 58%,#9A3
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px dashed var(--line);
 }
-.ch4-lab-t{font:400 20px/1.2 var(--display);display:flex;align-items:center;gap:9px;color:var(--ink)}
+.ch4-lab-t{font:400 17.5px/1.2 var(--display);display:flex;align-items:center;gap:9px;color:var(--ink)}
 .ch4-lab-t .b{
   width:32px;height:32px;border-radius:10px;
   background:linear-gradient(135deg,#0891B2,#10B981);color:#FFFFFF;
@@ -200,8 +200,8 @@ body.ch4.l44 .hero{background:linear-gradient(135deg,#0D1E38 0%,#1E3A5F 58%,#9A3
 .wf-stage.styled .wf-box{border-style:solid;border-color:#CFE2EC;background:#FFFFFF}
 .wf-stage.styled .wf-head{background:#0A2233;color:#FFFFFF;border-color:#0A2233}
 .wf-stage.styled .wf-nav{background:#FF6B35;color:#FFFFFF;border-color:#0A2233;font-weight:700}
-.wf-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:9px}
-@media(max-width:640px){.wf-cols{grid-template-columns:1fr}}
+.wf-cols{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:640px){.wf-cols{grid-template-columns:1.5fr 1fr}}
 
 /* CRAP Playground */
 .crap-demo{
@@ -271,7 +271,7 @@ body.ch4.l44 .hero{background:linear-gradient(135deg,#0D1E38 0%,#1E3A5F 58%,#9A3
 
 /* ---------- خريطة دروس الفصل الرابع على الرئيسية ومنهج الموقع ---------- */
 .ch4-home-band{
-  margin-top:26px;padding:24px;border-radius:28px;
+  margin-top:26px;padding:16px;border-radius:22px;
   background:linear-gradient(145deg,#0A2233 0%,#123C54 65%,#0E5E6F 100%);
   color:#FFFFFF;border:2.5px solid #0A2233;
   box-shadow:0 20px 44px -26px rgba(10,34,51,.75);
@@ -289,8 +289,8 @@ body.ch4.l44 .hero{background:linear-gradient(135deg,#0D1E38 0%,#1E3A5F 58%,#9A3
 .lcard.ch4-card h3{color:#0A2233}
 .lcard.ch4-card .mtag{background:#E0F7FA;color:#0A2233}
 
-@media(max-width:640px){
-  .ch4-lab{padding:14px;border-radius:20px}
-  .ch4-home-band{padding:16px;border-radius:22px}
-  .ch4-lab-t{font-size:17.5px}
+@media(min-width:640px){
+  .ch4-lab{padding:20px;border-radius:24px}
+  .ch4-home-band{padding:24px;border-radius:28px}
+  .ch4-lab-t{font-size:20px}
 }

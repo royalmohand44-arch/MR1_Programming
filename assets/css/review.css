@@ -26,7 +26,7 @@
 
 /* لوحة الإحصائيات والتحليل */
 .dash{
-  background:#fff;border:2.5px solid var(--ink);border-radius:var(--r-lg);padding:18px;
+  background:#fff;border:2.5px solid var(--ink);border-radius:var(--r-lg);padding:14px;
   margin-top:20px;box-shadow:0 5px 0 var(--ink)
 }
 .dash-top{
@@ -75,7 +75,7 @@
   border-radius:20px;padding:14px 16px;margin:16px 0
 }
 .f-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.f-lbl{font-size:12.5px;font-weight:700;color:var(--ink-3);min-width:74px}
+.f-lbl{font-size:12.5px;font-weight:700;color:var(--ink-3);min-width:100%}
 .f-btn{
   border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;
   font:700 12.5px/1.2 var(--font);color:var(--ink-2);transition:all .14s
@@ -89,7 +89,7 @@
 /* بطاقات الأسئلة */
 .qb-list{display:grid;gap:14px}
 .qb-card{
-  background:#fff;border:2px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;
+  background:#fff;border:2px solid var(--line);border-radius:var(--r-lg);padding:15px;
   transition:border-color .18s
 }
 .qb-card.answered-ok{border-color:#8FD9B6;background:#FAFEFC}
@@ -142,10 +142,10 @@
 }
 .exam-submit-bar.show{display:flex}
 
-@media(max-width:640px){
-  .qb-card{padding:15px}
-  .dash{padding:14px}
-  .f-lbl{min-width:100%}
+@media(min-width:640px){
+  .qb-card{padding:18px 20px}
+  .dash{padding:18px}
+  .f-lbl{min-width:74px}
 }
 
 @media print{

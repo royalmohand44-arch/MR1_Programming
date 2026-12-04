@@ -43,11 +43,11 @@
 /* ---------- الأداة 2: مفتّش هيكلية الطبقات الثلاث (شكل 3.1.1) ---------- */
 .arch{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
 .arch-diag{
-  display:grid;grid-template-columns:105px 1fr 1fr 1fr;gap:10px;align-items:center;
+  display:grid;grid-template-columns:1fr;gap:10px;align-items:center;
   background:linear-gradient(180deg,#FCFBFE,#F3F1FA);border:2px solid var(--line);
   border-radius:18px;padding:16px;overflow-x:auto
 }
-@media(max-width:780px){.arch-diag{grid-template-columns:1fr}}
+@media(min-width:780px){.arch-diag{grid-template-columns:105px 1fr 1fr 1fr}}
 .arch-node{
   border:2px solid var(--ink);border-radius:16px;background:#fff;padding:13px 10px;
   text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;
@@ -72,11 +72,11 @@
 /* ---------- الأداة 3: محاكي تدفق الطبقات الثلاث (شكل 3.1.2) ---------- */
 .flow{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
 .flow-lanes{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
   background:linear-gradient(180deg,#FCFBFE,#F3F1FA);border:2px solid var(--line);
   border-radius:18px;padding:12px;margin-top:12px
 }
-@media(max-width:680px){.flow-lanes{grid-template-columns:1fr 1fr}}
+@media(min-width:680px){.flow-lanes{grid-template-columns:repeat(4,1fr)}}
 .lane{
   border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;text-align:center;
   transition:border-color .2s,box-shadow .2s,background .2s,transform .2s
