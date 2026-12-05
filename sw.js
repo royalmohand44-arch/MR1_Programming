@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr1-web-lessons-v15';
+const CACHE_NAME = 'mr1-web-lessons-v16';
 
 const PRECACHE_ASSETS = [
   './',
@@ -26,6 +26,7 @@ const PRECACHE_ASSETS = [
   './assets/pdf/mr1-lesson-3-1.pdf',
   './assets/pdf/mr1-lesson-3-2.pdf',
   './assets/pdf/mr1-lesson-3-3.pdf',
+  './assets/pdf/mr1-lesson-3-3-landscape.pdf',
   './assets/pdf/mr1-lesson-4-1.pdf',
   './assets/pdf/mr1-lesson-4-2.pdf',
   './assets/pdf/mr1-lesson-4-3.pdf',
