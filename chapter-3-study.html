@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>الفصل الثالث كاملاً — البطاقات التفاعلية الهادئة | مهند | MR1</title>
+<meta name="description" content="نسخة تفاعلية هادئة للفصل الثالث كاملاً (3-1 و 3-2 و 3-3) بدون أسئلة مراجعة، مخصصة لتثبيت الحفظ والمفاهيم والمصطلحات الأساسية.">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/mr1-logo.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
+<link rel="stylesheet" href="assets/css/ch3-study.css">
+</head>
+<body id="top" data-page="chapter3-study">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الثالث — بطاقات الحفظ</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html" class="on">خريطة المنهج</a>
+      <button class="nav-lessons-btn" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">7</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="assets/pdf/mr1-chapter-3-landscape.pdf" download="MR1-Chapter-3-Landscape.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<main class="ch3-shell" id="ch3Shell">
+  <div class="ch3-toolbar">
+    <div class="ch3-filters" role="tablist" aria-label="تصفية دروس الفصل الثالث">
+      <button type="button" class="ch3-tab active" data-filter="all">الكل (30)</button>
+      <button type="button" class="ch3-tab" data-filter="cover">الغلاف</button>
+      <button type="button" class="ch3-tab" data-filter="3-1">الدرس 3-1</button>
+      <button type="button" class="ch3-tab" data-filter="3-2">الدرس 3-2</button>
+      <button type="button" class="ch3-tab" data-filter="3-3">الدرس 3-3</button>
+      <button type="button" class="ch3-tab" data-filter="summary">الخلاصة</button>
+    </div>
+
+    <div class="ch3-actions">
+      <button type="button" class="ch3-act-btn" id="ch3RecallBtn" aria-pressed="false" title="إخفاء الكلمات الذهبية لتثبيت الحفظ والضغط لكشفها">
+        <span>وضع تثبيت الحفظ</span>
+      </button>
+      <button type="button" class="ch3-act-btn" id="ch3FullBtn">وضع العرض الكامل</button>
+      <a class="ch3-act-btn pdf-btn" href="assets/pdf/mr1-chapter-3-landscape.pdf" download="MR1-Chapter-3-Landscape.pdf">
+        <span>تحميل نسخة PDF (30 صفحة)</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="recall-hint" role="status">
+    <span>وضع تثبيت الحفظ مفعّل: اضغط على أي صندوق مظلّل أو كلمة سر لكشفها فورًا.</span>
+  </div>
+
+  <div class="ch3-progress-wrap">
+    <div class="ch3-progress-track"><div class="ch3-progress-fill" id="ch3ProgFill"></div></div>
+    <span class="ch3-progress-label" id="ch3ProgLabel">البطاقة 1 من 30</span>
+  </div>
+
+  <div class="ch3-stage-wrap">
+    <div id="ch3Stage" aria-live="polite"></div>
+  </div>
+
+  <div class="ch3-nav-bar">
+    <button type="button" class="ch3-nav-btn secondary" id="ch3PrevBtn">
+      <span>البطاقة السابقة</span>
+    </button>
+    <div class="ch3-dots" id="ch3Dots" aria-label="فهرس البطاقات"></div>
+    <button type="button" class="ch3-nav-btn" id="ch3NextBtn">
+      <span>البطاقة التالية</span>
+    </button>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>مهند | MR1</b> — الفصل الثالث كاملاً</p>
+        <p style="color:#9C93BF">نسخة تفاعلية هادئة متطابقة مع مذكرة الـ PDF بالعرض.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">خريطة المنهج</a>
+      <a href="lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/cloud.js?v=15"></script>
+<script src="assets/js/ch3-study-data.js"></script>
+<script src="assets/js/ch3-study.js"></script>
+</body>
+</html>

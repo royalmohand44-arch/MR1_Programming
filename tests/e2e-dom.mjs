@@ -45,7 +45,7 @@ function startStaticServer() {
 }
 
 function collectHtmlPages() {
-  const pages = ['index.html', 'lessons.html', 'review.html', 'account.html', 'dashboard.html', 'about.html'];
+  const pages = ['index.html', 'lessons.html', 'chapter-3-study.html', 'review.html', 'account.html', 'dashboard.html', 'about.html'];
   for (const dir of ['lesson-3-1', 'lesson-3-2', 'lesson-3-3', 'lesson-4-1', 'lesson-4-2', 'lesson-4-3', 'lesson-4-4']) {
     const entries = fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.html')).sort();
     for (const f of entries) pages.push(`${dir}/${f}`);
@@ -212,13 +212,22 @@ async function runPageDomTests(baseUrl, pageRel) {
     doc.querySelector('[data-ab="bundle"]').click();
     assert(doc.querySelector('#abOut').textContent.includes('حزمة'), '4-4 A/B lab failed');
   }
+  if (pageRel === 'chapter-3-study.html') {
+    assert(doc.querySelector('.slide-brand-pill').textContent.includes('MR1'), 'Chapter 3 study brand pill missing');
+    doc.querySelector('#ch3NextBtn').click();
+    assert(doc.querySelector('#ch3ProgLabel').textContent.includes('2 من 30'), 'Chapter 3 next button failed');
+    doc.querySelector('[data-filter="3-2"]').click();
+    assert(doc.querySelector('#ch3Stage').textContent.includes('الدرس 3-2'), 'Chapter 3 filter failed');
+    doc.querySelector('#ch3RecallBtn').click();
+    assert(doc.querySelector('#ch3Shell').classList.contains('recall-mode'), 'Chapter 3 recall toggle failed');
+  }
 
   dom.window.close();
   assert.equal(errors.length, 0, `JS errors on ${pageRel}:\n${errors.join('\n')}`);
 }
 
 function auditResponsiveCss() {
-  const cssFiles = ['assets/css/style.css', 'assets/css/portal.css', 'assets/css/lesson31.css', 'assets/css/lesson33.css', 'assets/css/review.css', 'assets/css/chapter4.css'];
+  const cssFiles = ['assets/css/style.css', 'assets/css/portal.css', 'assets/css/lesson31.css', 'assets/css/lesson33.css', 'assets/css/ch3-study.css', 'assets/css/review.css', 'assets/css/chapter4.css'];
   for (const rel of cssFiles) {
     const css = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     // Check balanced braces
@@ -238,7 +247,7 @@ async function main() {
   const { server, baseUrl } = await startStaticServer();
   try {
     const pages = collectHtmlPages();
-    assert.equal(pages.length, 69, `Expected 69 HTML pages, got ${pages.length}`);
+    assert.equal(pages.length, 70, `Expected 70 HTML pages, got ${pages.length}`);
     for (const p of pages) {
       await runPageDomTests(baseUrl, p);
     }
