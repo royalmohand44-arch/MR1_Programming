@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mr1-web-lessons-v19';
+const CACHE_NAME = 'mr1-web-lessons-v20';
 
 const PRECACHE_ASSETS = [
   './',
