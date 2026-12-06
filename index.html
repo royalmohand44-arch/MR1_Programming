@@ -5,10 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFC72C">
 <title>دروس تطبيقات الويب — شرح تفاعلي | MR1</title>
-<meta name="description" content="منهج تطبيقات الويب بشرح تفاعلي من الجذور: العميل والخادم، HTTP و HTTPS، GET و POST، رموز الحالة، API و JSON.">
+<meta name="description" content="منهج تطبيقات الويب بشرح تفاعلي من الجذور: البنية العامة لتطبيقات الويب، العميل والخادم، HTTP و HTTPS، وأساسيات الواجهة الأمامية.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="دروس تطبيقات الويب — شرح تفاعلي | MR1">
+<meta property="og:description" content="منهج تطبيقات الويب بشرح تفاعلي من الجذور: البنية العامة لتطبيقات الويب، العميل والخادم، HTTP و HTTPS، وأساسيات الواجهة الأمامية.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دروس تطبيقات الويب — شرح تفاعلي | MR1">
+<meta name="twitter:description" content="منهج تطبيقات الويب بشرح تفاعلي من الجذور: العميل والخادم، HTTP و HTTPS، GET و POST، رموز الحالة، API و JSON.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/mr1-logo.png">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
+<link rel="stylesheet" href="assets/css/chapter4.css">
 </head>
 <body id="top" data-page="home">
 <header class="top">
@@ -20,11 +39,19 @@
     <nav class="nav" id="nav">
       <a href="index.html" class="on">الرئيسية</a>
       <a href="lessons.html">خريطة المنهج</a>
-      <a href="lesson-3-2/index.html">الدرس 3-2</a>
-      <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <button class="nav-lessons-btn" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">7</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="account.html" class="nav-acc" id="navAccBtn">حسابي</a>
       <a href="about.html">عن الموقع</a>
     </nav>
-    <a class="btn btn-sun btn-sm" href="lesson-3-2/index.html" style="flex:none">ابدأ الدرس</a>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="lesson-3-1/index.html" style="flex:none">ابدأ الدرس</a>
   </div>
   <div class="prog"><i id="progBar"></i></div>
 </header>
@@ -35,24 +62,24 @@
     <section class="hero">
       <div class="hero-in">
         <div>
-          <span class="eyebrow">منهج تطبيقات الويب · شرح تفاعلي</span>
+          <span class="eyebrow">البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا</span>
           <h1>افهم الويب<br>من الجذور</h1>
-          <p class="lead">مش حفظ مصطلحات — كل مفهوم هنا مشروح بـ«ليه» و«إزاي»، بأمثلة واقعية وأدوات تجربها بإيدك. درسان جاهزان بالكامل، والباقي بينزل تباعًا.</p>
+          <p class="lead">شرح تفاعلي لمنهج <b>البرمجة والذكاء الاصطناعي (تانية بكالوريا)</b> — كل مفهوم هنا مشروح بـ«ليه» و«إزاي»، بأمثلة واقعية وأدوات تجربها بإيدك. الفصل الثالث والفصل الرابع جاهزان بالكامل مع إمكانية تنزيل أي درس بصيغة PDF.</p>
           <div class="hero-cta">
-            <a class="btn btn-sun btn-lg" href="lesson-3-2/index.html">
+            <a class="btn btn-sun btn-lg" href="lesson-3-1/index.html">
               <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              ابدأ الدرس 3-2
+              ابدأ الفصل الثالث (3-1)
             </a>
-            <a class="btn btn-paper btn-lg" href="lessons.html">خريطة المنهج</a>
+            <a class="btn btn-paper btn-lg" href="lesson-4-1/index.html">ابدأ الفصل الرابع (4-1)</a>
           </div>
           <ul class="hero-meta">
-            <li><b>2</b> درس جاهز</li>
-            <li><b>16</b> فصل</li>
-            <li><b>10</b> أدوات تفاعلية</li>
-            <li><b>37</b> سؤال تدريبي</li>
+            <li><b>7</b> دروس جاهزة</li>
+            <li><b>56</b> فصل</li>
+            <li><b>40</b> أداة تفاعلية</li>
+            <li><b>PDF</b> لكل درس</li>
           </ul>
         </div>
-        <div class="hero-art" aria-hidden="true"><img src="assets/img/hero.svg" alt=""></div>
+        <div class="hero-art"><img class="hero-photo" src="assets/img/home-hero-visual.jpg" alt="تصميم وهندسة تطبيقات الويب التفاعلية"></div>
       </div>
     </section>
 
@@ -61,42 +88,167 @@
       <p class="sec-sub">كل درس مقسّم لفصول قصيرة، كل فصل في صفحة مستقلة</p>
 
       <div class="lgrid">
-        <a class="lcard" href="lesson-3-2/index.html">
-          <span class="lb">الوحدة 3 · الدرس 2</span>
-          <h3>طرق اتصال تطبيقات الويب</h3>
-          <p>من أول ما تدوس على لينك لحد ما الصفحة تظهر: العميل والخادم، HTTP و HTTPS، GET و POST، رموز الحالة، و API و JSON.</p>
+        <a class="lcard" href="lesson-3-1/index.html">
+          <img class="lcard-thumb" src="assets/img/lesson-3-1-cover.jpg" alt="البنية العامة لتطبيقات الويب" loading="lazy">
+          <span class="lb">الوحدة 3 · الدرس 1</span>
+          <h3>البنية العامة لتطبيقات الويب</h3>
+          <p>إزاي تطبيق الويب مبني من الأساس: ماهية تطبيق الويب، الطبقات الثلاث (الواجهة الأمامية والخلفية وقاعدة البيانات)، وتدفق الطلب.</p>
           <div class="meta">
             <span class="mtag">8 فصول</span>
-            <span class="mtag">4 أدوات تفاعلية</span>
-            <span class="mtag">13 سؤال</span>
+            <span class="mtag">6 أدوات تفاعلية</span>
+            <span class="mtag">تمارين تفاعلية</span>
           </div>
           <span class="go">ابدأ الدرس
             <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           </span>
         </a>
 
-        <a class="lcard" href="lesson-3-3/index.html">
-          <span class="lb">الوحدة 3 · الدرس 3</span>
-          <h3>أساسيات تقنية الواجهة الأمامية</h3>
-          <p>إيه اللي الصفحة نفسها اتبنت بيه: HTML و CSS و JavaScript، وHTML الدلالية، والتصميم المتجاوب، وأطر العمل زي React و Vue و Next.js.</p>
+        <a class="lcard" href="lesson-3-2/index.html">
+          <img class="lcard-thumb" src="assets/img/lesson-3-2-cover.jpg" alt="طرق اتصال تطبيقات الويب" loading="lazy">
+          <span class="lb">الوحدة 3 · الدرس 2</span>
+          <h3>طرق اتصال تطبيقات الويب</h3>
+          <p>من أول ما تدوس على لينك لحد ما الصفحة تظهر: العميل والخادم، HTTP و HTTPS، GET و POST، رموز الحالة، و API و JSON.</p>
           <div class="meta">
             <span class="mtag">8 فصول</span>
-            <span class="mtag">6 أدوات تفاعلية</span>
-            <span class="mtag">24 سؤال</span>
+            <span class="mtag">4 أدوات تفاعلية</span>
+            <span class="mtag">تمارين تفاعلية</span>
           </div>
           <span class="go">افتح الدرس
             <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
           </span>
         </a>
 
-        <div class="lcard soon">
-          <span class="lb">الدرس القادم</span>
-          <h3>قيد الإعداد</h3>
-          <p>الدرس الجاي هيتضاف هنا بنفس التصميم ونفس الأسلوب: فصول مستقلة، أدوات تفاعلية، وتمارين من الملف.</p>
+        <a class="lcard" href="lesson-3-3/index.html">
+          <img class="lcard-thumb" src="assets/img/lesson-3-3-cover.jpg" alt="أساسيات تقنية الواجهة الأمامية" loading="lazy">
+          <span class="lb">الوحدة 3 · الدرس 3</span>
+          <h3>أساسيات تقنية الواجهة الأمامية</h3>
+          <p>إيه اللي الصفحة نفسها اتبنت بيه: HTML و CSS و JavaScript، وHTML الدلالية، والتصميم المتجاوب، وأطر العمل زي React و Vue و Next.js.</p>
           <div class="meta">
-            <span class="mtag">هيتم الإعلان عنه</span>
+            <span class="mtag">8 فصول</span>
+            <span class="mtag">6 أدوات تفاعلية</span>
+            <span class="mtag">تمارين تفاعلية</span>
           </div>
-        </div>
+          <span class="go">افتح الدرس
+            <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="lcard" href="review.html" style="background:var(--tint-static)">
+          <img class="lcard-thumb" src="assets/img/review-banner.jpg" alt="بنك الأسئلة الشامل" loading="lazy">
+          <span class="lb">الوحدة 3 · المراجعة النهائية</span>
+          <h3>بنك الأسئلة الشامل (تفاعلي + PDF)</h3>
+          <p>أسئلة اختيار من متعدد بسيناريوهات واقعية ومستويات متدرجة، بالإضافة إلى أسئلة مقالية تحليلية على الفصل الثالث بالكامل مع إمكانية تنزيل PDF.</p>
+          <div class="meta">
+            <span class="mtag">اختيار من متعدد</span>
+            <span class="mtag">أسئلة مقالية</span>
+            <span class="mtag">تحميل PDF</span>
+          </div>
+          <span class="go">افتح بنك الأسئلة
+            <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec ch4-home-band">
+      <div class="sec-h"><span class="sec-n">4</span><h2>الفصل الرابع · استوديو التصميم والتقييم والتحسين</h2></div>
+      <p class="sec-sub">هوية بصرية مميزة بالكامل وأربعة دروس متكاملة من اختيار الوسيلة حتى التحسين التكراري</p>
+
+      <div class="lgrid">
+        <a class="lcard ch4-card" href="lesson-4-1/index.html">
+          <img class="lcard-thumb" src="assets/img/lesson-4-1-cover.jpg" alt="أنواع الوسائط وخصائصها" loading="lazy">
+          <span class="lb">الوحدة 4 · الدرس 1</span>
+          <h3>أنواع الوسائط وخصائصها</h3>
+          <p>مقارنة التلفزيون والراديو والصحيفة والموقع الإلكتروني والتواصل الاجتماعي، ونقاط قوة وقيود المواقع، ومزيج الحملات.</p>
+          <div class="meta">
+            <span class="mtag">8 فصول</span>
+            <span class="mtag">6 أدوات تفاعلية</span>
+            <span class="mtag">تمارين تفاعلية</span>
+          </div>
+          <span class="go">افتح الدرس 4-1
+            <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="lcard ch4-card" href="lesson-4-2/index.html">
+          <img class="lcard-thumb" src="assets/img/lesson-4-2-cover.jpg" alt="تصميم المعلومات وتجربة المستخدم" loading="lazy">
+          <span class="lb">الوحدة 4 · الدرس 2</span>
+          <h3>تصميم المعلومات وتجربة المستخدم</h3>
+          <p>شخصية المستخدم (Persona)، المخطط الهيكلي (Wireframe)، مبادئ CRAP الأربعة، التصميم المتمحور حول المستخدم UCD، وإمكانية الوصول.</p>
+          <div class="meta">
+            <span class="mtag">8 فصول</span>
+            <span class="mtag">6 أدوات تفاعلية</span>
+            <span class="mtag">تمارين تفاعلية</span>
+          </div>
+          <span class="go">افتح الدرس 4-2
+            <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="lcard ch4-card" href="lesson-4-3/index.html">
+          <img class="lcard-thumb" src="assets/img/lesson-4-3-cover.jpg" alt="طرق تقييم المواقع الإلكترونية" loading="lazy">
+          <span class="lb">الوحدة 4 · الدرس 3</span>
+          <h3>طرق تقييم المواقع الإلكترونية</h3>
+          <p>التمييز بين التقييم النوعي والكمي، تفسير PV ومعدل الارتداد وCVR، التقييم الإرشادي (الاتساق، منع الأخطاء، وضوح حالة النظام).</p>
+          <div class="meta">
+            <span class="mtag">8 فصول</span>
+            <span class="mtag">6 أدوات تفاعلية</span>
+            <span class="mtag">تمارين تفاعلية</span>
+          </div>
+          <span class="go">افتح الدرس 4-3
+            <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="lcard ch4-card" href="lesson-4-4/index.html">
+          <img class="lcard-thumb" src="assets/img/lesson-4-4-cover.jpg" alt="عملية التحسين التكراري للمواقع" loading="lazy">
+          <span class="lb">الوحدة 4 · الدرس 4</span>
+          <h3>عملية التحسين التكراري للمواقع</h3>
+          <p>دورة PDCA للتحسين المستمر، أنماط التفكير التصميمي الخمسة غير الخطية، وتصميم اختبارات A/B المنضبطة بمتغير واحد وعينة كافية.</p>
+          <div class="meta">
+            <span class="mtag">8 فصول</span>
+            <span class="mtag">6 أدوات تفاعلية</span>
+            <span class="mtag">تمارين تفاعلية</span>
+          </div>
+          <span class="go">افتح الدرس 4-4
+            <svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="pdfLibrary">
+      <div class="sec-h"><span class="sec-n">↓</span><h2>تحميل الدروس بصيغة PDF</h2></div>
+      <p class="sec-sub">نسخ منظّمة ومرتّبة للمذاكرة والطباعة بدون تداخل صفحات — متاحة لكل دروس الفصلين الثالث والرابع</p>
+      <div class="pdf-lib">
+        <a class="pdf-dl" href="assets/pdf/mr1-lesson-3-1.pdf" download="MR1-Lesson-3-1.pdf">
+          <span class="pdf-dl-meta"><small>الفصل الثالث · 3-1</small><b>البنية العامة لتطبيقات الويب</b></span>
+          <span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </a>
+        <a class="pdf-dl" href="assets/pdf/mr1-lesson-3-2.pdf" download="MR1-Lesson-3-2.pdf">
+          <span class="pdf-dl-meta"><small>الفصل الثالث · 3-2</small><b>طرق اتصال تطبيقات الويب</b></span>
+          <span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </a>
+        <a class="pdf-dl" href="assets/pdf/mr1-lesson-3-3.pdf" download="MR1-Lesson-3-3.pdf">
+          <span class="pdf-dl-meta"><small>الفصل الثالث · 3-3</small><b>أساسيات تقنية الواجهة الأمامية</b></span>
+          <span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-1.pdf" download="MR1-Lesson-4-1.pdf">
+          <span class="pdf-dl-meta"><small>الفصل الرابع · 4-1</small><b>أنواع الوسائط وخصائصها</b></span>
+          <span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-2.pdf" download="MR1-Lesson-4-2.pdf">
+          <span class="pdf-dl-meta"><small>الفصل الرابع · 4-2</small><b>تصميم المعلومات وتجربة المستخدم</b></span>
+          <span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-3.pdf" download="MR1-Lesson-4-3.pdf">
+          <span class="pdf-dl-meta"><small>الفصل الرابع · 4-3</small><b>طرق تقييم المواقع الإلكترونية</b></span>
+          <span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </a>
+        <a class="pdf-dl ch4" href="assets/pdf/mr1-lesson-4-4.pdf" download="MR1-Lesson-4-4.pdf">
+          <span class="pdf-dl-meta"><small>الفصل الرابع · 4-4</small><b>عملية التحسين التكراري للمواقع</b></span>
+          <span class="pdf-dl-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        </a>
       </div>
     </section>
 
@@ -140,7 +292,7 @@
 
       <div class="note blue" style="margin-top:16px">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
-        <div>الفصول متسلسلة وكل فصل بيبني على اللي قبله. ابدأ من الدرس 3-2 (العميل والخادم)، وبعده الدرس 3-3 (الواجهة الأمامية) — الترتيب ده هو اللي بيخلّي الصورة تكتمل.</div>
+        <div>الفصول متسلسلة وكل درس بيبني على اللي قبله. ابدأ من الدرس 3-1 (البنية العامة)، ثم الدرس 3-2 (العميل والخادم وطرق الاتصال)، وبعده الدرس 3-3 (الواجهة الأمامية) — الترتيب ده هو اللي بيخلّي الصورة تكتمل.</div>
       </div>
     </section>
 
@@ -153,17 +305,27 @@
       <span class="foot-logo"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
       <div>
         <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
-        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+        <p style="color:#9C93BF">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
       </div>
     </div>
     <div class="foot-links">
       <a href="index.html">الرئيسية</a>
       <a href="lessons.html">خريطة المنهج</a>
+      <a href="lesson-3-1/index.html">الدرس 3-1</a>
       <a href="lesson-3-2/index.html">الدرس 3-2</a>
       <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="review.html">بنك الأسئلة</a>
       <a href="lesson-3-3/07-exercises.html">تمارين</a>
       <a href="about.html">عن الموقع</a>
       <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
     </div>
   </div>
 </footer>
@@ -172,5 +334,6 @@
   <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/cloud.js?v=15"></script>
 </body>
 </html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>التقييم الإرشادي (Heuristic Evaluation) — الدرس 4-3 | MR1</title>
+<meta name="description" content="شرح التقييم الإرشادي وقواعده الثلاث في الدرس: الاتساق، منع الأخطاء، ووضوح حالة النظام.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-3/03-heuristic-evaluation.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="التقييم الإرشادي (Heuristic Evaluation) — الدرس 4-3 | MR1">
+<meta property="og:description" content="شرح التقييم الإرشادي وقواعده الثلاث في الدرس: الاتساق، منع الأخطاء، ووضوح حالة النظام.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="التقييم الإرشادي (Heuristic Evaluation) — الدرس 4-3 | MR1">
+<meta name="twitter:description" content="شرح التقييم الإرشادي وقواعده الثلاث في الدرس: الاتساق، منع الأخطاء، ووضوح حالة النظام.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l43">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn on" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">4-3</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="../assets/pdf/mr1-lesson-4-3.pdf" download="MR1-Lesson-4-3.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-3</a><span class="sep">/</span><b>الفصل 3 · التقييم الإرشادي</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-qualitative-vs-quantitative.html" aria-label="التقييم النوعي والكمي">1</a>
+      <a href="02-web-analytics.html" aria-label="تحليلات الويب (PV / الارتداد / CVR)">2</a>
+      <a href="03-heuristic-evaluation.html" class="on" aria-label="التقييم الإرشادي (Heuristic)">3</a>
+      <a href="04-engineer-bookstore.html" aria-label="فكّر كمهندس: متجر الكتب والمدرسة">4</a>
+      <a href="05-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">5</a>
+      <a href="06-applied-scenarios.html" aria-label="تحدّي المؤشر الواحد والاختبار">6</a>
+      <a href="07-exercises.html" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">3</span><h2>التقييم الإرشادي (Heuristic Evaluation)</h2></div>
+      <p class="sec-sub">مراجعة يجريها خبراء لواجهة المستخدم استنادًا إلى قواعد ومبادئ إرشادية عملية</p>
+
+      <p class="p">(1) <b>التقييم الإرشادي (Heuristic Evaluation):</b> مراجعة يجريها خبراء لواجهة المستخدم (UI) استنادًا إلى قواعد أو مبادئ إرشادية عملية (heuristics). وهي شكل من أشكال <b>التقييم النوعي</b>، تُستخدم إلى جانب اختبار قابلية الاستخدام وطرق أخرى لبحث أسباب مشكلات قابلية الاستخدام.</p>
+
+      <div class="grid g3">
+        <div class="card"><h4 class="h4" style="margin-top:0">1 · الاتساق (Consistency)</h4><p class="p" style="font-size:14px;margin:0">ما إذا كان التصميم والعمليات والمسميات موحدة عبر الموقع كله حتى لا يرتبك المستخدم.</p></div>
+        <div class="card"><h4 class="h4" style="margin-top:0">2 · منع الأخطاء (Error Prevention)</h4><p class="p" style="font-size:14px;margin:0">ما إذا كان التصميم يجعل من الصعب على المستخدمين ارتكاب الأخطاء (مثل تأكيد الحذف أو توضيح صيغة الهاتف).</p></div>
+        <div class="card"><h4 class="h4" style="margin-top:0">3 · وضوح حالة النظام</h4><p class="p" style="font-size:14px;margin:0">ما إذا كانت حالة النظام موضحة بوضوح للمستخدمين (مثل مؤشرات المعالجة «جارٍ الحفظ...» ورسائل أخطاء الإدخال الواضحة).</p></div>
+      </div>
+
+      <div class="ch4-lab" id="heuristicLab">
+        <div class="ch4-lab-h"><div class="ch4-lab-t"><span class="b">🔎</span> مفتّش التقييم الإرشادي (اكتشف الـ 3 أخطاء)</div></div>
+        <p class="p" style="margin-top:0;font-size:14px">أنت الخبير المراجع الآن! اضغط على كل عنصر معيب في واجهة الدفع هذه لتكتشف القاعدة الإرشادية وتصلحه:</p>
+        <div class="heur-mock">
+          <div class="heur-flaw" data-rule="الاتساق" data-why="تسمية نفس الزر بـ«احجز» في صفحة و«إرسال الطلب» في صفحة أخرى تشتت المستخدم." data-fix="تم توحيد اسم الزر إلى «تأكيد الحجز» في كل صفحات الموقع.">
+            <b>⚠️ خلل 1:</b> زر الحفظ هنا اسمه «نفّذ»، وفي الصفحة السابقة كان اسمه «موافق»! (اضغط للفحص والإصلاح)
+          </div>
+          <div class="heur-flaw" data-rule="منع الأخطاء" data-why="حذف الطلب بضغطة واحدة دون رسالة تأكيد أو توضيح صيغة التاريخ يسهل وقوع الأخطاء." data-fix="تمت إضافة نافذة تأكيد قبل الحذف وقناع واضح لصيغة التاريخ.">
+            <b>⚠️ خلل 2:</b> زر «إلغاء الطلب» يحذف الحجز فورًا دون سؤال تأكيد! (اضغط للفحص والإصلاح)
+          </div>
+          <div class="heur-flaw" data-rule="وضوح حالة النظام" data-why="بعد ضغط الدفع لا يظهر مؤشر تحميل ولا رسالة سبب خطأ الإدخال." data-fix="تمت إضافة مؤشر «جارٍ معالجة طلبك...» ورسالة خطأ محددة بجانب الحقل.">
+            <b>⚠️ خلل 3:</b> بعد الضغط على الدفع تتجمد الشاشة بصمت ولا تظهر رسالة توضح سبب رفض البطاقة! (اضغط للفحص والإصلاح)
+          </div>
+        </div>
+        <p class="p" id="heurOut" style="margin:12px 0 0;font-size:13.5px">اضغط على أي عنصر أعلاه لتطبيق التقييم الإرشادي.</p>
+      </div>
+
+      <div class="card" style="background:var(--tint-static);border-color:#FFB703">
+        <h4 class="h4" style="margin-top:0">💡 الفكرة الرئيسة</h4>
+        <p class="p" style="margin-bottom:0">لتقييم موقع إلكتروني جيدًا، اجمع بين <b>«كم»</b> الخاصة بالبيانات الكمية (PV، معدل الارتداد، CVR) و<b>«لماذا»</b> الخاصة بالطرق النوعية (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) — فالأرقام تكشف ما يحدث، والمستخدمون يكشفون الأسباب.</p>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="02-web-analytics.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">تحليلات الويب</span>
+      </a>
+      <a class="nx" href="04-engineer-bookstore.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">فكّر كمهندس: متجر الكتب</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-qualitative-vs-quantitative.html">التقييم النوعي والكمي</a></li>
+      <li><a href="02-web-analytics.html">تحليلات الويب (PV / الارتداد / CVR)</a></li>
+      <li><a href="03-heuristic-evaluation.html" class="on">التقييم الإرشادي (Heuristic)</a></li>
+      <li><a href="04-engineer-bookstore.html">فكّر كمهندس: متجر الكتب والمدرسة</a></li>
+      <li><a href="05-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="06-applied-scenarios.html">تحدّي المؤشر الواحد والاختبار</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-3</b> · طرق تقييم المواقع الإلكترونية<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

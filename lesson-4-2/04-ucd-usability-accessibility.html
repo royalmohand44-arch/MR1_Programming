@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>التصميم المتمحور حول المستخدم UCD وقابلية الاستخدام والوصول — الدرس 4-2 | MR1</title>
+<meta name="description" content="شرح التصميم المتمحور حول المستخدم UCD وقابلية الاستخدام وإمكانية الوصول الرقمي Accessibility.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-2/04-ucd-usability-accessibility.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="التصميم المتمحور حول المستخدم UCD وقابلية الاستخدام والوصول — الدرس 4-2 | MR1">
+<meta property="og:description" content="شرح التصميم المتمحور حول المستخدم UCD وقابلية الاستخدام وإمكانية الوصول الرقمي Accessibility.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="التصميم المتمحور حول المستخدم UCD وقابلية الاستخدام والوصول — الدرس 4-2 | MR1">
+<meta name="twitter:description" content="شرح التصميم المتمحور حول المستخدم UCD وقابلية الاستخدام وإمكانية الوصول الرقمي Accessibility.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l42">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn on" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">4-2</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="../assets/pdf/mr1-lesson-4-2.pdf" download="MR1-Lesson-4-2.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-2</a><span class="sep">/</span><b>الفصل 4 · UCD وقابلية الاستخدام والوصول</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-persona.html" aria-label="شخصية المستخدم (Persona)">1</a>
+      <a href="02-wireframe.html" aria-label="المخطط الهيكلي (Wireframe)">2</a>
+      <a href="03-crap-principles.html" aria-label="مبادئ CRAP للتصميم">3</a>
+      <a href="04-ucd-usability-accessibility.html" class="on" aria-label="UCD وقابلية الاستخدام والوصول">4</a>
+      <a href="05-engineer-clinic.html" aria-label="فكّر كمهندس: العيادة والمدرسة">5</a>
+      <a href="06-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">6</a>
+      <a href="07-exercises.html" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">4</span><h2>التصميم المتمحور حول المستخدم (UCD) وقابلية الاستخدام والوصول</h2></div>
+      <p class="sec-sub">صمّم انطلاقًا من المستخدم، واختبر مع المستخدمين، وراعِ ذوي الإعاقة</p>
+
+      <div class="grid g3">
+        <div class="card"><h4 class="h4" style="margin-top:0">🧭 التصميم المتمحور حول المستخدم (UCD)</h4><p class="p" style="font-size:14px;margin:0">نهج يجعل <b>فهم المستخدمين واحتياجاتهم وسياق استخدامهم</b> أساسًا لقرارات التصميم. يبدأ بفهم المهمة والظروف ← تنظيم المعلومات ← تصميم الحل ← اختباره مع المستخدمين ← تكرار التحسين.</p></div>
+        <div class="card"><h4 class="h4" style="margin-top:0">⚡ قابلية الاستخدام (Usability)</h4><p class="p" style="font-size:14px;margin:0">مدى <b>سهولة وفاعلية</b> استخدام المستخدمين للموقع وإنجاز المهمة المطلوبة دون حيرة أو أخطاء.</p></div>
+        <div class="card"><h4 class="h4" style="margin-top:0">♿ إمكانية الوصول (Accessibility)</h4><p class="p" style="font-size:14px;margin:0">تصميم المحتوى والواجهة بحيث يمكن <b>لأصحاب القدرات والاحتياجات المختلفة</b> استخدامها، بمن فيهم ذوو الإعاقة.</p></div>
+      </div>
+
+      <div class="note blue" style="margin-top:16px">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div><b>تنبيه مهم:</b> تبقى قابلية الاستخدام وإمكانية الوصول هدفين مستقلين يحتاجان اختبارًا ومعايير مناسبة، <b>ولا تكفي المبادئ البصرية (CRAP) وحدها لتحقيقهما</b>.</div>
+      </div>
+
+      <div class="ch4-lab" id="ucdAccessLab">
+        <div class="ch4-lab-h">
+          <div class="ch4-lab-t"><span class="b">♿</span> محاكي تحديات إمكانية الوصول والحلول</div>
+        </div>
+        <div class="ch4-tabs">
+          <button class="ch4-tab on" data-m="lowvision">ضعف البصر</button>
+          <button class="ch4-tab" data-m="keyboard">لوحة المفاتيح فقط</button>
+          <button class="ch4-tab" data-m="screenreader">قارئ الشاشة</button>
+        </div>
+        <div class="ch4-panel" id="ucdOut"></div>
+      </div>
+
+      <div class="card" style="background:var(--tint-static);border-color:#FFB703">
+        <h4 class="h4" style="margin-top:0">💡 الفكرة الرئيسة</h4>
+        <p class="p" style="margin-bottom:0">صمّم انطلاقًا من المستخدم: تخيّل المستخدم (شخصية المستخدم)، وخطّط للتخطيط قبل المظهر (المخطط الهيكلي)، وطبّق التباين والتكرار والمحاذاة والتقارب (CRAP)، وأبقِ كل قرار مرتكزًا على المستخدم (UCD).</p>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="03-crap-principles.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">مبادئ CRAP</span>
+      </a>
+      <a class="nx" href="05-engineer-clinic.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">فكّر كمهندس: العيادة والمدرسة</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-persona.html">شخصية المستخدم (Persona)</a></li>
+      <li><a href="02-wireframe.html">المخطط الهيكلي (Wireframe)</a></li>
+      <li><a href="03-crap-principles.html">مبادئ CRAP للتصميم</a></li>
+      <li><a href="04-ucd-usability-accessibility.html" class="on">UCD وقابلية الاستخدام والوصول</a></li>
+      <li><a href="05-engineer-clinic.html">فكّر كمهندس: العيادة والمدرسة</a></li>
+      <li><a href="06-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-2</b> · تصميم المعلومات وتجربة المستخدم<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

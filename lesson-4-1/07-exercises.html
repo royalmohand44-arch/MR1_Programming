@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>تمارين شاملة — الدرس 4-1 | MR1</title>
+<meta name="description" content="جميع أسئلة تدرّب وتمارين الدرس 4-1 أنواع الوسائط وخصائصها بتصحيح فوري وشرح كل إجابة.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-1/07-exercises.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="تمارين شاملة — الدرس 4-1 | MR1">
+<meta property="og:description" content="جميع أسئلة تدرّب وتمارين الدرس 4-1 أنواع الوسائط وخصائصها بتصحيح فوري وشرح كل إجابة.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تمارين شاملة — الدرس 4-1 | MR1">
+<meta name="twitter:description" content="جميع أسئلة تدرّب وتمارين الدرس 4-1 أنواع الوسائط وخصائصها بتصحيح فوري وشرح كل إجابة.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l41">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn on" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">4-1</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="../assets/pdf/mr1-lesson-4-1.pdf" download="MR1-Lesson-4-1.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-1</a><span class="sep">/</span><b>الفصل 7 · تمارين</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-media-comparison.html" aria-label="مقارنة خصائص الوسائط">1</a>
+      <a href="02-website-strengths-limits.html" aria-label="نقاط القوة والقيود للمواقع">2</a>
+      <a href="03-choosing-by-purpose.html" aria-label="اختيار الوسائط والجمع بينها">3</a>
+      <a href="04-engineer-public-library.html" aria-label="فكّر كمهندس + طبّق ما تعلمته">4</a>
+      <a href="05-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">5</a>
+      <a href="06-applied-scenarios.html" aria-label="تحدّيات ومزيج الحملات">6</a>
+      <a href="07-exercises.html" class="on" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">7</span><h2>تمارين الدرس 4-1 الشاملة</h2></div>
+      <p class="sec-sub">كل أسئلة «تدرّب» و«تمارين» من كتاب الدرس بتصحيح فوري</p>
+
+      <div class="note blue" style="justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>اختبر فهمك دون الرجوع لملحوظة مهمة، ثم راجع إجاباتك مع الشرح الفوري.</div>
+        <button class="btn btn-sm btn-paper" id="resetQuiz4">إعادة التمارين</button>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">أولًا · تدرّب (1): أجب عن الأسئلة التالية</h4>
+        <div class="qa">
+          <div class="qa-it"><span>1 · اذكر نقطتي قوة للمواقع الإلكترونية.</span><details><summary>الإجابة</summary><b>(1) الجمع بين النص والصور والفيديو وعرضها معًا، (2) تحديث المعلومات في أي وقت، (3) التفاعل ثنائي الاتجاه عبر النماذج والتعليقات.</b></details></div>
+          <div class="qa-it"><span>2 · اذكر قيدين للمواقع الإلكترونية.</span><details><summary>الإجابة</summary><b>(1) تحتاج معظم الوظائف اتصالاً بالشبكة، (2) غالبًا يحتاج المستخدم إلى فتح الموقع بنفسه للوصول إلى محتواه، (3) تختلف سرعة العرض والتحميل حسب الجهاز والشبكة.</b></details></div>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ثانيًا · تدرّب (2): اختيار ومطابقة المواقف</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> من بين الخيارات التالية، اختر الخيار الذي <b>لا يمثل</b> خاصية مناسبة للمواقع الإلكترونية:</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="هذه نقطة قوة حقيقية للمواقع الإلكترونية."><span class="m">أ</span> يمكن تحديث المعلومات في أي وقت.</button>
+            <button class="opt" data-ok="1" data-why="صحيح! هذا هو القيد الأساسي: غالبًا يحتاج المستخدم لفتح الموقع بنفسه ما لم تُستخدم إشعارات أو قنوات أخرى."><span class="m">ب</span> تصل المعلومات تلقائيًا إلى المستخدمين دون أن يصلوا إليها بأنفسهم.</button>
+            <button class="opt" data-ok="0" data-why="الجمع بين الوسائط المتنوعة ميزة أساسية للمواقع."><span class="m">جـ</span> يمكن الجمع بين النص والصور والفيديو وعرضها معًا.</button>
+            <button class="opt" data-ok="0" data-why="التفاعل ثنائي الاتجاه ممكن عبر النماذج والتعليقات."><span class="m">د</span> التفاعل ثنائي الاتجاه ممكن من خلال النماذج والتعليقات.</button>
+          </div><div class="fb"></div>
+        </div>
+
+        <h4 class="h4">لكل موقف (1 – 4)، حدد الوسيلة الأنسب:</h4>
+        <div class="pick">
+          <div class="pick-it" data-a="web"><span class="q">1 · إتاحة المواصفات التفصيلية واستخدامات منتج جديد في أي وقت</span><div class="pick-btns"><button class="pick-b" data-v="tv">أ · التلفزيون</button><button class="pick-b" data-v="web">ب · الموقع</button><button class="pick-b" data-v="social">جـ · التواصل</button><button class="pick-b" data-v="mail">د · البريد</button></div><span class="pick-fb">المواصفات التفصيلية المتاحة في أي وقت = <b>ب · الموقع الإلكتروني</b>.</span></div>
+          <div class="pick-it" data-a="social"><span class="q">2 · جعل المستخدمين ينشرون معلومات عن منتج جديد عن طريق التناقل الشفهي</span><div class="pick-btns"><button class="pick-b" data-v="tv">أ · التلفزيون</button><button class="pick-b" data-v="web">ب · الموقع</button><button class="pick-b" data-v="social">جـ · التواصل</button><button class="pick-b" data-v="mail">د · البريد</button></div><span class="pick-fb">المشاركة الطوعية والتناقل الشفهي = <b>جـ · وسائل التواصل الاجتماعي</b>.</span></div>
+          <div class="pick-it" data-a="tv"><span class="q">3 · توصيل فيديو منتج جديد إلى عدد كبير من الناس في آن واحد</span><div class="pick-btns"><button class="pick-b" data-v="tv">أ · التلفزيون</button><button class="pick-b" data-v="web">ب · الموقع</button><button class="pick-b" data-v="social">جـ · التواصل</button><button class="pick-b" data-v="mail">د · البريد</button></div><span class="pick-fb">الفيديو والانتشار الواسع لجمهور كبير في آن واحد = <b>أ · التلفزيون</b>.</span></div>
+          <div class="pick-it" data-a="mail"><span class="q">4 · إرسال معلومات حملة ترويجية مباشرة إلى العملاء الحاليين</span><div class="pick-btns"><button class="pick-b" data-v="tv">أ · التلفزيون</button><button class="pick-b" data-v="web">ب · الموقع</button><button class="pick-b" data-v="social">جـ · التواصل</button><button class="pick-b" data-v="mail">د · البريد</button></div><span class="pick-fb">الإيصال المباشر والفردي لعملاء محددين = <b>د · البريد الإلكتروني</b>.</span></div>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">ثالثًا · تمارين (2): اقرأ الفقرة واملأ الفراغات (1) – (3)</h4>
+        <p class="p" style="font-size:14.5px">
+          لكل وسيلة خصائص مختلفة. يمكن للموقع عرض نصوص وصور وصوت وفيديو وتحديثها. وتحتاج معظم وظائفه إلى اتصال ( <b>1</b> )، مع إمكان توفير محتوى محدود دون اتصال في بعض الحالات. وغالبًا يحتاج المستخدم إلى ( <b>2</b> ) الموقع لرؤية محتواه، ما لم تستخدم الخدمة إشعارات أو قنوات أخرى. وفي الحملات الفعلية كثيرًا ما تُجمع ( <b>3</b> ) متعددة، مثل توجيه المشاهد من إعلان إلى موقع.
+        </p>
+        <div class="fill">
+          <div class="fill-row"><span>1</span><input data-ans="بالشبكة|بالانترنت|شبكة|انترنت" placeholder="بالشبكة / بالإنترنت" aria-label="فراغ 1"></div>
+          <div class="fill-row"><span>2</span><input data-ans="فتح|زيارة|دخول" placeholder="فتح" aria-label="فراغ 2"></div>
+          <div class="fill-row"><span>3</span><input data-ans="وسائط|وسائل" placeholder="وسائط" aria-label="فراغ 3"></div>
+          <button class="btn btn-sm btn-sun fill-check-btn">تحقّق من الإجابات</button>
+        </div>
+        <div class="fb fill-fb"></div>
+      </div>
+
+      <div class="quiz">
+        <h4 class="h4" style="margin-top:0">رابعًا · تمارين (3): اختيار من متعدد</h4>
+        <div class="q">
+          <p class="q-t"><span class="q-n">1</span> اختر الخيار الذي يصف خصائص الوسائط بأنسب شكل:</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="الراديو يعتمد على الصوت فقط وليس الفيديو."><span class="m">أ</span> الراديو وسيلة تنقل المعلومات من خلال الفيديو والصوت.</button>
+            <button class="opt" data-ok="0" data-why="وسائل التواصل الاجتماعي هي الأسرع في النشر؛ الصحف مطبوعة وتستغرق وقتًا."><span class="m">ب</span> الصحف وسائل فعالة للغاية في نشر المعلومات بسرعة.</button>
+            <button class="opt" data-ok="1" data-why="صحيح تمامًا: وسائل التواصل الاجتماعي تتيح للمستخدمين نشر المعلومات ومشاركتها وتسرّع الانتشار."><span class="m">جـ</span> وسائل التواصل الاجتماعي وسيلة تتيح للمستخدمين نشر المعلومات ومشاركتها.</button>
+            <button class="opt" data-ok="0" data-why="التلفزيون عادةً وسيلة أحادية الاتجاه."><span class="m">د</span> التلفزيون وسيلة تتيح التفاعل ثنائي الاتجاه مع المستخدمين.</button>
+          </div><div class="fb"></div>
+        </div>
+        <div class="q">
+          <p class="q-t"><span class="q-n">2</span> اختر الخيار الذي يصف اختيار الوسائط بأنسب شكل:</p>
+          <div class="opts">
+            <button class="opt" data-ok="0" data-why="غالبًا ما تُجمع عدة وسائل معًا لتحقيق أفضل نتيجة."><span class="m">أ</span> يجب أن يستخدم نشر المعلومات دائمًا وسيلة واحدة فقط.</button>
+            <button class="opt" data-ok="0" data-why="الجمهور غير المتصل أو الذي لا يفتح الموقع قد تفوته الرسالة."><span class="m">ب</span> بغض النظر عن الغرض أو الجمهور المستهدف، يكفي الموقع الإلكتروني.</button>
+            <button class="opt" data-ok="1" data-why="صحيح: اختيار الوسيلة الأنسب يعتمد دائمًا على الغرض والجمهور المستهدف."><span class="m">جـ</span> من المهم اختيار الوسيلة الأنسب وفقًا للغرض والجمهور المستهدف.</button>
+            <button class="opt" data-ok="0" data-why="لكل وسيلة دورها؛ التلفزيون للانتشار الجماهيري والموقع للتفاصيل المنظمة."><span class="m">د</span> مع وسائل التواصل الاجتماعي، لا حاجة إلى التلفزيون والمواقع الإلكترونية.</button>
+          </div><div class="fb"></div>
+        </div>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="06-applied-scenarios.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">تحدّيات ومزيج الحملات</span>
+      </a>
+      <a class="nx" href="08-summary.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">الخلاصة والمعجم</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-media-comparison.html">مقارنة خصائص الوسائط</a></li>
+      <li><a href="02-website-strengths-limits.html">نقاط القوة والقيود للمواقع</a></li>
+      <li><a href="03-choosing-by-purpose.html">اختيار الوسائط والجمع بينها</a></li>
+      <li><a href="04-engineer-public-library.html">فكّر كمهندس + طبّق ما تعلمته</a></li>
+      <li><a href="05-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="06-applied-scenarios.html">تحدّيات ومزيج الحملات</a></li>
+      <li><a href="07-exercises.html" class="on">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-1</b> · أنواع الوسائط وخصائصها<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

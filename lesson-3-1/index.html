@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFC72C">
+<title>البنية العامة لتطبيقات الويب — الدرس 3-1 | MR1</title>
+<meta name="description" content="شرح تفاعلي كامل للدرس 3-1: ماهية تطبيق الويب، الطبقات الثلاث (الواجهة الأمامية والخلفية وقاعدة البيانات)، تدفق الطلب، وأمثلة واقعية.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-3-1/index.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="البنية العامة لتطبيقات الويب — الدرس 3-1 | MR1">
+<meta property="og:description" content="شرح تفاعلي كامل للدرس 3-1: ماهية تطبيق الويب، الطبقات الثلاث (الواجهة الأمامية والخلفية وقاعدة البيانات)، تدفق الطلب، وأمثلة واقعية.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="البنية العامة لتطبيقات الويب — الدرس 3-1 | MR1">
+<meta name="twitter:description" content="شرح تفاعلي كامل للدرس 3-1: ماهية تطبيق الويب، الطبقات الثلاث (الواجهة الأمامية والخلفية وقاعدة البيانات)، تدفق الطلب، وأمثلة واقعية.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/lesson31.css">
+</head>
+<body id="top" data-page="lesson">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>شرح تفاعلي من الجذور</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn on" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">3-1</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="../assets/pdf/mr1-lesson-3-1.pdf" download="MR1-Lesson-3-1.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span>
+      <a href="../lessons.html">المنهج</a><span class="sep">/</span>
+      <b>الدرس 3-1</b>
+    </nav>
+
+    <section class="hero l31-hero" style="margin-top:14px">
+      <div class="hero-in">
+        <div>
+          <span class="eyebrow">الوحدة 3 · الدرس 1</span>
+          <h1>البنية العامة<br>لتطبيقات الويب</h1>
+          <p class="lead">لما بتبحث في موقع فيديو، أو تتسوّق أونلاين، أو تفتح بريدك على المتصفح — أنت شايف شاشة واحدة بس، لكن وراها <b>ثلاث طبقات</b> بتشتغل مع بعض عشان تحوّل ضغطة المستخدم لنتيجة.</p>
+          <div class="hero-cta">
+            <a class="btn btn-sun btn-lg" href="01-web-app.html">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              ابدأ الفصل الأول
+            </a>
+            <a class="btn btn-paper btn-lg" href="07-exercises.html">جرّب التمارين</a>
+          </div>
+          <ul class="hero-meta">
+            <li><b>8</b> فصول</li>
+            <li><b>6</b> أدوات تفاعلية</li>
+            <li><b>25</b> سؤال تدريبي</li>
+            <li>شرح من الجذور</li>
+          </ul>
+        </div>
+        <div class="hero-art"><img class="hero-photo" src="../assets/img/lesson-3-1-cover.jpg" alt="البنية العامة لتطبيقات الويب"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s0">
+      <div class="sec-h"><span class="sec-n">★</span><h2>قبل ما نبدأ: إيه اللي هنعرفه؟</h2></div>
+      <p class="sec-sub">أهداف الدرس والسؤال الرئيسي اللي بيجاوب عليه</p>
+
+      <div class="grid g2">
+        <div class="card peel">
+          <h4 class="h4" style="margin-top:0">🎯 أهداف التعلّم</h4>
+          <ul class="ul" style="margin-bottom:0">
+            <li>تميّز بين أدوار <b>الواجهة الأمامية</b> و<b>الواجهة الخلفية</b> و<b>طبقة البيانات</b> في نموذج تطبيق ويب مبسط.</li>
+            <li>تتبع <b>تدفق طلب المستخدم</b> عبر طبقات تطبيق الويب حتى ظهور النتيجة.</li>
+            <li>تصمّم <b>توزيعًا مناسبًا</b> لمسؤوليات تطبيق ويب، وتبرّر قراراتك.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+          <h4 class="h4" style="margin-top:0;color:var(--sun)">❓ السؤال الرئيسي</h4>
+          <p style="font-size:16px;line-height:1.8;color:#E4E0F2">كيف يُبنى تطبيق الويب، وكيف تعمل طبقاته الثلاث معًا للاستجابة لما يفعله المستخدم؟</p>
+          <p style="font-size:13.5px;color:#C9C1E4;margin-top:12px;border-top:1px solid rgba(255,255,255,.15);padding-top:12px">
+            ده <b style="color:#fff">أول درس</b> في الوحدة: بيديك الصورة الكبيرة للتطبيق من جوه، وبعده 3-2 بيشرح إزاي الطبقات دي بتتكلم على الشبكة، و3-3 بيدخل جوه الواجهة الأمامية.
+          </p>
+        </div>
+      </div>
+
+      <div class="note blue" style="margin-top:16px">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        <div><b>إزاي تذاكر الدرس ده؟</b> الفصول متسلسلة: ابدأ بفهم معنى «تطبيق الويب»، ثم الطبقات الثلاث، ثم رحلة الطلب، وبعدها طبّق على أمثلة واقعية وتحدّي المهندس. جرّب كل أداة تفاعلية بإيدك قبل ما تكمل.</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">◆</span><h2>خريطة الدرس</h2></div>
+      <p class="sec-sub">الفكرة الأساسية، والمفاهيم، والطبقات الثلاث — قبل أي تفصيل</p>
+
+      <div class="card" style="background:var(--tint-static);border-color:#F2D27A">
+        <h4 class="h4" style="margin-top:0">⭐ الفكرة الأساسية</h4>
+        <p class="p" style="margin-bottom:0;font-size:16px">
+          يُبنى تطبيق الويب من <b>ثلاث طبقات</b> — <b>الواجهة الأمامية</b>، و<b>الواجهة الخلفية</b>، و<b>قاعدة البيانات</b> — تتعاون معًا لتحويل إجراء المستخدم (User) إلى نتيجة.
+        </p>
+      </div>
+
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card">
+          <h4 class="h4" style="margin-top:0">🧩 المفاهيم الأساسية</h4>
+          <div class="chip-row" style="margin-top:8px">
+            <span>تطبيق الويب</span>
+            <span>الواجهة الأمامية</span>
+            <span>الواجهة الخلفية</span>
+            <span>قاعدة البيانات</span>
+            <span>بنية الطبقات الثلاث</span>
+          </div>
+          <p class="p" style="margin-bottom:0;margin-top:12px;font-size:14px">الخمس مفاهيم دول هما عماد الدرس كله — كل فصل بيفصّل واحدة منهم أو يربطهم ببعض.</p>
+        </div>
+        <div class="card">
+          <h4 class="h4" style="margin-top:0">📚 التعريف الأول: تطبيق الويب</h4>
+          <p class="p" style="margin-bottom:0;font-size:14.5px">
+            <b>تطبيق الويب:</b> تطبيق يُستخدم عادةً عبر متصفح الويب، وقد تتيح بعض تطبيقات الويب أيضًا إمكانية تثبيتها على الجهاز. ومن أمثلته خدمات الفيديو والتسوق والبريد والخرائط.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="h3"><span class="k">1</span> الطبقات الثلاث في جدول واحد</h3>
+      <p class="p">في النموذج التعليمي المبسط، بنقسّم تطبيق الويب لثلاثة أجزاء رئيسة (مع العلم إن البنية الفعلية ممكن تختلف من تطبيق لآخر):</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th style="width:140px">الطبقة</th><th>الدور</th><th>أمثلة</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="tag t-sun">الواجهة الأمامية</span></td>
+              <td>الجزء الذي يراه المستخدم ويتعامل معه في المتصفح: يعرض المحتوى ويستقبل ما يكتبه المستخدم أو يختاره.</td>
+              <td>شاشة البحث، صفحات عرض المنتجات، نماذج الإدخال، وما إلى ذلك.</td>
+            </tr>
+            <tr>
+              <td><span class="tag t-blue">الواجهة الخلفية</span></td>
+              <td>الجزء الذي يعمل على الخادم، ويعالج الطلبات ويطبق قواعد التطبيق.</td>
+              <td>البحث عن منتجات تطابق معايير البحث، والتحقق من تسجيل الدخول، وما إلى ذلك.</td>
+            </tr>
+            <tr>
+              <td><span class="tag t-ok">قاعدة البيانات</span></td>
+              <td>طبقة تحفظ البيانات وتوفرها عند الحاجة؛ وقد تشمل قواعد بيانات أو تخزين ملفات وكائنات أو ذاكرة مخبأة أو خدمات بيانات خارجية.</td>
+              <td>معلومات المنتجات، معلومات المستخدمين، سجل الطلبات، وما إلى ذلك.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">✦</span><h2>فصول الدرس</h2></div>
+      <p class="sec-sub">ثمانية فصول متسلسلة — كل فصل صفحة مستقلة فيها شرح وأداة تفاعلية</p>
+      <div class="chs">
+        <a class="ch" href="01-web-app.html">
+          <span class="ch-ic" style="background:#FFF4D1"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 1</span>
+            <b>ماهية تطبيق الويب</b>
+            <span class="ch-s">يعني إيه تطبيق ويب؟ أمثلة من يومك والفرق بين المتصفح والتثبيت</span>
+          </span>
+        </a>
+        <a class="ch" href="02-three-layers.html">
+          <span class="ch-ic" style="background:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5M3 18l9 5 9-5"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 2</span>
+            <b>الطبقات الثلاث لتطبيق الويب</b>
+            <span class="ch-s">العرض والمعالجة والبيانات — هيكلية الطبقات الثلاث التفاعلية</span>
+          </span>
+        </a>
+        <a class="ch" href="03-request-flow.html">
+          <span class="ch-ic" style="background:#DDF7EA"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 3</span>
+            <b>تدفق تعاون الطبقات الثلاث</b>
+            <span class="ch-s">الرحلة في 6 خطوات: من كتابة كلمة البحث لظهور النتيجة</span>
+          </span>
+        </a>
+        <a class="ch" href="04-familiar-apps.html">
+          <span class="ch-ic" style="background:#FFE2EF"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 4</span>
+            <b>تطبيقات الويب المألوفة</b>
+            <span class="ch-s">فيديو وتواصل اجتماعي وتسوق — نفس البنية الثلاثية بأدوار مختلفة</span>
+          </span>
+        </a>
+        <a class="ch" href="05-engineer-design.html">
+          <span class="ch-ic" style="background:#E9E5F5"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 5</span>
+            <b>فكّر كمهندس</b>
+            <span class="ch-s">تطبيق العيادة: توزيع المهام، تشخيص الأعطال، وفصل المسؤوليات</span>
+          </span>
+        </a>
+        <a class="ch" href="06-full-example.html">
+          <span class="ch-ic" style="background:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 6</span>
+            <b>أمثلة محلولة وتطبيق عملي</b>
+            <span class="ch-s">المثال المحلول، سؤال الامتحان (نشر صورة)، وتطبيق الطقس</span>
+          </span>
+        </a>
+        <a class="ch" href="07-exercises.html">
+          <span class="ch-ic" style="background:#DDF7EA"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 7</span>
+            <b>تمارين</b>
+            <span class="ch-s">كل أسئلة «تدرّب» و«تمارين» بتصحيح فوري وسبب لكل إجابة</span>
+          </span>
+        </a>
+        <a class="ch" href="08-summary.html">
+          <span class="ch-ic" style="background:#FFF4D1"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/></svg></span>
+          <span class="ch-b">
+            <span class="ch-n">الفصل 8</span>
+            <b>الخلاصة والمعجم</b>
+            <span class="ch-s">إجابة السؤال الرئيسي + الخلاصة + معجم المصطلحات الأساسية</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">→</span><h2>مكان الدرس في المنهج</h2></div>
+      <p class="sec-sub">نقطة البداية قبل طرق الاتصال والواجهة الأمامية</p>
+
+      <div class="road">
+        <a class="cur" href="index.html">
+          <span class="rn">3-1</span>
+          <span>
+            <b>البنية العامة لتطبيقات الويب</b>
+            <span>الواجهة الأمامية، الواجهة الخلفية، وقاعدة البيانات — الصورة الكبيرة.</span>
+          </span>
+        </a>
+        <a href="../lesson-3-2/index.html">
+          <span class="rn">3-2</span>
+          <span>
+            <b>طرق اتصال تطبيقات الويب</b>
+            <span>إزاي العميل والخادم بيتكلموا على الشبكة بـ HTTP و API و JSON.</span>
+          </span>
+        </a>
+        <a href="../lesson-3-3/index.html">
+          <span class="rn">3-3</span>
+          <span>
+            <b>أساسيات تقنية الواجهة الأمامية</b>
+            <span>إيه اللي الشاشة نفسها اتبنت بيه: HTML و CSS و JS وأطر العمل.</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html" class="on">نظرة عامة</a></li>
+      <li><a href="01-web-app.html">ماهية تطبيق الويب</a></li>
+      <li><a href="02-three-layers.html">الطبقات الثلاث</a></li>
+      <li><a href="03-request-flow.html">تدفق الطبقات الثلاث</a></li>
+      <li><a href="04-familiar-apps.html">تطبيقات الويب المألوفة</a></li>
+      <li><a href="05-engineer-design.html">فكّر كمهندس</a></li>
+      <li><a href="06-full-example.html">أمثلة وتطبيق عملي</a></li>
+      <li><a href="07-exercises.html">تمارين</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>3-1</b> · البنية العامة لتطبيقات الويب<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
+        <p style="color:#9C93BF">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/lesson31.js"></script>
+</body>
+</html>

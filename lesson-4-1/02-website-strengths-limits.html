@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>نقاط القوة والقيود للمواقع الإلكترونية — الدرس 4-1 | MR1</title>
+<meta name="description" content="شرح نقاط القوة الخمس والقيود الثلاثة في المواقع الإلكترونية ومقارنتها بباقي الوسائط.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-1/02-website-strengths-limits.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="نقاط القوة والقيود للمواقع الإلكترونية — الدرس 4-1 | MR1">
+<meta property="og:description" content="شرح نقاط القوة الخمس والقيود الثلاثة في المواقع الإلكترونية ومقارنتها بباقي الوسائط.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نقاط القوة والقيود للمواقع الإلكترونية — الدرس 4-1 | MR1">
+<meta name="twitter:description" content="شرح نقاط القوة الخمس والقيود الثلاثة في المواقع الإلكترونية ومقارنتها بباقي الوسائط.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l41">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn on" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">4-1</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="../assets/pdf/mr1-lesson-4-1.pdf" download="MR1-Lesson-4-1.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="index.html">الدرس 4-1</a><span class="sep">/</span><b>الفصل 2 · نقاط القوة والقيود للمواقع</b>
+    </nav>
+    <nav class="strip" aria-label="الفصول">
+      <a href="01-media-comparison.html" aria-label="مقارنة خصائص الوسائط">1</a>
+      <a href="02-website-strengths-limits.html" class="on" aria-label="نقاط القوة والقيود للمواقع">2</a>
+      <a href="03-choosing-by-purpose.html" aria-label="اختيار الوسائط والجمع بينها">3</a>
+      <a href="04-engineer-public-library.html" aria-label="فكّر كمهندس + طبّق ما تعلمته">4</a>
+      <a href="05-full-example.html" aria-label="أمثلة محلولة وسؤال الامتحان">5</a>
+      <a href="06-applied-scenarios.html" aria-label="تحدّيات ومزيج الحملات">6</a>
+      <a href="07-exercises.html" aria-label="تمارين شاملة">7</a>
+      <a href="08-summary.html" aria-label="الخلاصة والمعجم">8</a>
+    </nav>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">2</span><h2>نقاط القوة والقيود في المواقع الإلكترونية</h2></div>
+      <p class="sec-sub">الموقع قوي جدًا في العمق والتحديث، لكنه ليس مثاليًا في كل موقف</p>
+
+      <div class="grid g2">
+        <div class="card" style="border-color:#10B981;background:#F4FCF8">
+          <h4 class="h4" style="margin-top:0;color:#065F46">✓ (1) نقاط قوة المواقع الإلكترونية (5 نقاط)</h4>
+          <ol class="ul" style="margin-bottom:0">
+            <li><b>يمكن الجمع بين معلومات متنوعة</b> مثل النص والصور والفيديو وعرضها معًا.</li>
+            <li><b>يمكن تحديث المعلومات في أي وقت.</b></li>
+            <li><b>يمكن الوصول إليه من أي مكان</b> يتوفر فيه اتصال مناسب بالشبكة.</li>
+            <li><b>التفاعل ثنائي الاتجاه</b> مع المستخدمين ممكن من خلال النماذج والتعليقات وغيرها.</li>
+            <li><b>يمكن استخدامه من المتصفح</b>، وقد تسمح بعض تطبيقات الويب أيضًا بالتثبيت.</li>
+          </ol>
+        </div>
+        <div class="card" style="border-color:#F59E0B;background:#FFFBEB">
+          <h4 class="h4" style="margin-top:0;color:#92400E">⚠ (2) قيود المواقع الإلكترونية (3 قيود)</h4>
+          <ol class="ul" style="margin-bottom:0">
+            <li><b>تحتاج معظم وظائف المواقع إلى اتصال بالشبكة</b>؛ لكن يمكن تصميم بعض المواقع أو تطبيقات الويب لتوفير محتوى أو وظائف محدودة دون اتصال.</li>
+            <li><b>غالبًا يحتاج المستخدم إلى فتح الموقع للوصول إلى محتواه</b>، ما لم تستخدم الخدمة إشعارات أو قنوات أخرى.</li>
+            <li><b>قد تختلف سرعة العرض والتحميل</b> حسب جهاز المستخدم وبيئة الشبكة.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="ch4-lab" id="webStrengthLab">
+        <div class="ch4-lab-h">
+          <div class="ch4-lab-t"><span class="b">⚡</span> مختبر جاهزية الموقع والقيود</div>
+        </div>
+        <p class="p" style="margin-top:0;font-size:14px">شغّل أو عطّل خصائص الموقع والشبكة التالية وشاهد كيف تتغيّر نقاط القوة والقيود مباشرة:</p>
+        <div class="toggle-row">
+          <button class="tog-pill on" data-k="net">📶 اتصال بالإنترنت متاح</button>
+          <button class="tog-pill" data-k="pwa">📲 دعم أوفلاين وتثبيت (PWA)</button>
+          <button class="tog-pill" data-k="push">🔔 إشعارات وقنوات تنبيه</button>
+          <button class="tog-pill on" data-k="forms">📝 نماذج وتعليقات تفاعلية</button>
+        </div>
+        <div id="wsOut"></div>
+      </div>
+
+      <div class="think">
+        <div class="think-h"><span class="b">؟</span> توقّف وفكّر</div>
+        <p>أي وسيلة قد تختارها للوصول إلى أكبر عدد من الناس في آن واحد — وأيها لتتيح لهم الاستجابة إليك؟</p>
+        <details><summary>شوف الإجابة</summary>
+          <div class="ans">للوصول إلى <b>أكبر عدد من الناس في آن واحد</b>: <b>التلفزيون</b> أو إعلانات وسائل التواصل الاجتماعي. أما لإتاحة <b>الاستجابة والتفاعل</b>: <b>وسائل التواصل الاجتماعي</b> (نشر ومشاركة وتعليق) أو <b>الموقع الإلكتروني</b> عبر النماذج والتعليقات.</div>
+        </details>
+      </div>
+
+      <div class="sum"><div class="sum-h">★ خلاصة الفصل</div>
+        <ul>
+          <li>نقاط قوة الموقع: <b>متنوع، قابل للتحديث، عالمي الوصول عبر الشبكة، ثنائي الاتجاه عبر النماذج، يعمل في المتصفح أو بالتثبيت</b>.</li>
+          <li>قيوده الأساسية: <b>يحتاج إلى إنترنت غالبًا، يجب على المستخدم فتحه بنفسه، وسرعته تتأثر بالجهاز والشبكة</b>.</li>
+        </ul>
+      </div>
+    </section>
+        <nav class="pager" aria-label="التنقل بين الفصول">
+      <a class="pv" href="01-media-comparison.html">
+        <span class="lb">→ الفصل السابق</span>
+        <span class="tt">مقارنة خصائص الوسائط</span>
+      </a>
+      <a class="nx" href="03-choosing-by-purpose.html">
+        <span class="lb">الفصل التالي ←</span>
+        <span class="tt">اختيار الوسائط والجمع بينها</span>
+      </a>
+    </nav>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html">نظرة عامة</a></li>
+      <li><a href="01-media-comparison.html">مقارنة خصائص الوسائط</a></li>
+      <li><a href="02-website-strengths-limits.html" class="on">نقاط القوة والقيود للمواقع</a></li>
+      <li><a href="03-choosing-by-purpose.html">اختيار الوسائط والجمع بينها</a></li>
+      <li><a href="04-engineer-public-library.html">فكّر كمهندس + طبّق ما تعلمته</a></li>
+      <li><a href="05-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="06-applied-scenarios.html">تحدّيات ومزيج الحملات</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-1</b> · أنواع الوسائط وخصائصها<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

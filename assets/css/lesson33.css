@@ -25,8 +25,8 @@
 
 /* ---------- الأداة 1: أشعة إكس على الصفحة ---------- */
 .xray{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
-.xray-body{display:grid;grid-template-columns:290px 1fr;gap:16px;align-items:start}
-@media(max-width:820px){.xray-body{grid-template-columns:1fr}}
+.xray-body{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:820px){.xray-body{grid-template-columns:290px 1fr}}
 .xray-ctrl{display:grid;gap:9px}
 .sw{display:flex;align-items:center;gap:11px;padding:11px 13px;border:2px solid var(--line);border-radius:15px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s;user-select:none}
 .sw:hover{border-color:var(--ink-3)}
@@ -76,8 +76,8 @@ html[dir="ltr"] .sw.on .track::after{transform:translateX(19px)}
 .xray-note .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;margin-inline-end:6px}
 
 /* ---------- الأداة 2: مفتّش العناصر الدلالية ---------- */
-.insp{display:grid;grid-template-columns:1fr 320px;gap:14px;margin-top:16px;align-items:start}
-@media(max-width:860px){.insp{grid-template-columns:1fr}}
+.insp{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;align-items:start}
+@media(min-width:860px){.insp{grid-template-columns:1fr 320px}}
 .insp-page{border:2px solid var(--line);border-radius:18px;background:#fff;padding:10px;display:grid;gap:8px}
 .insp-z{width:100%;text-align:start;border:2px dashed #C9C3DE;border-radius:12px;padding:10px 13px;background:#FCFBFE;font:500 13.5px/1.6 var(--font);color:var(--ink-2);cursor:pointer;transition:border-color .15s,background .15s,transform .1s;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .insp-z:hover{border-color:var(--ink);transform:translateY(-1px)}
@@ -97,8 +97,8 @@ html[dir="ltr"] .sw.on .track::after{transform:translateX(19px)}
 /* ---------- الأداة 3: قارئ الشاشة ---------- */
 .srbox{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
 .sr-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:13px}
-.sr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:820px){.sr-grid{grid-template-columns:1fr}}
+.sr-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:820px){.sr-grid{grid-template-columns:1fr 1fr}}
 .sr-out{background:#0F0726;border-radius:16px;padding:13px 15px;min-height:180px;max-height:230px;overflow:auto;font:500 13px/1.95 var(--font);direction:rtl;text-align:right}
 .sr-out div{color:#CFC8E6;white-space:pre-wrap;animation:fin .2s ease}
 .sr-out .who{color:#8FB4FF}
@@ -157,8 +157,8 @@ html[dir="ltr"] .sw.on .track::after{transform:translateX(19px)}
 .lab-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .lab-tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:700 13px/1 var(--font);color:var(--ink-2);transition:background .15s,color .15s,border-color .15s}
 .lab-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.lab-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-@media(max-width:900px){.lab-body{grid-template-columns:1fr}}
+.lab-body{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:900px){.lab-body{grid-template-columns:1fr 1fr}}
 .lab-code{background:#1B0F3B;border-radius:16px;padding:14px 16px;overflow:auto;font:500 12.5px/1.85 var(--mono);direction:ltr;text-align:left;color:#EFEAFF;min-height:250px;max-height:330px}
 .lab-code .cm{color:#8A80AD}
 .lab-code .ky{color:#FFC72C}
@@ -191,8 +191,8 @@ html[dir="ltr"] .sw.on .track::after{transform:translateX(19px)}
 td .mini-tag{font:700 10.5px/1 var(--mono);direction:ltr;padding:2px 6px;border-radius:5px;background:var(--tint-sound);color:#1257C4}
 
 /* ---------- مسار الدرسين ---------- */
-.road{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-@media(max-width:700px){.road{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:700px){.road{grid-template-columns:1fr 1fr}}
 .road a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;transition:transform .15s,border-color .15s,box-shadow .15s}
 .road a:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
 .road a.cur{border-color:var(--ink);background:var(--tint-static)}

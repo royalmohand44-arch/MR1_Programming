@@ -1,0 +1,128 @@
+/* =====================================================================
+   درس 3-1 — البنية العامة لتطبيقات الويب
+   مكوّنات خاصة بالدرس فقط. كل التوكنز والكلاسات الأساسية من style.css
+   ===================================================================== */
+
+/* ---------- هوية الدرس ---------- */
+.l31-hero .eyebrow{background:rgba(31,191,117,.18);border-color:rgba(31,191,117,.4)}
+.sec-n.mint{background:#DDF7EA}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip-row span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:#fff;border:1.5px solid var(--line);color:var(--ink-2)}
+
+/* ---------- بطاقات الطبقات الثلاث ---------- */
+.layers3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin-top:16px}
+.layer-c{border:2px solid var(--line);border-radius:22px;background:#fff;padding:18px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.layer-c:hover{transform:translateY(-3px);box-shadow:0 8px 0 -2px var(--line)}
+.layer-c .l-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.layer-c .l-badge{font:700 12.5px/1 var(--font);padding:6px 11px;border-radius:9px;background:var(--ink);color:var(--sun)}
+.layer-c .l-num{font:400 30px/1 var(--display);color:var(--line)}
+.layer-c h4{font:700 16.5px/1.4 var(--font);margin:0 0 4px}
+.layer-c .l-sub{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-bottom:8px}
+.layer-c p{font-size:13.5px;color:var(--ink-2);line-height:1.75}
+.layer-c .l-ex{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-2)}
+.layer-c .l-ex b{color:var(--ink)}
+
+/* ---------- الأداة 1: مستكشف تطبيقات الويب ---------- */
+.app-exp{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
+.app-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin-bottom:14px}
+.app-tab{
+  border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;
+  text-align:start;font:700 13px/1.4 var(--font);color:var(--ink-2);
+  display:flex;align-items:center;gap:8px;transition:border-color .15s,background .15s,transform .1s
+}
+.app-tab:hover{border-color:var(--ink);transform:translateY(-1px)}
+.app-tab.on{background:var(--tint-static);border-color:var(--ink);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.app-tab .ai{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--bg);flex:none;font-size:15px}
+.app-panel{border:2px solid var(--line);border-radius:18px;background:var(--bg);padding:16px}
+.app-panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.app-panel-h b{font-size:16px;color:var(--ink)}
+.app-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:10px}
+.app-3 > div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.app-3 > div b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:3px}
+
+/* ---------- الأداة 2: مفتّش هيكلية الطبقات الثلاث (شكل 3.1.1) ---------- */
+.arch{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
+.arch-diag{
+  display:grid;grid-template-columns:1fr;gap:10px;align-items:center;
+  background:linear-gradient(180deg,#FCFBFE,#F3F1FA);border:2px solid var(--line);
+  border-radius:18px;padding:16px;overflow-x:auto
+}
+@media(min-width:780px){.arch-diag{grid-template-columns:105px 1fr 1fr 1fr}}
+.arch-node{
+  border:2px solid var(--ink);border-radius:16px;background:#fff;padding:13px 10px;
+  text-align:center;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;
+  display:flex;flex-direction:column;align-items:center;gap:6px
+}
+.arch-node:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.arch-node.on{background:var(--tint-static);box-shadow:0 4px 0 var(--ink)}
+.arch-node .an-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--bg);border:2px solid var(--ink)}
+.arch-node b{font-size:13.5px;line-height:1.35}
+.arch-node span{font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.arch-node.user{border-style:dashed;background:#FCFBFE}
+.arch-node.be{background:var(--ink);color:#fff}
+.arch-node.be .an-ic{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.arch-node.be span{color:#CFC8E6}
+.arch-node.be.on{background:#351D72;box-shadow:0 4px 0 var(--sun)}
+.arch-out{margin-top:12px;border:2px solid var(--ink);border-radius:16px;background:var(--ink);color:#fff;padding:15px 17px}
+.arch-out h5{font:400 18px/1.3 var(--display);color:var(--sun);margin:0 0 5px}
+.arch-out p{font-size:13.5px;line-height:1.8;color:#E4E0F2;margin:0}
+.arch-out .ao-meta{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);font-size:12.5px;color:#CFC8E6;display:flex;flex-wrap:wrap;gap:12px}
+.arch-out .ao-meta b{color:#fff}
+
+/* ---------- الأداة 3: محاكي تدفق الطبقات الثلاث (شكل 3.1.2) ---------- */
+.flow{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
+.flow-lanes{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  background:linear-gradient(180deg,#FCFBFE,#F3F1FA);border:2px solid var(--line);
+  border-radius:18px;padding:12px;margin-top:12px
+}
+@media(min-width:680px){.flow-lanes{grid-template-columns:repeat(4,1fr)}}
+.lane{
+  border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;text-align:center;
+  transition:border-color .2s,box-shadow .2s,background .2s,transform .2s
+}
+.lane b{display:block;font-size:13px;color:var(--ink)}
+.lane span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px}
+.lane.active{border-color:var(--ink);background:var(--tint-static);box-shadow:0 4px 0 var(--ink);transform:translateY(-2px)}
+.lane.send{border-color:var(--blue);background:var(--tint-sound)}
+.flow-steps{display:grid;gap:7px;margin-top:12px}
+.fstep{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:13px;
+  border:2px solid var(--line);background:#fff;font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  cursor:pointer;transition:border-color .15s,background .15s
+}
+.fstep .fn{
+  width:24px;height:24px;border-radius:8px;background:var(--bg);color:var(--ink-3);
+  display:grid;place-items:center;font:400 13px/1 var(--display);flex:none;margin-top:2px;padding-top:2px
+}
+.fstep.done{border-color:#B5E8D0;background:#F4FCF8}
+.fstep.done .fn{background:var(--good);color:#fff}
+.fstep.cur{border-color:var(--ink);background:var(--tint-static);color:var(--ink);font-weight:600}
+.fstep.cur .fn{background:var(--ink);color:var(--sun)}
+.fstep .dir{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg);
+  color:var(--ink-2);white-space:nowrap;margin-inline-start:auto;align-self:center
+}
+
+/* ---------- الأداة 5: مختبر المهندس (العيادة + تشخيص الأعطال) ---------- */
+.eng{background:var(--paper);border:2px solid var(--line);border-radius:var(--r-lg);padding:18px;margin:18px 0}
+.fault-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:9px;margin-top:10px}
+.fault-b{
+  border:2px solid var(--line);background:#fff;border-radius:14px;padding:11px 13px;
+  text-align:start;font:700 13px/1.5 var(--font);color:var(--ink-2);
+  transition:border-color .15s,background .15s,transform .1s
+}
+.fault-b:hover{border-color:var(--ink);transform:translateY(-1px)}
+.fault-b.on{border-color:var(--ink);background:var(--tint-static);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.fault-b span{display:block;font-size:11.5px;font-weight:500;color:var(--ink-3);margin-top:2px}
+.fault-res{margin-top:12px;border-radius:16px;padding:14px 16px;background:var(--bg);border:2px solid var(--line);font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.fault-res b{color:var(--ink)}
+
+/* ---------- مسار الدروس ---------- */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.road a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.road a:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.road a.cur{border-color:var(--ink);background:var(--tint-static)}
+.road .rn{width:36px;height:36px;flex:none;border-radius:10px;background:var(--sun);border:2px solid var(--ink);display:grid;place-items:center;font:400 15px/1 var(--display);padding-top:2px}
+.road b{display:block;font-size:14px;line-height:1.45}
+.road span{font-size:12px;color:var(--ink-3);line-height:1.6;display:block;margin-top:2px}

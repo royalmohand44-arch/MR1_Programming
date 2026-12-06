@@ -1,0 +1,27 @@
+name: E2E & Mobile Layout Check
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run DOM & Interactive E2E Tests
+        run: |
+          npm install --no-save jsdom
+          node -e "import('node:fs').then(fs=>{fs.mkdirSync('/tmp/node_test',{recursive:true});})"
+          cp -r node_modules /tmp/node_test/node_modules
+          node tests/e2e-dom.mjs
+      - name: Install Playwright Chromium & Run Mobile/Desktop Visual Layout Tests
+        run: |
+          npm install --no-save @playwright/test
+          npx playwright install chromium --with-deps
+          npx playwright test

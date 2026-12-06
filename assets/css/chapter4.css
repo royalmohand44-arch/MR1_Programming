@@ -1,0 +1,296 @@
+/* =====================================================================
+   الفصل الرابع (4-1 إلى 4-4) — هوية بصرية مميزة: استوديو التصميم والتقييم
+   Midnight Ocean Slate (#0A2233) + Electric Cyan (#0891B2) + Coral (#FF6B35) + Emerald (#10B981)
+   ===================================================================== */
+
+body.ch4{
+  --ink:#0A2233;
+  --ink-2:#23445B;
+  --ink-3:#5E7D94;
+  --bg:#ECF5F8;
+  --paper:#FFFFFF;
+  --line:#CFE2EC;
+  --sun:#FF6B35;
+  --sun-d:#E1501C;
+  --pink:#EC4899;
+  --blue:#0891B2;
+  --mat:#0D9488;
+  --mat-d:#0F766E;
+  --good:#10B981;
+  --bad:#E11D48;
+  --gold:#FFB703;
+  --tint-static:#FFF0E6;
+  --tint-animated:#FCE7F3;
+  --tint-sound:#E0F7FA;
+  --tint-note:#FFF7DE;
+  --tint-soft:#E2F1F7;
+  --press:0 4px 0 #0A2233;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(10,34,51,.065) 1.25px,transparent 1.25px);
+  background-size:22px 22px;
+}
+
+/* ---------- هيدر استوديو الفصل الرابع الداكن ---------- */
+body.ch4 .top{
+  background:rgba(10,34,51,.94);
+  border-bottom:2px solid rgba(255,107,53,.35);
+  box-shadow:0 8px 24px -14px rgba(10,34,51,.65);
+}
+body.ch4 .brand-card{
+  border-color:#0891B2;
+  box-shadow:0 3px 0 #FF6B35;
+}
+body.ch4 .brand-txt{color:#FFFFFF}
+body.ch4 .brand-txt small{color:#8CE0F0}
+body.ch4 .nav a{color:#CBE3EE}
+body.ch4 .nav a:hover{background:rgba(255,255,255,.1);color:#FFFFFF}
+body.ch4 .nav a.on{background:linear-gradient(135deg,#FF6B35,#FFB703);color:#0A2233;font-weight:700}
+body.ch4 .nav-lessons-btn{
+  background:linear-gradient(135deg,#22D3EE,#0891B2);
+  color:#051B26;border-color:#FFFFFF;box-shadow:0 2px 0 #051B26
+}
+body.ch4 .nav-lessons-btn.on,body.ch4 .nav-lessons-btn[aria-expanded="true"]{
+  background:linear-gradient(135deg,#FF6B35,#FFB703);color:#0A2233;border-color:#FFFFFF
+}
+body.ch4 .nav-lessons-btn .ld-badge{background:#051B26;color:#FFFFFF}
+body.ch4 .nav-lessons-btn.on .ld-badge,body.ch4 .nav-lessons-btn[aria-expanded="true"] .ld-badge{background:#0A2233;color:#FFB703}
+body.ch4 .nav a.nav-acc{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#FFFFFF}
+body.ch4 .nav a.nav-acc.logged{background:rgba(16,185,129,.18);border-color:#10B981;color:#A7F3D0}
+body.ch4 .ig-btn{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.25);
+  color:#FFFFFF;
+  box-shadow:0 3px 0 rgba(0,0,0,.35);
+}
+body.ch4 .ig-btn:hover{border-color:#FF6B35}
+body.ch4 .top-in > .btn-sun{
+  background:linear-gradient(135deg,#22D3EE,#0891B2);
+  color:#051B26;
+  border-color:#FFFFFF;
+  box-shadow:0 3px 0 #051B26;
+}
+body.ch4 .prog{background:rgba(255,255,255,.1)}
+body.ch4 .prog i{background:linear-gradient(90deg,#22D3EE,#FF6B35,#FFB703)}
+
+/* ---------- أزرار وعناصر عامة مميزة ---------- */
+body.ch4 .btn-sun{background:linear-gradient(135deg,#FF6B35,#FF8C42);color:#FFFFFF;border-color:var(--ink)}
+body.ch4 .btn-sun:hover{background:linear-gradient(135deg,#FF7B4A,#FFB703);color:var(--ink)}
+body.ch4 .sec-n{background:linear-gradient(135deg,#FF6B35,#FFB703);color:#0A2233;border-radius:12px}
+body.ch4 .toc{border-color:#BBD6E4;box-shadow:0 12px 26px -18px rgba(10,34,51,.4)}
+body.ch4 .toc a.on{background:#E0F7FA;color:#0A2233;border:1.5px solid #67E8F9}
+body.ch4 .toc a.on::before{background:#FF6B35;color:#FFFFFF}
+body.ch4 .strip a.on{background:linear-gradient(135deg,#0891B2,#0A2233);border-color:#0A2233;color:#FFFFFF}
+body.ch4 .sum{background:linear-gradient(145deg,#0A2233,#123A52);border:2px solid #0891B2}
+body.ch4 .sum-h{color:#FFB703}
+body.ch4 .sum li::before{color:#22D3EE}
+body.ch4 .foot{background:#081926;border-top:3px solid #FF6B35;color:#B4D2E0}
+body.ch4 .foot-links a{color:#B4D2E0}
+body.ch4 .foot-links a:hover{color:#FFB703}
+body.ch4 .totop{background:linear-gradient(135deg,#FF6B35,#FFB703);color:#0A2233}
+body.ch4 .think{border-color:#0891B2;background:#FFFFFF}
+body.ch4 .think-h .b{background:#22D3EE;color:#0A2233}
+body.ch4 .think summary{background:#E0F7FA;border-color:#67E8F9;color:#0A2233}
+body.ch4 .think details[open] summary{background:#0891B2;color:#FFFFFF;border-color:#0891B2}
+
+/* ---------- هيرو مخصص لكل درس في الفصل الرابع ---------- */
+body.ch4 .hero{
+  background:linear-gradient(135deg,#0A2233 0%,#123C54 55%,#0C566E 100%);
+  border:2.5px solid #0A2233;
+  box-shadow:0 22px 46px -26px rgba(10,34,51,.85);
+}
+body.ch4 .hero::before{background:radial-gradient(circle,rgba(34,211,238,.28),transparent 68%)}
+body.ch4 .hero::after{background:radial-gradient(circle,rgba(255,107,53,.28),transparent 70%)}
+body.ch4 .hero .eyebrow{
+  background:rgba(255,107,53,.2);
+  border-color:rgba(255,183,3,.45);
+  color:#FFE4B5;
+}
+body.ch4 .hero .lead{color:#D3E8F2}
+body.ch4 .hero-meta li{background:rgba(255,255,255,.1);color:#D5ECF6}
+body.ch4 .hero-meta b{color:#FFB703}
+
+body.ch4.l41 .hero{background:linear-gradient(135deg,#092438 0%,#0E4B68 58%,#0891B2 100%)}
+body.ch4.l42 .hero{background:linear-gradient(135deg,#0C2136 0%,#1A4363 58%,#7C2D12 100%)}
+body.ch4.l43 .hero{background:linear-gradient(135deg,#072724 0%,#115E59 58%,#0F766E 100%)}
+body.ch4.l44 .hero{background:linear-gradient(135deg,#0D1E38 0%,#1E3A5F 58%,#9A3412 100%)}
+
+/* شارة الفصل الرابع */
+.unit4-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:linear-gradient(135deg,#0891B2,#0D9488);color:#FFFFFF;
+  border:1.5px solid #0A2233;
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip-row span{
+  font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;
+  background:#FFFFFF;border:1.5px solid var(--line);color:var(--ink-2);
+}
+
+/* ---------- حاوية المختبرات التفاعلية ---------- */
+.ch4-lab{
+  background:var(--paper);
+  border:2.5px solid var(--ink);
+  border-radius:20px;
+  padding:14px;
+  margin:18px 0;
+  box-shadow:0 5px 0 var(--ink);
+}
+.ch4-lab-h{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px dashed var(--line);
+}
+.ch4-lab-t{font:400 17.5px/1.2 var(--display);display:flex;align-items:center;gap:9px;color:var(--ink)}
+.ch4-lab-t .b{
+  width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,#0891B2,#10B981);color:#FFFFFF;
+  display:grid;place-items:center;border:2px solid var(--ink);flex:none;
+}
+.ch4-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ch4-tab{
+  border:2px solid var(--line);background:#F7FBFD;border-radius:12px;
+  padding:8px 14px;font:700 13px/1.4 var(--font);color:var(--ink-2);
+  transition:transform .12s,border-color .15s,background .15s,box-shadow .15s;
+}
+.ch4-tab:hover{border-color:var(--ink);transform:translateY(-1px)}
+.ch4-tab.on{
+  background:linear-gradient(135deg,#FF6B35,#FFB703);
+  border-color:var(--ink);color:#0A2233;box-shadow:0 3px 0 var(--ink);
+}
+.ch4-panel{
+  background:#F4FAFC;border:2px solid var(--line);border-radius:18px;padding:16px;
+}
+
+/* ---------- أدوات 4-1: الوسائط وخصائصها ---------- */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px;margin-bottom:14px}
+.media-btn{
+  border:2px solid var(--line);background:#FFFFFF;border-radius:15px;padding:11px;
+  text-align:start;display:flex;flex-direction:column;gap:4px;
+  transition:transform .12s,border-color .15s,box-shadow .15s;
+}
+.media-btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.media-btn.on{background:#E0F7FA;border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.media-btn .mi{font-size:20px}
+.media-btn b{font-size:14px;color:var(--ink)}
+.media-btn span{font-size:11.5px;color:var(--ink-3)}
+.media-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:9px;margin-top:12px}
+.mstat{background:#FFFFFF;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px}
+.mstat small{display:block;font-size:11px;color:var(--ink-3);font-weight:700}
+.mstat b{display:block;font-size:13.5px;color:var(--ink);margin-top:2px}
+.toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tog-pill{
+  border:2px solid var(--line);background:#FFFFFF;border-radius:999px;
+  padding:7px 13px;font:700 12.5px/1.3 var(--font);color:var(--ink-2);
+}
+.tog-pill.on{background:#0A2233;color:#FFB703;border-color:#0A2233}
+
+/* ---------- أدوات 4-2: Persona, Wireframe, CRAP, Accessibility ---------- */
+.wf-stage{
+  background:#FFFFFF;border:2.5px dashed #0891B2;border-radius:18px;padding:14px;
+  transition:all .2s ease;
+}
+.wf-stage.styled{
+  border-style:solid;border-color:#0A2233;
+  background:linear-gradient(180deg,#FFFFFF,#F0F9FF);
+}
+.wf-box{
+  border:2px dashed #94A3B8;background:#F1F5F9;color:#334155;
+  border-radius:12px;padding:11px 13px;margin-bottom:9px;font-size:13px;
+}
+.wf-stage.styled .wf-box{border-style:solid;border-color:#CFE2EC;background:#FFFFFF}
+.wf-stage.styled .wf-head{background:#0A2233;color:#FFFFFF;border-color:#0A2233}
+.wf-stage.styled .wf-nav{background:#FF6B35;color:#FFFFFF;border-color:#0A2233;font-weight:700}
+.wf-cols{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:640px){.wf-cols{grid-template-columns:1.5fr 1fr}}
+
+/* CRAP Playground */
+.crap-demo{
+  border:2px solid var(--ink);border-radius:18px;padding:18px;background:#FFFFFF;
+  transition:all .2s ease;
+}
+.crap-demo.bad-contrast h4{font-size:14px;color:#94A3B8;font-weight:400}
+.crap-demo.bad-contrast p,.crap-demo.bad-contrast .crap-price{color:#94A3B8;font-size:12.5px}
+.crap-demo.bad-contrast .crap-cta{background:#CBD5E1;color:#94A3B8;border:1px solid #CBD5E1}
+.crap-demo.good-contrast h4{font-size:21px;color:#0A2233;font-weight:800}
+.crap-demo.good-contrast .crap-cta{background:#FF6B35;color:#FFFFFF;border:2px solid #0A2233;font-weight:800;box-shadow:0 3px 0 #0A2233}
+
+.crap-demo.bad-align{text-align:center}
+.crap-demo.bad-align .crap-items{display:flex;flex-direction:column;align-items:center}
+.crap-demo.good-align{text-align:start}
+.crap-demo.good-align .crap-items{display:grid;gap:8px}
+
+.crap-demo.bad-rep .crap-tag-1{background:#FDE68A;color:#92400E;padding:2px 6px;border-radius:2px;font-size:11px}
+.crap-demo.bad-rep .crap-tag-2{background:#E0E7FF;color:#3730A3;padding:5px 12px;border-radius:16px;font-size:13px;font-style:italic}
+.crap-demo.good-rep .crap-tag-1,.crap-demo.good-rep .crap-tag-2{
+  display:inline-block;background:#E0F7FA;color:#0A2233;border:1.5px solid #0891B2;
+  padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-inline-end:6px;
+}
+
+.crap-demo.bad-prox .crap-card-group{display:flex;flex-direction:column;gap:26px;margin-top:2px}
+.crap-demo.good-prox .crap-card-group{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px;border-radius:12px;background:#F4FAFC;border:1.5px solid #CFE2EC;margin-top:14px;
+}
+.crap-cta{padding:8px 18px;border-radius:999px;font-size:13.5px;display:inline-block}
+
+/* ---------- أدوات 4-3: Analytics & Heuristics ---------- */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin-top:12px}
+.kpi-card{background:#FFFFFF;border:2px solid var(--ink);border-radius:16px;padding:13px;box-shadow:0 3px 0 var(--ink)}
+.kpi-card small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:700}
+.kpi-card .kv{font:400 28px/1.1 var(--display);color:var(--ink);margin:4px 0}
+.kpi-card p{font-size:12px;color:var(--ink-2);line-height:1.55}
+.range-row{display:grid;gap:10px;margin-bottom:12px}
+.range-item{background:#FFFFFF;border:1.5px solid var(--line);border-radius:13px;padding:10px 13px}
+.range-item label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px;gap:8px}
+.range-item input[type=range]{width:100%;accent-color:#FF6B35}
+
+.heur-mock{background:#FFFFFF;border:2px solid var(--ink);border-radius:16px;padding:16px}
+.heur-flaw{
+  border:2px dashed #E11D48;background:#FFF1F2;border-radius:12px;padding:10px 12px;
+  margin:8px 0;cursor:pointer;transition:all .15s;
+}
+.heur-flaw.fixed{border-style:solid;border-color:#10B981;background:#ECFDF5}
+
+/* ---------- أدوات 4-4: PDCA, Design Thinking, A/B Test ---------- */
+.pdca-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:9px;margin-bottom:12px}
+.pdca-step{
+  border:2px solid var(--line);background:#FFFFFF;border-radius:15px;padding:12px;
+  text-align:start;transition:all .15s;
+}
+.pdca-step.on{border-color:var(--ink);background:#FFF0E6;box-shadow:0 3px 0 var(--ink)}
+.pdca-step .pk{
+  display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;
+  background:#0A2233;color:#FFB703;font:400 15px/1 var(--display);margin-bottom:6px;padding-top:2px;
+}
+.ab-bars{display:grid;gap:10px;margin-top:12px}
+.ab-bar-row{background:#FFFFFF;border:1.5px solid var(--line);border-radius:13px;padding:10px 13px}
+.ab-bar-track{height:14px;background:#E2F1F7;border-radius:999px;overflow:hidden;margin-top:6px}
+.ab-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
+.ab-bar-fill.a{background:#0891B2}
+.ab-bar-fill.b{background:linear-gradient(90deg,#FF6B35,#10B981)}
+
+/* ---------- خريطة دروس الفصل الرابع على الرئيسية ومنهج الموقع ---------- */
+.ch4-home-band{
+  margin-top:26px;padding:16px;border-radius:22px;
+  background:linear-gradient(145deg,#0A2233 0%,#123C54 65%,#0E5E6F 100%);
+  color:#FFFFFF;border:2.5px solid #0A2233;
+  box-shadow:0 20px 44px -26px rgba(10,34,51,.75);
+}
+.ch4-home-band .sec-h h2{color:#FFFFFF}
+.ch4-home-band .sec-n{background:linear-gradient(135deg,#FF6B35,#FFB703);color:#0A2233;border-color:#FFFFFF}
+.ch4-home-band .sec-sub{color:#B8DCE8}
+.lcard.ch4-card{
+  background:rgba(255,255,255,.97);
+  border-color:#0891B2;
+  box-shadow:0 6px 0 #FF6B35;
+}
+.lcard.ch4-card:hover{box-shadow:0 9px 0 #FFB703}
+.lcard.ch4-card .lb{color:#E1501C}
+.lcard.ch4-card h3{color:#0A2233}
+.lcard.ch4-card .mtag{background:#E0F7FA;color:#0A2233}
+
+@media(min-width:640px){
+  .ch4-lab{padding:20px;border-radius:24px}
+  .ch4-home-band{padding:24px;border-radius:28px}
+  .ch4-lab-t{font-size:20px}
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>عملية التحسين التكراري للمواقع الإلكترونية — الدرس 4-4 | MR1</title>
+<meta name="description" content="شرح تفاعلي كامل للدرس 4-4: دورة PDCA للتحسين المستمر، التفكير التصميمي بخمس خطوات غير خطية، واختبار A/B المنضبط.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/lesson-4-4/index.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="عملية التحسين التكراري للمواقع الإلكترونية — الدرس 4-4 | MR1">
+<meta property="og:description" content="شرح تفاعلي كامل للدرس 4-4: دورة PDCA للتحسين المستمر، التفكير التصميمي بخمس خطوات غير خطية، واختبار A/B المنضبط.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="عملية التحسين التكراري للمواقع الإلكترونية — الدرس 4-4 | MR1">
+<meta name="twitter:description" content="شرح تفاعلي كامل للدرس 4-4: دورة PDCA للتحسين المستمر، التفكير التصميمي بخمس خطوات غير خطية، واختبار A/B المنضبط.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/img/mr1-logo.png">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter4.css">
+</head>
+<body id="top" data-page="lesson" class="ch4 l44">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>الفصل الرابع · التصميم والتقييم</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn on" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">4-4</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="../account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="../about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="../assets/pdf/mr1-lesson-4-4.pdf" download="MR1-Lesson-4-4.pdf" style="flex:none">تحميل PDF</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="wrap">
+  <main>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="../index.html">الرئيسية</a><span class="sep">/</span><a href="../lessons.html">المنهج</a><span class="sep">/</span><b>الدرس 4-4</b>
+    </nav>
+
+    <section class="hero" style="margin-top:14px">
+      <div class="hero-in">
+        <div>
+          <span class="eyebrow">الوحدة 4 · الدرس 4 · استوديو التصميم والتقييم</span>
+          <h1>عملية التحسين<br>التكراري للمواقع</h1>
+          <p class="lead">لا تُبنى المواقع الإلكترونية الجيدة مثاليةً من أول مرة؛ بل تُحسَّن عبر <b>حلقات متكررة</b>. تكرر دورة <b>PDCA</b> (خطّط ← نفّذ ← تحقّق ← تصرّف)، ويكتشف <b>التفكير التصميمي</b> الحل من منظور المستخدم، ويحسم <b>اختبار A/B</b> الخيارات ببيانات حقيقية.</p>
+          <div class="hero-cta">
+            <a class="btn btn-sun btn-lg" href="01-pdca-cycle.html">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              ابدأ الفصل الأول
+            </a>
+            <a class="btn btn-paper btn-lg" href="07-exercises.html">جرّب التمارين</a>
+          </div>
+          <ul class="hero-meta">
+            <li><b>8</b> فصول</li>
+            <li><b>6</b> أدوات تفاعلية</li>
+            <li><b>20</b> سؤال تدريبي</li>
+            <li>PDCA + A/B</li>
+          </ul>
+        </div>
+        <div class="hero-art"><img class="hero-photo" src="../assets/img/lesson-4-4-cover.jpg" alt="عملية التحسين التكراري للمواقع"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">★</span><h2>أهداف التعلّم والسؤال الرئيسي</h2></div>
+      <p class="sec-sub">التحسين المستمر بالأدلة بدل افتراض أن النسخة الأولى نهائية</p>
+      <div class="grid g2">
+        <div class="card peel">
+          <h4 class="h4" style="margin-top:0">🎯 أهداف التعلّم</h4>
+          <ul class="ul" style="margin-bottom:0">
+            <li>تطبيق <b>دورة PDCA</b> لتنظيم تحسين قابل للقياس.</li>
+            <li>استخدام مبادئ <b>التفكير التصميمي</b> لفهم مشكلة وتجربة حل من منظور المستخدم.</li>
+            <li>تصميم <b>اختبار A/B مناسب</b> باستخدام فرق واضح ومقياس محدد.</li>
+            <li>استخدام نتائج التقييم لتبرير قرار تحسين وتحديد الخطوة التالية.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--ink);color:#fff;border-color:var(--ink)">
+          <h4 class="h4" style="margin-top:0;color:var(--gold)">❓ السؤال الرئيسي</h4>
+          <p style="font-size:16px;line-height:1.85;color:#D8EEF7">لماذا يُعد تحسين الموقع الإلكتروني عملية متكررة بدلًا من مهمة تُنجز مرة واحدة، وكيف تقرر الفرق ما الذي يجب تغييره؟</p>
+          <div class="chip-row" style="margin-top:14px">
+            <span>دورة PDCA</span><span>خطّط / نفّذ / تحقّق / تصرّف</span><span>التفكير التصميمي</span><span>اختبار A/B</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><span class="sec-n">✦</span><h2>فصول الدرس (8 فصول)</h2></div>
+      <p class="sec-sub">خاتمة الفصل الرابع: كيف تتحول الأدلة إلى تحسينات مستمرة</p>
+      <div class="chs">
+        <a class="ch" href="01-pdca-cycle.html"><span class="ch-ic" style="background:#E0F7FA">🔄</span><span class="ch-b"><span class="ch-n">الفصل 1</span><b>دورة PDCA للتحسين المستمر</b><span class="ch-s">خطّط، نفّذ، تحقّق، تصرّف — مع محاكي المسارين</span></span></a>
+        <a class="ch" href="02-design-thinking.html"><span class="ch-ic" style="background:#FFF0E6">💡</span><span class="ch-b"><span class="ch-n">الفصل 2</span><b>التفكير التصميمي (5 أنماط)</b><span class="ch-s">التعاطف، التعريف، توليد الأفكار، النموذج الأولي، الاختبار</span></span></a>
+        <a class="ch" href="03-ab-testing.html"><span class="ch-ic" style="background:#ECFDF5">🧪</span><span class="ch-b"><span class="ch-n">الفصل 3</span><b>اختبار A/B وقواعد التجربة</b><span class="ch-s">عزل الفرق الواحد والعينة الكافية مقارنة بالأخطاء الشائعة</span></span></a>
+        <a class="ch" href="04-engineer-club-page.html"><span class="ch-ic" style="background:#FEF3C7">🏫</span><span class="ch-b"><span class="ch-n">الفصل 4</span><b>فكّر كمهندس: النادي والمتجر</b><span class="ch-s">قياس خط الأساس وتخطيط تغيير واحد مقاس</span></span></a>
+        <a class="ch" href="05-full-example.html"><span class="ch-ic" style="background:#FCE7F3">📝</span><span class="ch-b"><span class="ch-n">الفصل 5</span><b>أمثلة محلولة وسؤال الامتحان</b><span class="ch-s">المثال المحلول وسؤال الـ 6 درجات</span></span></a>
+        <a class="ch" href="06-applied-scenarios.html"><span class="ch-ic" style="background:#E0F2FE">🎯</span><span class="ch-b"><span class="ch-n">الفصل 6</span><b>باني فرضية اختبار A/B</b><span class="ch-s">تحدي التحسين الواحد شهريًا والقياس الدقيق</span></span></a>
+        <a class="ch" href="07-exercises.html"><span class="ch-ic" style="background:#ECFDF5">✅</span><span class="ch-b"><span class="ch-n">الفصل 7</span><b>تمارين شاملة</b><span class="ch-s">كل أسئلة تدرّب وتمارين بتصحيح فوري</span></span></a>
+        <a class="ch" href="08-summary.html"><span class="ch-ic" style="background:#FFF0E6">⭐</span><span class="ch-b"><span class="ch-n">الفصل 8</span><b>الخلاصة والمعجم</b><span class="ch-s">إجابة السؤال الرئيسي وختام الفصل الرابع</span></span></a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="toc" aria-label="فصول الدرس">
+    <div class="toc-h"><span class="dot"></span> فصول الدرس</div>
+    <ol id="tocList">
+      <li><a href="index.html" class="on">نظرة عامة</a></li>
+      <li><a href="01-pdca-cycle.html">دورة PDCA للتحسين المستمر</a></li>
+      <li><a href="02-design-thinking.html">التفكير التصميمي (5 أنماط)</a></li>
+      <li><a href="03-ab-testing.html">اختبار A/B وقواعد التجربة</a></li>
+      <li><a href="04-engineer-club-page.html">فكّر كمهندس: النادي والمتجر</a></li>
+      <li><a href="05-full-example.html">أمثلة محلولة وسؤال الامتحان</a></li>
+      <li><a href="06-applied-scenarios.html">باني فرضية اختبار A/B الشهري</a></li>
+      <li><a href="07-exercises.html">تمارين شاملة</a></li>
+      <li><a href="08-summary.html">الخلاصة والمعجم</a></li>
+    </ol>
+    <div class="toc-foot">الدرس <b>4-4</b> · عملية التحسين التكراري<br>8 فصول · 6 أدوات تفاعلية.</div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="../assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس تطبيقات الويب</b> — الفصل الرابع: التصميم والتقييم</p>
+        <p style="color:#8CB3C7">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="../index.html">الرئيسية</a>
+      <a href="../lessons.html">خريطة المنهج</a>
+      <a href="../lesson-3-1/index.html">الدرس 3-1</a>
+      <a href="../lesson-3-2/index.html">الدرس 3-2</a>
+      <a href="../lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="../lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="../lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="../lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="../lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="../review.html">بنك الأسئلة</a>
+      <a href="07-exercises.html">تمارين</a>
+      <a href="../about.html">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/cloud.js"></script>
+<script src="../assets/js/chapter4.js"></script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A2233">
+<title>لوحة المشرف الرئيسي وإدارة الأكواد — دروس تطبيقات الويب | MR1</title>
+<meta name="description" content="لوحة المشرف الرئيسي: توليد وإدارة أكواد طلاب مادة البرمجة والذكاء الاصطناعي (تانية بكالوريا)، متابعة الاشتراكات والمبيعات وتقدّم الطلاب.">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/mr1-logo.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
+<link rel="stylesheet" href="assets/css/portal.css?v=15">
+</head>
+<body id="top" data-page="dashboard">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html" aria-label="MR1 — الرئيسية">
+      <span class="brand-card"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
+      <span class="brand-txt">دروس الويب<small>لوحة المشرف وإدارة الأكواد</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">خريطة المنهج</a>
+      <button class="nav-lessons-btn" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">7</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="account.html" class="nav-acc" id="navAccBtn">حسابي</a>
+      <a href="about.html">عن الموقع</a>
+    </nav>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="account.html" style="flex:none">حساب الطالب</a>
+  </div>
+  <div class="prog"><i id="progBar"></i></div>
+</header>
+
+<div class="portal-wrap">
+    <nav class="crumbs" aria-label="مسار التنقل">
+    <a href="index.html">الرئيسية</a><span class="sep">/</span><b>لوحة المشرف الرئيسي</b>
+  </nav>
+
+  <section class="portal-hero teacher">
+    <span class="eyebrow">إدارة الأكواد والاشتراكات · البرمجة والذكاء الاصطناعي (تانية بكالوريا)</span>
+    <h1>لوحة المشرف الرئيسي</h1>
+    <p id="dashHeroSub">توليد أكواد التجربة (15/30 دقيقة) والأكواد المدفوعة (50ج / 100ج) للطلاب، متابعة المبيعات، ومراقبة أداء جميع الطلاب لحظيًا.</p>
+    <div class="portal-hero-acts" id="dashHeroActs" style="display:none">
+      <button class="btn btn-sun btn-sm" id="refreshDashBtn" type="button">تحديث البيانات</button>
+      <button class="btn btn-paper btn-sm" id="exportCodesCsvBtn" type="button">تصدير الأكواد CSV</button>
+      <button class="btn btn-paper btn-sm" id="exportCsvBtn" type="button">تصدير الطلاب CSV</button>
+      <button class="btn btn-paper btn-sm" id="dashLogoutBtn" type="button">تسجيل الخروج</button>
+    </div>
+  </section>
+
+  <!-- حالة عدم تسجيل الدخول -->
+  <div id="dashAuthBox" class="auth-box" style="display:none">
+    <h2 style="font-size:1.5rem;margin-bottom:6px">دخول المشرف الرئيسي</h2>
+    <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">ادخل بكود المشرف الرئيسي مباشرةً، أو بحساب بريد المشرف.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab on" type="button" data-dtab="code">دخول بكود المشرف</button>
+      <button class="auth-tab" type="button" data-dtab="email">دخول بالإيميل</button>
+    </div>
+    <div id="dashAuthMsg" class="msg-box"></div>
+
+    <form id="dashCodeForm">
+      <div class="f-grp">
+        <label for="dAdminCode">كود المشرف الرئيسي</label>
+        <input id="dAdminCode" class="mr1-code-inp" type="password" required autocomplete="off" placeholder="أدخل كود المشرف">
+      </div>
+      <button class="btn btn-sun" type="submit" style="width:100%">دخول إلى لوحة المشرف</button>
+    </form>
+
+    <form id="dashLoginForm" style="display:none">
+      <div class="f-grp"><label for="dLoginEmail">البريد الإلكتروني للمشرف</label><input id="dLoginEmail" type="email" required placeholder="name@example.com"></div>
+      <div class="f-grp"><label for="dLoginPass">كلمة المرور</label><input id="dLoginPass" type="password" required minlength="6" placeholder="••••••••"></div>
+      <button class="btn btn-sun" type="submit" style="width:100%">دخول بالإيميل</button>
+      <div style="margin-top:10px;text-align:center">
+        <button type="button" id="toggleRegBtn" style="border:none;background:none;color:var(--ink);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline">أو إنشاء حساب بريد المشرف (لأول مرة)</button>
+      </div>
+    </form>
+
+    <form id="dashSignupForm" style="display:none">
+      <div class="f-grp"><label for="dRegName">اسم المشرف</label><input id="dRegName" type="text" required placeholder="الاسم الكامل"></div>
+      <div class="f-grp"><label for="dRegEmail">البريد الإلكتروني</label><input id="dRegEmail" type="email" required placeholder="name@example.com"></div>
+      <div class="f-grp"><label for="dRegPass">كلمة المرور</label><input id="dRegPass" type="password" required minlength="6" placeholder="••••••••"></div>
+      <button class="btn btn-sun" type="submit" style="width:100%">إنشاء الحساب والمتابعة</button>
+    </form>
+  </div>
+
+  <!-- حالة مستخدم مسجل لكنه ليس مشرفًا بعد -->
+  <div id="claimBox" class="auth-box" style="display:none">
+    <h2 style="font-size:1.5rem;margin-bottom:6px">تفعيل صلاحية المشرف الرئيسي</h2>
+    <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">أدخل كود تفعيل المشرف للوصول إلى لوحة إدارة الأكواد ومتابعة الطلاب.</p>
+    <div id="claimMsg" class="msg-box"></div>
+    <form id="claimForm">
+      <div class="f-grp">
+        <label for="teacherCodeInput">كود تفعيل المشرف</label>
+        <input id="teacherCodeInput" type="password" placeholder="أدخل كود المشرف">
+      </div>
+      <button class="btn btn-sun" type="submit" style="width:100%">تفعيل لوحة المشرف</button>
+    </form>
+  </div>
+
+  <!-- لوحة المشرف الفعلية -->
+  <div id="teacherPanel" style="display:none">
+    <div class="kpi-grid">
+      <div class="kpi accent">
+        <small>إجمالي المبيعات المفعّلة</small>
+        <b id="kRev">0 ج.م</b>
+        <div class="sub" id="kCodesSub">0 كود متاح / 0 نشط</div>
+      </div>
+      <div class="kpi">
+        <small>إجمالي الطلاب المسجلين</small>
+        <b id="kTotal">0</b>
+        <div class="sub" id="kGroups">0 مجموعات</div>
+      </div>
+      <div class="kpi">
+        <small>نشطون خلال 24 ساعة</small>
+        <b id="kActive">0</b>
+        <div class="sub">متصلون حديثًا</div>
+      </div>
+      <div class="kpi">
+        <small>متوسط إتمام الدروس</small>
+        <b id="kComp">0%</b>
+        <div class="sub" id="kBank">بنك الأسئلة: 0%</div>
+      </div>
+    </div>
+
+    <!-- قسم توليد وإدارة الأكواد -->
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>توليد وإدارة أكواد الدخول والباقات</h2>
+        <span id="codesCountLbl" style="font-size:13px;color:var(--ink-3)">—</span>
+      </div>
+      <div id="codeActionMsg" class="msg-box"></div>
+
+      <form id="genCodesForm" class="code-gen-box">
+        <div class="f-grp" style="margin-bottom:0">
+          <label for="genPlan">نوع باقة الطالب</label>
+          <select id="genPlan">
+            <option value="trial_15">تجربة ربع ساعة (15 دقيقة — مجاني · بدون PDF)</option>
+            <option value="trial_30">تجربة نصف ساعة (30 دقيقة — مجاني · بدون PDF)</option>
+            <option value="term1_50" selected>اشتراك المحتوى الكامل (50 جنيه)</option>
+            <option value="term2_100">عرض الترم الثاني (100 جنيه — محدود)</option>
+          </select>
+        </div>
+        <div class="f-grp" style="margin-bottom:0">
+          <label for="genCount">العدد (1 - 50)</label>
+          <input id="genCount" type="number" min="1" max="50" value="5" required>
+        </div>
+        <div class="f-grp" style="margin-bottom:0">
+          <label for="genNote">ملاحظة / اسم الدفعة (اختياري)</label>
+          <input id="genNote" type="text" placeholder="مثال: طلاب فودافون كاش">
+        </div>
+        <button class="btn btn-sun btn-sm" type="submit" style="height:44px">توليد الأكواد الآن</button>
+      </form>
+
+      <div id="genOutBox" class="gen-out">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <b style="color:#065F46">تم توليد الأكواد بنجاح — جاهزة للنسخ والتوزيع:</b>
+          <button class="btn btn-paper btn-sm" id="copyAllGenBtn" type="button">نسخ كل الأكواد</button>
+        </div>
+        <pre id="genOutPre"></pre>
+      </div>
+
+      <div class="toolbar">
+        <input id="codeSearch" type="search" placeholder="ابحث برقم الكود أو الملاحظة…">
+        <select id="codePlanFilter">
+          <option value="all">كل الباقات</option>
+          <option value="trial_15">تجربة 15 دقيقة</option>
+          <option value="trial_30">تجربة 30 دقيقة</option>
+          <option value="term1_50">اشتراك 50 جنيه</option>
+          <option value="term2_100">عرض الترم الثاني 100 جنيه</option>
+        </select>
+        <select id="codeStatusFilter">
+          <option value="all">كل الحالات</option>
+          <option value="unused">غير مستخدم</option>
+          <option value="active">نشط الآن</option>
+          <option value="expired">منتهي</option>
+          <option value="revoked">موقوف</option>
+        </select>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="dash-tbl">
+          <thead>
+            <tr>
+              <th>الكود</th>
+              <th>الباقة / السعر</th>
+              <th>الحالة / الصلاحية</th>
+              <th>الأجهزة</th>
+              <th>ملاحظة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="codesBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>إحصاءات الدروس عبر الفصل</h2>
+        <span style="font-size:13px;color:var(--ink-3)">متوسط إنجاز الطلاب في كل درس</span>
+      </div>
+      <div class="prog-grid" id="lessonStatsGrid"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>قائمة الطلاب والمتابعة التفصيلية</h2>
+        <span id="studentsShownLbl" style="font-size:13px;color:var(--ink-3)">—</span>
+      </div>
+      <div id="dashActionMsg" class="msg-box"></div>
+      <div class="toolbar">
+        <input id="stSearch" type="search" placeholder="ابحث بالاسم أو الكود أو المجموعة…">
+        <select id="stGroupFilter"><option value="all">كل المجموعات</option></select>
+        <select id="stSort">
+          <option value="recent">الأحدث نشاطًا</option>
+          <option value="completion">الأعلى إتمامًا</option>
+          <option value="bank">الأعلى في بنك الأسئلة</option>
+          <option value="name">الاسم (أ-ي)</option>
+        </select>
+      </div>
+      <div class="tbl-wrap">
+        <table class="dash-tbl">
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>المجموعة / الكود</th>
+              <th>تقدّم الدروس</th>
+              <th>بنك الأسئلة</th>
+              <th>آخر نشاط</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2>إعدادات الأمان وكود المشرف</h2>
+      </div>
+      <div id="secMsg" class="msg-box"></div>
+      <form id="passcodeForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+        <div class="f-grp" style="flex:1;min-width:220px;margin-bottom:0">
+          <label for="newPasscodeInput">تغيير كلمة تفعيل المشرف بالإيميل (6 أحرف على الأقل)</label>
+          <input id="newPasscodeInput" type="password" minlength="6" required placeholder="أدخل كودًا جديدًا قويًا">
+        </div>
+        <button class="btn btn-sun btn-sm" type="submit">تحديث كود المشرف</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تفاصيل الطالب -->
+<div class="modal-wrap" id="studentModal" role="dialog" aria-modal="true" aria-label="تفاصيل الطالب">
+  <div class="modal-card">
+    <div class="panel-head" style="margin-bottom:10px">
+      <h2 id="mTitle">تفاصيل الطالب</h2>
+      <button class="ld-close" id="mClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="foot-logo"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
+      <div>
+        <p><b>دروس البرمجة والذكاء الاصطناعي</b> — لوحة المشرف الرئيسي</p>
+        <p style="color:#9C93BF">توليد الأكواد ومراقبة الطلاب لحظيًا.</p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="lessons.html">خريطة المنهج</a>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="account.html">حسابي</a>
+      <a href="dashboard.html">لوحة المشرف</a>
+      <a href="about.html">عن الموقع</a>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="أعلى الصفحة">
+  <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/cloud.js?v=15"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s) };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)) };
+  var Cloud = window.MR1Cloud;
+  if(!Cloud) return;
+
+  var summaryData = null;
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function showMsg(el, type, txt){
+    if(!el) return;
+    el.className = "msg-box show " + type;
+    el.textContent = txt;
+  }
+  function fmtDate(iso){
+    if(!iso) return "—";
+    try{
+      return new Date(iso).toLocaleString("ar-EG", { month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" });
+    }catch(_){ return iso; }
+  }
+  function copyStr(txt, btn){
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(txt); }catch(_){}
+    if(btn){
+      var old = btn.textContent;
+      btn.textContent = "تم النسخ ✓";
+      setTimeout(function(){ btn.textContent = old; }, 1400);
+    }
+  }
+
+  $$("[data-dtab]").forEach(function(t){
+    t.addEventListener("click", function(){
+      var m = t.getAttribute("data-dtab");
+      $$("[data-dtab]").forEach(function(x){ x.classList.toggle("on", x === t) });
+      $("#dashCodeForm").style.display = m === "code" ? "block" : "none";
+      $("#dashLoginForm").style.display = m === "email" ? "block" : "none";
+      $("#dashSignupForm").style.display = "none";
+    });
+  });
+
+  $("#toggleRegBtn").addEventListener("click", function(){
+    $("#dashLoginForm").style.display = "none";
+    $("#dashSignupForm").style.display = "block";
+  });
+
+  async function loadDashboard(){
+    var s = Cloud.getSession();
+    var logged = Boolean(s && s.user);
+    $("#dashAuthBox").style.display = logged ? "none" : "block";
+    $("#claimBox").style.display = "none";
+    $("#teacherPanel").style.display = "none";
+    $("#dashHeroActs").style.display = logged ? "flex" : "none";
+
+    if(!logged) return;
+
+    var prof = await Cloud.refreshProfile().catch(function(){ return s.profile; });
+    if(!prof || prof.role !== "teacher"){
+      try{
+        var auto = await Cloud.claimTeacher("");
+        if(auto && auto.ok && auto.profile && auto.profile.role === "teacher") prof = auto.profile;
+      }catch(_){}
+    }
+
+    if(!prof || prof.role !== "teacher"){
+      $("#claimBox").style.display = "block";
+      return;
+    }
+
+    $("#teacherPanel").style.display = "block";
+    $("#dashHeroSub").textContent = "مرحبًا " + (prof.full_name || "أستاذنا") + " — إدارة الأكواد والاشتراكات ومتابعة أداء الطلاب لحظيًا.";
+
+    try{
+      summaryData = await Cloud.getTeacherSummary();
+      renderSummary();
+    }catch(err){
+      showMsg($("#dashActionMsg"), "err", "تعذر جلب بيانات اللوحة: " + (err.message || ""));
+    }
+  }
+
+  function renderSummary(){
+    if(!summaryData) return;
+    var k = summaryData.kpis || {};
+    $("#kRev").textContent = (k.revenue_egp || 0) + " ج.م";
+    $("#kCodesSub").textContent = (k.unused_codes || 0) + " كود متاح · " + (k.active_codes || 0) + " نشط";
+    $("#kTotal").textContent = k.total_students || 0;
+    $("#kGroups").textContent = (summaryData.groups || []).length + " مجموعات";
+    $("#kActive").textContent = k.active_24h || 0;
+    $("#kComp").textContent = (k.avg_completion_pct || 0) + "%";
+    $("#kBank").textContent = "بنك الأسئلة: " + (k.avg_bank_pct || 0) + "% (" + (k.bank_participants || 0) + " طلاب)";
+
+    var gSel = $("#stGroupFilter");
+    var prevG = gSel.value || "all";
+    gSel.innerHTML = '<option value="all">كل المجموعات</option>' +
+      (summaryData.groups || []).map(function(g){ return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join("");
+    if((summaryData.groups || []).indexOf(prevG) > -1) gSel.value = prevG;
+
+    var students = summaryData.students || [];
+    $("#lessonStatsGrid").innerHTML = Cloud.LESSONS_META.map(function(l){
+      var totalDone = 0;
+      var started = 0;
+      students.forEach(function(st){
+        var c = (st.lessons_map && st.lessons_map[l.code]) || 0;
+        if(c > 0) started++;
+        totalDone += c;
+      });
+      var avgPct = students.length ? Math.round((totalDone / (students.length * l.chapters)) * 100) : 0;
+      return '<div class="prog-card' + (l.unit===4?" ch4":"") + '">' +
+        '<div class="prog-top"><span class="prog-code">الدرس ' + l.code + '</span><b>' + avgPct + '%</b></div>' +
+        '<b style="font-size:14.5px">' + l.title + '</b>' +
+        '<div class="prog-bar"><i style="width:' + avgPct + '%"></i></div>' +
+        '<div class="prog-meta"><span>بدأه ' + started + ' من ' + students.length + ' طالب</span></div>' +
+      '</div>';
+    }).join("");
+
+    renderCodesTable();
+    renderStudentsTable();
+  }
+
+  function getFilteredCodes(){
+    var list = (summaryData && summaryData.codes) ? summaryData.codes.slice() : [];
+    var q = ($("#codeSearch").value || "").trim().toLowerCase();
+    var pF = $("#codePlanFilter").value || "all";
+    var sF = $("#codeStatusFilter").value || "all";
+    return list.filter(function(c){
+      if(pF !== "all" && c.plan_type !== pF) return false;
+      if(sF !== "all" && c.effective_status !== sF) return false;
+      if(!q) return true;
+      return [c.code, c.note, c.plan_type].join(" ").toLowerCase().indexOf(q) > -1;
+    });
+  }
+
+  var STATUS_AR = { unused:"متاح لم يُستخدم", active:"نشط الآن", expired:"منتهي", revoked:"موقوف" };
+  var STATUS_CLS = { unused:"warn", active:"ok", expired:"bad", revoked:"bad" };
+
+  function renderCodesTable(){
+    var list = getFilteredCodes();
+    var total = (summaryData && summaryData.codes) ? summaryData.codes.length : 0;
+    $("#codesCountLbl").textContent = "المعروض: " + list.length + " من " + total + " كود";
+    if(!list.length){
+      $("#codesBody").innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:20px">لا توجد أكواد مطابقة للفلتر الحالي.</td></tr>';
+      return;
+    }
+    $("#codesBody").innerHTML = list.map(function(c){
+      var st = c.effective_status || c.status;
+      var planLbl = Cloud.PLAN_LABELS[c.plan_type] || c.plan_type;
+      var remStr = "";
+      if(c.expires_at){
+        var remMin = Math.max(0, Math.ceil((new Date(c.expires_at).getTime() - Date.now()) / 60000));
+        remStr = st === "active" ? (" · متبقي " + remMin + "د") : (" · انتهى " + fmtDate(c.expires_at));
+      } else if(c.duration_minutes){
+        remStr = " · مدة " + c.duration_minutes + " دقيقة";
+      }
+      var devCount = Array.isArray(c.bound_devices) ? c.bound_devices.length : 0;
+      return '<tr>' +
+        '<td><span class="code-pill">' + esc(c.code) + '</span></td>' +
+        '<td><b>' + esc(planLbl) + '</b>' + (c.price_egp ? ('<br><small style="color:#065F46;font-weight:700">' + c.price_egp + ' جنيه</small>') : "") + '</td>' +
+        '<td><span class="pill-sm ' + (STATUS_CLS[st]||"") + '">' + esc(STATUS_AR[st]||st) + '</span><br><small style="color:var(--ink-3)">' + esc(remStr) + '</small></td>' +
+        '<td>' + devCount + ' / ' + (c.max_devices || 1) + '</td>' +
+        '<td><small>' + esc(c.note || "—") + '</small></td>' +
+        '<td><div class="st-acts">' +
+          '<button class="act-btn" type="button" data-cop="copy" data-code="' + esc(c.code) + '">نسخ</button>' +
+          '<button class="act-btn" type="button" data-cop="msg" data-code="' + esc(c.code) + '" data-plan="' + esc(planLbl) + '">رسالة التسليم</button>' +
+          (c.duration_minutes ? ('<button class="act-btn" type="button" data-cop="extend" data-cid="' + esc(c.id) + '">+15د</button>') : "") +
+          (devCount ? ('<button class="act-btn" type="button" data-cop="reset_devices" data-cid="' + esc(c.id) + '">فك الجهاز</button>') : "") +
+          (st === "revoked"
+            ? ('<button class="act-btn" type="button" data-cop="reactivate" data-cid="' + esc(c.id) + '">تفعيل</button>')
+            : ('<button class="act-btn" type="button" data-cop="revoke" data-cid="' + esc(c.id) + '">إيقاف</button>')) +
+          '<button class="act-btn danger" type="button" data-cop="delete" data-cid="' + esc(c.id) + '">حذف</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  $("#codesBody").addEventListener("click", async function(e){
+    var btn = e.target.closest("[data-cop]");
+    if(!btn) return;
+    var op = btn.getAttribute("data-cop");
+    if(op === "copy"){
+      copyStr(btn.getAttribute("data-code"), btn);
+      return;
+    }
+    if(op === "msg"){
+      var cd = btn.getAttribute("data-code");
+      var pl = btn.getAttribute("data-plan");
+      var txt = "أهلاً بك في منصة MR1 لتطبيقات الويب!\nباقتك: " + pl + "\nكود التفعيل الخاص بك: " + cd + "\nافتح المنصة وأدخل الكود مباشرة:\nhttps://mr1-programming.vercel.app";
+      copyStr(txt, btn);
+      return;
+    }
+    var cid = btn.getAttribute("data-cid");
+    if(op === "delete" && !confirm("حذف هذا الكود نهائيًا؟")) return;
+    try{
+      await Cloud.teacherAction({ action: "code_action", code_id: cid, op: op, minutes: 15 });
+      showMsg($("#codeActionMsg"), "ok", "تم تنفيذ الإجراء على الكود ✓");
+      loadDashboard();
+    }catch(err){
+      showMsg($("#codeActionMsg"), "err", err.message || "تعذر تنفيذ الإجراء");
+    }
+  });
+
+  $("#genCodesForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    try{
+      showMsg($("#codeActionMsg"), "info", "جارٍ توليد الأكواد…");
+      var res = await Cloud.teacherAction({
+        action: "generate_codes",
+        plan_type: $("#genPlan").value,
+        count: Number($("#genCount").value || 1),
+        note: $("#genNote").value
+      });
+      var newList = (res && res.codes) ? res.codes.map(function(c){ return c.code; }) : [];
+      $("#genOutPre").textContent = newList.join("\n");
+      $("#genOutBox").classList.add("show");
+      showMsg($("#codeActionMsg"), "ok", "تم توليد " + newList.length + " كود بنجاح ✓");
+      loadDashboard();
+    }catch(err){
+      showMsg($("#codeActionMsg"), "err", err.message || "تعذر توليد الأكواد");
+    }
+  });
+
+  $("#copyAllGenBtn").addEventListener("click", function(){
+    copyStr($("#genOutPre").textContent, $("#copyAllGenBtn"));
+  });
+
+  $("#codeSearch").addEventListener("input", renderCodesTable);
+  $("#codePlanFilter").addEventListener("change", renderCodesTable);
+  $("#codeStatusFilter").addEventListener("change", renderCodesTable);
+
+  function getFilteredStudents(){
+    var list = (summaryData && summaryData.students) ? summaryData.students.slice() : [];
+    var q = ($("#stSearch").value || "").trim().toLowerCase();
+    var grp = $("#stGroupFilter").value || "all";
+    var sort = $("#stSort").value || "recent";
+
+    list = list.filter(function(st){
+      if(grp !== "all" && st.group_name !== grp) return false;
+      if(!q) return true;
+      var hay = [st.full_name, st.email, st.student_code, st.access_code, st.group_name].join(" ").toLowerCase();
+      return hay.indexOf(q) > -1;
+    });
+
+    list.sort(function(a, b){
+      if(sort === "completion") return (b.completion_pct || 0) - (a.completion_pct || 0);
+      if(sort === "bank") return (b.bank_pct || -1) - (a.bank_pct || -1);
+      if(sort === "name") return String(a.full_name || "").localeCompare(String(b.full_name || ""), "ar");
+      return new Date(b.last_seen_at || 0).getTime() - new Date(a.last_seen_at || 0).getTime();
+    });
+    return list;
+  }
+
+  function renderStudentsTable(){
+    var list = getFilteredStudents();
+    var total = (summaryData && summaryData.students) ? summaryData.students.length : 0;
+    $("#studentsShownLbl").textContent = "المعروض: " + list.length + " من " + total + " طالب";
+
+    if(!list.length){
+      $("#studentsBody").innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--ink-3);padding:24px">لا يوجد طلاب مطابقون للبحث أو لم يُفعّل طلاب أكوادهم بعد.</td></tr>';
+      return;
+    }
+
+    $("#studentsBody").innerHTML = list.map(function(st){
+      var compCls = st.completion_pct >= 70 ? "ok" : (st.completion_pct >= 25 ? "warn" : "");
+      var bankTxt = st.bank_score ? (st.bank_score + " (" + Math.round(st.bank_pct || 0) + "%)") : "لم يحل";
+      var bankCls = st.bank_pct == null ? "" : (st.bank_pct >= 75 ? "ok" : (st.bank_pct >= 50 ? "warn" : "bad"));
+      var planTxt = Cloud.PLAN_LABELS[st.plan_type] || "—";
+      return '<tr>' +
+        '<td><b>' + esc(st.full_name) + '</b><br><small style="color:var(--ink-3)">' + esc(planTxt) + '</small></td>' +
+        '<td>' + esc(st.group_name || "—") + (st.student_code ? '<br><small style="color:var(--ink-3)">كود: ' + esc(st.student_code) + '</small>' : "") + '</td>' +
+        '<td><span class="pill-sm ' + compCls + '">' + st.completion_pct + '% (' + st.chapters_completed + '/56)</span></td>' +
+        '<td><span class="pill-sm ' + bankCls + '">' + esc(bankTxt) + '</span></td>' +
+        '<td><small>' + esc(fmtDate(st.last_seen_at)) + '</small></td>' +
+        '<td><div class="st-acts">' +
+          '<button class="act-btn" type="button" data-act="view" data-id="' + esc(st.id) + '">تفاصيل</button>' +
+          '<button class="act-btn" type="button" data-act="edit" data-id="' + esc(st.id) + '">تعديل</button>' +
+          '<button class="act-btn" type="button" data-act="reset" data-id="' + esc(st.id) + '">تصفير</button>' +
+          '<button class="act-btn danger" type="button" data-act="del" data-id="' + esc(st.id) + '">حذف</button>' +
+        '</div></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  function openStudentModal(st, mode){
+    var modal = $("#studentModal");
+    $("#mTitle").textContent = (mode === "edit" ? "تعديل بيانات: " : "تقرير الطالب: ") + (st.full_name || "");
+    if(mode === "edit"){
+      $("#mBody").innerHTML =
+        '<form id="editStForm">' +
+          '<div class="f-grp"><label>الاسم الكامل</label><input id="eStName" required value="' + esc(st.full_name) + '"></div>' +
+          '<div class="f-row2">' +
+            '<div class="f-grp"><label>المجموعة / الفصل</label><input id="eStGroup" required value="' + esc(st.group_name) + '"></div>' +
+            '<div class="f-grp"><label>كود الطالب</label><input id="eStCode" value="' + esc(st.student_code || "") + '"></div>' +
+          '</div>' +
+          '<button class="btn btn-sun" type="submit">حفظ التعديلات</button>' +
+        '</form>';
+      $("#editStForm").addEventListener("submit", async function(e){
+        e.preventDefault();
+        await Cloud.teacherAction({
+          action: "update_student",
+          student_id: st.id,
+          full_name: $("#eStName").value,
+          group_name: $("#eStGroup").value,
+          student_code: $("#eStCode").value
+        });
+        modal.classList.remove("open");
+        showMsg($("#dashActionMsg"), "ok", "تم تحديث بيانات الطالب بنجاح ✓");
+        loadDashboard();
+      });
+    } else {
+      var lessonsHtml = Cloud.LESSONS_META.map(function(l){
+        var done = (st.lessons_map && st.lessons_map[l.code]) || 0;
+        var q = (st.quizzes || []).find(function(x){ return x.source_key === "lesson-" + l.code });
+        var qStr = q ? (q.score + " / " + q.total_questions + " (" + Math.round(q.pct || 0) + "%)") : "—";
+        return '<div class="prog-card' + (l.unit===4?" ch4":"") + '">' +
+          '<div class="prog-top"><span class="prog-code">الدرس ' + l.code + '</span><b>' + done + '/8 فصول</b></div>' +
+          '<b style="font-size:13.5px">' + l.title + '</b>' +
+          '<div style="font-size:12px;color:var(--ink-2)">تمارين الدرس: <b>' + qStr + '</b></div>' +
+        '</div>';
+      }).join("");
+      $("#mBody").innerHTML =
+        '<p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px">' +
+          '<b>الكود:</b> ' + esc(st.access_code || st.student_code || "—") + ' · <b>المجموعة:</b> ' + esc(st.group_name) +
+          ' · <b>بنك الأسئلة:</b> ' + esc(st.bank_score || "لم يحل") +
+        '</p>' +
+        '<div class="prog-grid">' + lessonsHtml + '</div>';
+    }
+    modal.classList.add("open");
+  }
+
+  $("#studentsBody").addEventListener("click", async function(e){
+    var btn = e.target.closest("[data-act]");
+    if(!btn || !summaryData) return;
+    var act = btn.getAttribute("data-act");
+    var id = btn.getAttribute("data-id");
+    var st = (summaryData.students || []).find(function(x){ return x.id === id });
+    if(!st) return;
+
+    if(act === "view") openStudentModal(st, "view");
+    else if(act === "edit") openStudentModal(st, "edit");
+    else if(act === "reset"){
+      if(!confirm("هل تريد تصفير تقدّم ونتائج الطالب " + st.full_name + "؟")) return;
+      await Cloud.teacherAction({ action: "reset_student_progress", student_id: id, target: "all" });
+      showMsg($("#dashActionMsg"), "ok", "تم تصفير تقدّم الطالب بنجاح.");
+      loadDashboard();
+    } else if(act === "del"){
+      if(!confirm("تحذير: سيتم حذف حساب الطالب " + st.full_name + " نهائيًا. متأكد؟")) return;
+      await Cloud.teacherAction({ action: "delete_student", student_id: id });
+      showMsg($("#dashActionMsg"), "ok", "تم حذف حساب الطالب.");
+      loadDashboard();
+    }
+  });
+
+  $("#mClose").addEventListener("click", function(){ $("#studentModal").classList.remove("open") });
+  $("#studentModal").addEventListener("click", function(e){ if(e.target === $("#studentModal")) $("#studentModal").classList.remove("open") });
+
+  $("#stSearch").addEventListener("input", renderStudentsTable);
+  $("#stGroupFilter").addEventListener("change", renderStudentsTable);
+  $("#stSort").addEventListener("change", renderStudentsTable);
+
+  $("#dashCodeForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    try{
+      showMsg($("#dashAuthMsg"), "info", "جارٍ التحقق من كود المشرف…");
+      await Cloud.redeemCode({ code: $("#dAdminCode").value });
+      loadDashboard();
+    }catch(err){
+      showMsg($("#dashAuthMsg"), "err", err.message || "كود المشرف غير صحيح");
+    }
+  });
+
+  $("#dashLoginForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    try{
+      showMsg($("#dashAuthMsg"), "info", "جارٍ تسجيل الدخول…");
+      await Cloud.signIn({ email: $("#dLoginEmail").value, password: $("#dLoginPass").value });
+      loadDashboard();
+    }catch(err){
+      showMsg($("#dashAuthMsg"), "err", err.message || "خطأ في تسجيل الدخول");
+    }
+  });
+
+  $("#dashSignupForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    try{
+      showMsg($("#dashAuthMsg"), "info", "جارٍ إنشاء الحساب…");
+      await Cloud.signUp({ fullName: $("#dRegName").value, groupName: "إدارة المنصة", email: $("#dRegEmail").value, password: $("#dRegPass").value });
+      loadDashboard();
+    }catch(err){
+      showMsg($("#dashAuthMsg"), "err", err.message || "خطأ في التسجيل");
+    }
+  });
+
+  $("#claimForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    try{
+      showMsg($("#claimMsg"), "info", "جارٍ التحقق من كود المشرف…");
+      await Cloud.claimTeacher($("#teacherCodeInput").value);
+      loadDashboard();
+    }catch(err){
+      showMsg($("#claimMsg"), "err", err.message || "كود المشرف غير صحيح");
+    }
+  });
+
+  $("#passcodeForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+    try{
+      await Cloud.teacherAction({ action: "update_passcode", new_passcode: $("#newPasscodeInput").value });
+      $("#newPasscodeInput").value = "";
+      showMsg($("#secMsg"), "ok", "تم تحديث كود المشرف بنجاح ✓");
+    }catch(err){
+      showMsg($("#secMsg"), "err", err.message || "تعذر تحديث الكود");
+    }
+  });
+
+  function downloadCsv(filename, rows){
+    var csv = "\uFEFF" + rows.map(function(r){
+      return r.map(function(v){ return '"' + String(v).replace(/"/g,'""') + '"'; }).join(",");
+    }).join("\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  $("#exportCsvBtn").addEventListener("click", function(){
+    if(!summaryData || !summaryData.students) return;
+    var rows = [["الاسم","الباقة","المجموعة","الكود","الفصول المكتملة","نسبة الإتمام %","درجة بنك الأسئلة","نسبة البنك %","آخر نشاط"]];
+    getFilteredStudents().forEach(function(st){
+      rows.push([
+        st.full_name || "", Cloud.PLAN_LABELS[st.plan_type] || "", st.group_name || "", st.student_code || "",
+        String(st.chapters_completed || 0), String(st.completion_pct || 0),
+        st.bank_score || "", st.bank_pct != null ? String(st.bank_pct) : "",
+        st.last_seen_at || ""
+      ]);
+    });
+    downloadCsv("mr1-students-report.csv", rows);
+  });
+
+  $("#exportCodesCsvBtn").addEventListener("click", function(){
+    if(!summaryData || !summaryData.codes) return;
+    var rows = [["الكود","الباقة","السعر (ج.م)","المدة (دقيقة)","الحالة","الأجهزة","انتهاء الصلاحية","ملاحظة"]];
+    getFilteredCodes().forEach(function(c){
+      rows.push([
+        c.code, Cloud.PLAN_LABELS[c.plan_type] || c.plan_type, String(c.price_egp || 0),
+        c.duration_minutes ? String(c.duration_minutes) : "مفتوح",
+        c.effective_status || c.status,
+        String((c.bound_devices || []).length) + "/" + String(c.max_devices || 1),
+        c.expires_at || "", c.note || ""
+      ]);
+    });
+    downloadCsv("mr1-access-codes.csv", rows);
+  });
+
+  $("#refreshDashBtn").addEventListener("click", loadDashboard);
+  $("#dashLogoutBtn").addEventListener("click", async function(){
+    await Cloud.signOut();
+    loadDashboard();
+  });
+
+  loadDashboard();
+})();
+</script>
+</body>
+</html>

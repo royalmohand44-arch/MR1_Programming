@@ -5,10 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFC72C">
 <title>عن الموقع — دروس تطبيقات الويب | MR1</title>
-<meta name="description" content="عن موقع دروس تطبيقات الويب: الفكرة، المصدر، طريقة الاستخدام، والهوية البصرية.">
+<meta name="description" content="عن موقع دروس تطبيقات الويب: الفكرة، المحتوى، وطريقة الدراسة.">
+<meta property="og:url" content="https://mr1-programming.vercel.app/about.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دروس تطبيقات الويب | MR1">
+<meta property="og:title" content="عن الموقع — دروس تطبيقات الويب | MR1">
+<meta property="og:description" content="عن موقع دروس تطبيقات الويب: الفكرة، المحتوى، وطريقة الدراسة.">
+<meta property="og:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="عن الموقع — دروس تطبيقات الويب | MR1">
+<meta name="twitter:description" content="عن موقع دروس تطبيقات الويب: الفكرة، المحتوى، وطريقة الدراسة.">
+<meta name="twitter:image" content="https://mr1-programming.vercel.app/assets/img/og-cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس الويب">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/img/mr1-logo.png">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
 </head>
 <body id="top" data-page="about">
 <header class="top">
@@ -20,11 +38,19 @@
     <nav class="nav" id="nav">
       <a href="index.html">الرئيسية</a>
       <a href="lessons.html">خريطة المنهج</a>
-      <a href="lesson-3-2/index.html">الدرس 3-2</a>
-      <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <button class="nav-lessons-btn" id="lessonsFinderBtn" type="button" aria-expanded="false" aria-controls="lessonsDrawer">
+        <span>الدروس</span>
+        <span class="ld-badge">7</span>
+        <svg class="chev ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <a href="review.html">بنك الأسئلة</a>
+      <a href="account.html" class="nav-acc" id="navAccBtn">حسابي</a>
       <a href="about.html" class="on">عن الموقع</a>
     </nav>
-    <a class="btn btn-sun btn-sm" href="lesson-3-2/index.html" style="flex:none">ابدأ الدرس</a>
+    <a class="ig-btn" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="إنستجرام" title="حساب إنستجرام">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="btn btn-sun btn-sm" href="lesson-3-1/index.html" style="flex:none">ابدأ الدرس</a>
   </div>
   <div class="prog"><i id="progBar"></i></div>
 </header>
@@ -37,52 +63,44 @@
 
     <section class="sec" style="margin-top:20px">
       <div class="sec-h"><span class="sec-n">✦</span><h2>عن الموقع</h2></div>
-      <p class="sec-sub">إيه الفكرة، والمحتوى جاي منين، وإزاي تستخدمه صح</p>
+      <p class="sec-sub">إيه الفكرة، والمحتوى بيغطي إيه، وإزاي تذاكر صح</p>
+
+      <img class="about-banner" src="assets/img/about-studio.jpg" alt="منصة دروس تطبيقات الويب التفاعلية">
 
       <div class="grid g2">
         <div class="card peel">
           <div class="idea" style="margin-bottom:6px"><span class="idea-ic" style="--c:var(--sun)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><b>الفكرة</b></div>
-          <p class="p" style="margin-bottom:0">الموقع ده مش ملخص ولا مذكرة. هو <b>شرح كامل</b> لمحتوى ملفات الدروس، مقسّم لفصول قصيرة، كل فصل بيبدأ من السؤال «ليه أصلاً؟» قبل التعريف، وبيخلص بملخص مركّز. الهدف إنك تفهم الفكرة من جذورها وتقدر تشرحها بنفسك، من غير ما تحتاج مصدر خارجي.</p>
+          <p class="p" style="margin-bottom:0">الموقع ده مش ملخص ولا مذكرة. هو <b>شرح كامل</b> لمنهج تطبيقات الويب، مقسّم لفصول قصيرة، كل فصل بيبدأ من السؤال «ليه أصلاً؟» قبل التعريف، وبيخلص بملخص مركّز. الهدف إنك تفهم الفكرة من جذورها وتقدر تشرحها بنفسك.</p>
         </div>
         <div class="card">
-          <div class="idea" style="margin-bottom:6px"><span class="idea-ic" style="--c:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><b>المصدر</b></div>
-          <p class="p" style="margin-bottom:0">المحتوى مبني حرفيًا على ملفَّي الدرسين المرفقين: <b>3-2 طرق اتصال تطبيقات الويب</b>، و<b>3-3 أساسيات تقنية الواجهة الأمامية</b>. كل تعريف وكل مثال وكل سؤال في التمارين موجود في الملفات — إحنا بس فكّكناها وشرحناها وربطنا أجزاءها ببعض.</p>
+          <div class="idea" style="margin-bottom:6px"><span class="idea-ic" style="--c:#E0EBFF"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><b>المحتوى</b></div>
+          <p class="p" style="margin-bottom:0">بيغطي دروس مادة <b>البرمجة والذكاء الاصطناعي (الصف الثاني بكالوريا)</b> — الوحدة الثالثة (<b>3-1</b> إلى <b>3-3</b>) والوحدة الرابعة (<b>4-1</b> إلى <b>4-4</b>) بالترتيب، بالإضافة إلى <b>بنك الأسئلة الشامل</b> وإمكانية تحميل كل درس بصيغة PDF للمشتركين.</p>
         </div>
       </div>
 
       <h3 class="h3"><span class="k">1</span> إزاي تستخدم الموقع؟</h3>
       <ol class="msteps">
-        <li><b>ابدأ من الدرس 3-2</b><br>افتح صفحة الدرس 3-2، واقرأ الفصول بالترتيب من 1 لـ 8 — بعدها الدرس 3-3 بيبني عليها.</li>
-        <li><b>جرّب الأدوات</b><br>كل أداة موجودة عشان توضّح فكرة معيّنة — مش ديكور. جرّبها وهي هتوضّح.</li>
-        <li><b>اختبر نفسك</b><br>كل درس فيه صفحة تمارين بتصحيح فوري وسبب لكل إجابة (13 سؤال في 3-2، و24 في 3-3).</li>
-        <li><b>راجع بالخلاصة</b><br>صفحة الخلاصة فيها كل درس في صفحة واحدة + معجم مصطلحات وإجابة السؤال الرئيسي.</li>
+        <li><b>ابدأ من الدرس الأول أو اختر من دليل الدروس</b><br>افتح صفحة الدرس من «الدروس» في الشريط العلوي أو من خريطة المنهج، واقرأ الفصول بالترتيب.</li>
+        <li><b>جرّب الأدوات</b><br>كل أداة موجودة عشان توضّح فكرة معيّنة — جرّبها بإيدك قبل ما تكمل.</li>
+        <li><b>اختبر نفسك</b><br>كل درس فيه تمارين بتصحيح فوري + <a href="review.html" style="font-weight:700">بنك الأسئلة الشامل للفصل الثالث</a>.</li>
+        <li><b>راجع بالخلاصة والـ PDF</b><br>صفحة الخلاصة بتقفل كل درس في صفحة واحدة، وتقدر تنزّل أي درس أو بنك الأسئلة بصيغة PDF للمراجعة والطباعة.</li>
       </ol>
 
-      <h3 class="h3"><span class="k">2</span> الهوية البصرية</h3>
-      <p class="p">التصميم مبني على هوية <b>MR1</b>: خط <b>Lalezar</b> للعناوين و<b>Readex Pro</b> للنصوص، لون أساسي بنفسجي غامق <span class="mono">#24124F</span>، وأصفر <span class="mono">#FFC72C</span> للبراند، مع زوايا دائرية كبيرة وحدود سميكة وظل مسطّح بيدي إحساس «الستيكر».</p>
-      <div class="grid g2" style="margin-top:10px">
-        <div class="card tight">
-          <b>الألوان</b>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px">
-            <div><span style="display:block;height:48px;border-radius:12px;background:#24124F;border:2px solid #E4E0F2"></span><span class="mono" style="display:block;font-size:10.5px;color:var(--ink-3);margin-top:4px;text-align:center">#24124F</span></div>
-            <div><span style="display:block;height:48px;border-radius:12px;background:#FFC72C;border:2px solid #E4E0F2"></span><span class="mono" style="display:block;font-size:10.5px;color:var(--ink-3);margin-top:4px;text-align:center">#FFC72C</span></div>
-            <div><span style="display:block;height:48px;border-radius:12px;background:#F3F1FA;border:2px solid #E4E0F2"></span><span class="mono" style="display:block;font-size:10.5px;color:var(--ink-3);margin-top:4px;text-align:center">#F3F1FA</span></div>
-            <div><span style="display:block;height:48px;border-radius:12px;background:#1FBF75;border:2px solid #E4E0F2"></span><span class="mono" style="display:block;font-size:10.5px;color:var(--ink-3);margin-top:4px;text-align:center">#1FBF75</span></div>
+      <h3 class="h3"><span class="k">2</span> تواصل وتابع الجديد</h3>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px">
+        <div class="idea">
+          <span class="idea-ic" style="--c:var(--tint-animated)">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div>
+            <b>تابعنا على إنستجرام</b>
+            <p style="margin-bottom:0">للتواصل، الاستفسارات، ومتابعة الدروس والتحديثات الجديدة.</p>
           </div>
         </div>
-        <div class="card tight">
-          <b>التقنيات</b>
-          <ul class="ul" style="margin-bottom:0;font-size:14px">
-            <li>HTML + CSS + JavaScript خام — بدون أي مكتبات.</li>
-            <li>RTL كامل بخصائص منطقية (logical properties).</li>
-            <li>يعمل أوفلاين — مفيش أي طلبات خارجية غير الخطوط.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="note blue" style="margin-top:18px">
-        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
-        <div><b>ملاحظة:</b> الموقع ملفات ثابتة — تقدر تفتحه من جهازك مباشرة، أو ترفعه على أي استضافة، أو تشاركه كملف ZIP. مفيش خادم ولا قاعدة بيانات.</div>
+        <a class="btn btn-sun btn-sm" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          افتح إنستجرام
+        </a>
       </div>
     </section>
   </main>
@@ -94,17 +112,27 @@
       <span class="foot-logo"><img src="assets/img/mr1-logo.png" alt="MR1"></span>
       <div>
         <p><b>دروس تطبيقات الويب</b> — شرح تفاعلي</p>
-        <p style="color:#9C93BF">مبني على محتوى ملفات الدروس بالكامل، بدون مصادر خارجية.</p>
+        <p style="color:#9C93BF">شرح تفاعلي لمنهج تطبيقات الويب من الجذور.</p>
       </div>
     </div>
     <div class="foot-links">
       <a href="index.html">الرئيسية</a>
       <a href="lessons.html">خريطة المنهج</a>
+      <a href="lesson-3-1/index.html">الدرس 3-1</a>
       <a href="lesson-3-2/index.html">الدرس 3-2</a>
       <a href="lesson-3-3/index.html">الدرس 3-3</a>
+      <a href="lesson-4-1/index.html">الدرس 4-1</a>
+      <a href="lesson-4-2/index.html">الدرس 4-2</a>
+      <a href="lesson-4-3/index.html">الدرس 4-3</a>
+      <a href="lesson-4-4/index.html">الدرس 4-4</a>
+      <a href="review.html">بنك الأسئلة</a>
       <a href="lesson-3-3/07-exercises.html">تمارين</a>
       <a href="about.html">عن الموقع</a>
       <a href="#top">أعلى الصفحة</a>
+      <a class="foot-ig" href="https://www.instagram.com/iammuhannd?evlk=eTdkejRqMnBmYXc2" target="_blank" rel="noopener noreferrer" aria-label="حساب إنستجرام">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>إنستجرام</span>
+      </a>
     </div>
   </div>
 </footer>
@@ -113,5 +141,6 @@
   <svg class="ic" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/cloud.js?v=15"></script>
 </body>
 </html>

@@ -29,6 +29,261 @@
     if(h === here) a.classList.add('on');
   });
 
+  /* ---------- مستكشف الدروس السريع (#lessonsDrawer) ---------- */
+  var finderBtn = $('#lessonsFinderBtn');
+  if(finderBtn && !$('#lessonsDrawer')){
+    var mLink = $('link[rel="manifest"]');
+    var base = mLink ? mLink.getAttribute('href').replace(/manifest\.webmanifest$/, '') : '';
+    var LESSONS_CATALOG = [
+      {
+        code:'3-1', unit:3, title:'البنية العامة لتطبيقات الويب',
+        desc:'الواجهة الأمامية والخلفية وقاعدة البيانات وتدفق الطلب وتشخيص الأعطال.',
+        dir:'lesson-3-1', pdf:'assets/pdf/mr1-lesson-3-1.pdf',
+        chapters:[
+          ['01-web-app.html','ماهية تطبيق الويب'],
+          ['02-three-layers.html','الطبقات الثلاث'],
+          ['03-request-flow.html','تدفق الطبقات الثلاث'],
+          ['04-familiar-apps.html','تطبيقات الويب المألوفة'],
+          ['05-engineer-design.html','فكّر كمهندس'],
+          ['06-full-example.html','أمثلة وتطبيق عملي'],
+          ['07-exercises.html','تمارين 3-1'],
+          ['08-summary.html','الخلاصة والمعجم']
+        ]
+      },
+      {
+        code:'3-2', unit:3, title:'طرق اتصال تطبيقات الويب',
+        desc:'العميل والخادم، HTTP وHTTPS، GET وPOST، رموز الحالة، وAPI وJSON.',
+        dir:'lesson-3-2', pdf:'assets/pdf/mr1-lesson-3-2.pdf',
+        chapters:[
+          ['01-client-server.html','العميل والخادم'],
+          ['02-http-https.html','HTTP و HTTPS'],
+          ['03-get-post.html','GET و POST'],
+          ['04-status-codes.html','رموز الحالة'],
+          ['05-api-json.html','API و JSON'],
+          ['06-full-example.html','مثال متكامل'],
+          ['07-exercises.html','تمارين 3-2'],
+          ['08-summary.html','الخلاصة والمعجم']
+        ]
+      },
+      {
+        code:'3-3', unit:3, title:'أساسيات تقنية الواجهة الأمامية',
+        desc:'HTML وCSS وJavaScript، الدلالية، الوصول وSEO، التجاوب، وأطر العمل.',
+        dir:'lesson-3-3', pdf:'assets/pdf/mr1-lesson-3-3.pdf',
+        chapters:[
+          ['01-three-roles.html','الأدوار الثلاثة'],
+          ['02-semantic-html.html','HTML الدلالية'],
+          ['03-accessibility-seo.html','إمكانية الوصول و SEO'],
+          ['04-responsive.html','التصميم المتجاوب'],
+          ['05-frameworks.html','المكتبات وأطر العمل'],
+          ['06-full-example.html','مثال متكامل'],
+          ['07-exercises.html','تمارين 3-3'],
+          ['08-summary.html','الخلاصة والمعجم']
+        ]
+      },
+      {
+        code:'4-1', unit:4, title:'أنواع الوسائط وخصائصها',
+        desc:'مقارنة الوسائط الخمس، نقاط القوة والقيود للمواقع، واختيار مزيج الوسائط.',
+        dir:'lesson-4-1', pdf:'assets/pdf/mr1-lesson-4-1.pdf',
+        chapters:[
+          ['01-media-comparison.html','مقارنة أنواع الوسائط'],
+          ['02-website-strengths-limits.html','نقاط قوة وقيود الموقع'],
+          ['03-choosing-by-purpose.html','الاختيار وفق الغرض والجمهور'],
+          ['04-engineer-public-library.html','فكّر كمهندس: مكتبة عامة'],
+          ['05-full-example.html','أمثلة وتطبيق عملي'],
+          ['06-applied-scenarios.html','سيناريوهات تطبيقية'],
+          ['07-exercises.html','تمارين 4-1'],
+          ['08-summary.html','الخلاصة والمعجم']
+        ]
+      },
+      {
+        code:'4-2', unit:4, title:'تصميم المعلومات وتجربة المستخدم',
+        desc:'شخصية المستخدم Persona، المخطط الهيكلي Wireframe، مبادئ CRAP، UCD وإمكانية الوصول.',
+        dir:'lesson-4-2', pdf:'assets/pdf/mr1-lesson-4-2.pdf',
+        chapters:[
+          ['01-persona.html','شخصية المستخدم Persona'],
+          ['02-wireframe.html','المخطط الهيكلي Wireframe'],
+          ['03-crap-principles.html','مبادئ التصميم CRAP'],
+          ['04-ucd-usability-accessibility.html','UCD وإمكانية الوصول'],
+          ['05-engineer-clinic.html','فكّر كمهندس: بوابة العيادة'],
+          ['06-full-example.html','أمثلة وتطبيق عملي'],
+          ['07-exercises.html','تمارين 4-2'],
+          ['08-summary.html','الخلاصة والمعجم']
+        ]
+      },
+      {
+        code:'4-3', unit:4, title:'طرق تقييم المواقع الإلكترونية',
+        desc:'التقييم النوعي والكمي، تحليلات الويب (PV، الارتداد، CVR)، والتقييم الإرشادي.',
+        dir:'lesson-4-3', pdf:'assets/pdf/mr1-lesson-4-3.pdf',
+        chapters:[
+          ['01-qualitative-vs-quantitative.html','التقييم النوعي والكمي'],
+          ['02-web-analytics.html','تحليلات الويب'],
+          ['03-heuristic-evaluation.html','التقييم الإرشادي'],
+          ['04-engineer-bookstore.html','فكّر كمهندس: متجر الكتب'],
+          ['05-full-example.html','أمثلة وتطبيق عملي'],
+          ['06-applied-scenarios.html','سيناريوهات تطبيقية'],
+          ['07-exercises.html','تمارين 4-3'],
+          ['08-summary.html','الخلاصة والمعجم']
+        ]
+      },
+      {
+        code:'4-4', unit:4, title:'عملية التحسين التكراري للمواقع',
+        desc:'دورة PDCA للتحسين المستمر، أنماط التفكير التصميمي غير الخطية، واختبار A/B المنضبط.',
+        dir:'lesson-4-4', pdf:'assets/pdf/mr1-lesson-4-4.pdf',
+        chapters:[
+          ['01-pdca-cycle.html','دورة PDCA'],
+          ['02-design-thinking.html','التفكير التصميمي'],
+          ['03-ab-testing.html','اختبار A/B المنضبط'],
+          ['04-engineer-club-page.html','فكّر كمهندس: صفحة النادي'],
+          ['05-full-example.html','أمثلة وتطبيق عملي'],
+          ['06-applied-scenarios.html','سيناريوهات تطبيقية'],
+          ['07-exercises.html','تمارين 4-4'],
+          ['08-summary.html','الخلاصة والمعجم']
+        ]
+      }
+    ];
+
+    var activeDir = (location.pathname.match(/lesson-\d-\d/) || [''])[0];
+    var drawer = document.createElement('div');
+    drawer.id = 'lessonsDrawer';
+    drawer.className = 'lessons-drawer';
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-label', 'مستكشف الدروس السريع');
+    drawer.innerHTML =
+      '<div class="ld-backdrop" data-ld-close="1"></div>' +
+      '<div class="ld-panel">' +
+        '<div class="ld-head">' +
+          '<div class="ld-title"><h2>دليل الدروس السريع</h2><span class="ld-pill">الوحدة 3 + الوحدة 4</span></div>' +
+          '<button class="ld-close" type="button" data-ld-close="1" aria-label="إغلاق">✕</button>' +
+        '</div>' +
+        '<div class="ld-toolbar">' +
+          '<div class="ld-search-wrap">' +
+            '<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+            '<input class="ld-search" id="lessonSearchInput" type="search" placeholder="ابحث عن درس أو مفهوم (مثل: HTTP، CRAP، PDCA، JSON)…">' +
+          '</div>' +
+          '<div class="ld-tabs">' +
+            '<button class="ld-tab on" type="button" data-ld-unit="all">الكل</button>' +
+            '<button class="ld-tab" type="button" data-ld-unit="3">الفصل الثالث</button>' +
+            '<button class="ld-tab" type="button" data-ld-unit="4">الفصل الرابع</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="ldContent"></div>' +
+        '<div class="ld-foot">' +
+          '<span><b>المراجعة والحساب:</b> اختبر نفسك أو تابع تقدّمك السحابي</span>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<a class="btn btn-paper btn-sm" href="' + base + 'account.html">حسابي وتقدّمي</a>' +
+            '<a class="btn btn-sun btn-sm" href="' + base + 'review.html">بنك الأسئلة</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(drawer);
+
+    var ldUnit = 'all';
+    var ldSearch = $('#lessonSearchInput', drawer);
+    var ldContent = $('#ldContent', drawer);
+
+    function normQ(s){
+      return (s||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+    }
+
+    function renderCard(l){
+      var isCur = activeDir === l.dir;
+      var prog = (window.MR1Cloud && window.MR1Cloud.getLocalProgress) ? window.MR1Cloud.getLocalProgress() : {};
+      var doneCount = l.chapters.filter(function(ch){ return prog[l.code + '/' + ch[0]]; }).length;
+      return '<div class="ld-card' + (l.unit===4?' ch4':'') + (isCur?' active':'') + '">' +
+        '<div class="ld-card-top">' +
+          '<span class="ld-code">الدرس ' + l.code + '</span>' +
+          (doneCount ? '<span class="ld-cur">مكتمل ' + doneCount + '/8</span>' : (isCur ? '<span class="ld-cur">الدرس الحالي</span>' : '')) +
+        '</div>' +
+        '<h3>' + l.title + '</h3>' +
+        '<p>' + l.desc + '</p>' +
+        '<div class="ld-acts">' +
+          '<a class="ld-open" href="' + base + l.dir + '/index.html">افتح الدرس</a>' +
+          '<a class="ld-pdf" href="' + base + l.pdf + '" download="MR1-Lesson-' + l.code + '.pdf">تحميل PDF</a>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderDrawer(){
+      var q = normQ(ldSearch.value);
+      var list = LESSONS_CATALOG.filter(function(l){
+        if(ldUnit !== 'all' && String(l.unit) !== ldUnit) return false;
+        if(!q) return true;
+        var hay = normQ(l.code + ' ' + l.title + ' ' + l.desc + ' ' + l.chapters.map(function(c){return c[1]}).join(' '));
+        return hay.indexOf(q) > -1;
+      });
+
+      var html = '';
+      var u3 = list.filter(function(l){return l.unit===3});
+      var u4 = list.filter(function(l){return l.unit===4});
+      if(u3.length){
+        html += '<div class="ld-sec-lbl"><span>الفصل الثالث</span> بنية الويب والاتصال والواجهة الأمامية</div>' +
+                '<div class="ld-grid">' + u3.map(renderCard).join('') + '</div>';
+      }
+      if(u4.length){
+        html += '<div class="ld-sec-lbl"><span>الفصل الرابع</span> الوسائط وتجربة المستخدم والتقييم والتحسين</div>' +
+                '<div class="ld-grid">' + u4.map(renderCard).join('') + '</div>';
+      }
+
+      if(q){
+        var chMatches = [];
+        LESSONS_CATALOG.forEach(function(l){
+          if(ldUnit !== 'all' && String(l.unit) !== ldUnit) return;
+          l.chapters.forEach(function(ch){
+            if(normQ(l.code + ' ' + l.title + ' ' + ch[1]).indexOf(q) > -1){
+              chMatches.push({code:l.code, dir:l.dir, file:ch[0], title:ch[1]});
+            }
+          });
+        });
+        if(chMatches.length){
+          html += '<div class="ld-chapters"><div class="ld-sec-lbl"><span>فصول مطابقة للبحث</span></div><div class="ld-ch-list">' +
+            chMatches.slice(0, 12).map(function(m){
+              return '<a class="ld-ch-item" href="' + base + m.dir + '/' + m.file + '"><b>' + m.title + '</b><small>درس ' + m.code + '</small></a>';
+            }).join('') + '</div></div>';
+        }
+      }
+
+      if(!html){
+        html = '<div class="note blue">لا توجد نتائج مطابقة للبحث الحالي — جرّب كلمة أخرى مثل <b>HTTP</b> أو <b>CRAP</b> أو <b>PDCA</b>.</div>';
+      }
+      ldContent.innerHTML = html;
+      if(window.MR1Cloud && window.MR1Cloud.enforcePdfProtection){
+        window.MR1Cloud.enforcePdfProtection();
+      }
+    }
+
+    function setDrawer(open){
+      drawer.classList.toggle('open', open);
+      finderBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open){
+        renderDrawer();
+        setTimeout(function(){ if(ldSearch) ldSearch.focus() }, 30);
+      }
+    }
+
+    finderBtn.addEventListener('click', function(){
+      setDrawer(!drawer.classList.contains('open'));
+    });
+    drawer.addEventListener('click', function(e){
+      if(e.target && e.target.getAttribute('data-ld-close') === '1') setDrawer(false);
+    });
+    $$('.ld-tab', drawer).forEach(function(t){
+      t.addEventListener('click', function(){
+        ldUnit = t.getAttribute('data-ld-unit');
+        $$('.ld-tab', drawer).forEach(function(x){ x.classList.toggle('on', x === t) });
+        renderDrawer();
+      });
+    });
+    ldSearch.addEventListener('input', renderDrawer);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false);
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+        e.preventDefault();
+        setDrawer(true);
+      }
+    });
+  }
+
   /* ---------- تنقّل بين الفصول بالأسهم ---------- */
   var pvLink = $('.pager .pv'), nxLink = $('.pager .nx');
   document.addEventListener('keydown', function(e){
@@ -288,4 +543,15 @@
       'الإجابات: (1) العميل · (2) الخادم · (3) HTTP · (4) HTTPS</div>';
     fillFb.classList.add('show');
   });
+
+  /* ---------- تسجيل Service Worker (PWA) ---------- */
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', function(){
+      var m = $('link[rel="manifest"]');
+      var swUrl = m ? m.getAttribute('href').replace(/manifest\.webmanifest$/, 'sw.js') : './sw.js';
+      navigator.serviceWorker.register(swUrl).then(function(reg){
+        if(reg && typeof reg.update === 'function') reg.update().catch(function(){});
+      }).catch(function(){});
+    });
+  }
 })();
