@@ -99,6 +99,7 @@ test('Question Bank (review.html) interactive flow & PDF links', async ({ page }
     '/assets/pdf/mr1-lesson-3-2.pdf',
     '/assets/pdf/mr1-lesson-3-3.pdf',
     '/assets/pdf/mr1-lesson-4-1.pdf',
+    '/assets/pdf/mr1-lesson-4-1-portrait.pdf',
     '/assets/pdf/mr1-lesson-4-2.pdf',
     '/assets/pdf/mr1-lesson-4-3.pdf',
     '/assets/pdf/mr1-lesson-4-4.pdf',
@@ -116,4 +117,17 @@ test('Question Bank (review.html) interactive flow & PDF links', async ({ page }
   await page.fill('#lessonSearchInput', 'PDCA');
   await expect(page.locator('#lessonsDrawer .ld-ch-item').first()).toBeVisible();
   await page.click('#lessonsDrawer .ld-close');
+});
+
+
+test('Lesson 4-1 theory PDF is linked from the library and lesson', async ({ page }) => {
+  for (const [url, href] of [
+    ['/lessons.html', 'assets/pdf/mr1-lesson-4-1-portrait.pdf'],
+    ['/lesson-4-1/index.html', '../assets/pdf/mr1-lesson-4-1-portrait.pdf'],
+  ]) {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const link = page.locator(`a[href="${href}"]`);
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('download', 'MR1-Lesson-4-1-Theory.pdf');
+  }
 });
