@@ -79,13 +79,9 @@
     return m ? m.getAttribute("href").replace(/manifest\.webmanifest$/, "") : "";
   }
 
+  // Public learning mode: no account, activation code, or subscription is required
+  // to browse lessons, use interactive tools, print, or download learning materials.
   function isTrialSession() {
-    var s = getSession();
-    if (!s || !s.access_token) return true;
-    if (s.profile && s.profile.role === "teacher") return false;
-    var plan = (s.profile && s.profile.plan_type) || (s.code_info && s.code_info.plan_type) || "";
-    if (plan === "trial_15" || plan === "trial_30") return true;
-    if (s.profile && s.profile.access_expires_at) return true;
     return false;
   }
 
@@ -606,30 +602,18 @@
 
   function updateAccountNavUI() {
     var btn = document.getElementById("navAccBtn");
-    var s = getSession();
-    var isSupervisor = Boolean(s && s.profile && s.profile.role === "teacher");
-    if (typeof document !== "undefined" && document.body) {
-      var page = document.body.getAttribute("data-page") || "";
-      document.body.classList.toggle("mr1-admin-theme", isSupervisor && (page === "account" || page === "dashboard"));
-    }
     if (!btn) return;
-    if (isSupervisor) {
-      // إخفاء أيقونة حساب المشرف من البار العلوي تمامًا (تظهر في بطاقتها المميزة بالأسفل)
-      btn.style.display = "none";
-      return;
-    }
-    btn.style.display = "";
-    if (s && s.user) {
-      var name = (s.profile && s.profile.full_name) || (s.user.user_metadata && s.user.user_metadata.full_name) || "حسابي";
-      var first = String(name).trim().split(/\s+/)[0] || "حسابي";
-      btn.classList.add("logged");
-      btn.innerHTML = '<span class="acc-dot"></span><span>' + first.replace(/</g, "&lt;") + "</span>";
-      btn.setAttribute("href", getBasePrefix() + "account.html");
-    } else {
-      btn.classList.remove("logged");
-      btn.textContent = "حسابي";
-      btn.setAttribute("href", getBasePrefix() + "account.html");
-    }
+    btn.textContent = "الدروس";
+    btn.setAttribute("href", getBasePrefix() + "index.html");
+  }
+
+  /* Accounts are disabled in public mode; no account controls are injected. */
+  function renderBottomAccountBtn() {
+    if (typeof document === "undefined") return;
+    var btn = document.getElementById("mr1BottomAcc");
+    if (btn) btn.remove();
+    var dock = document.getElementById("mr1AdminDock");
+    if (dock) dock.remove();
   }
 
   /* ---------- أيقونة "حسابي" السفلية + بطاقة المشرف المميزة بعيدًا عن البار العلوي ---------- */
@@ -902,7 +886,9 @@
     setSession(null);
     var pill = document.getElementById("mr1TrialPill");
     if (pill) pill.remove();
-    initEntryAuthGate(reason);
+    // Expired/revoked credentials only disable cloud account features; public
+    // lessons and downloadable materials remain available without signing in.
+    enforcePdfProtection();
   }
 
   function startSessionWatch() {
@@ -1232,7 +1218,8 @@
   renderBottomAccountBtn();
   setupLessonAutoTracking();
   enforcePdfProtection();
-  initEntryAuthGate();
+  // Keep authentication available for optional account/admin features, but never
+  // block public pages behind the activation-code entry overlay.
   startSessionWatch();
 
   if (getSession() && getSession().access_token && /^https?:$/.test(location.protocol)) {
